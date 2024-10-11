@@ -1,0 +1,25 @@
+{
+  "name": "Synopec",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "boostrap": "^2.0.0",
+    "next": "14.2.12",
+    "react": "^18",
+    "react-animated-numbers": "^0.18.0",
+    "react-bootstrap": "^2.10.5",
+    "react-dom": "^18",
+    "sass": "^1.79.4",
+    "swiper": "^11.1.14"
+  },
+  "devDependencies": {
+    "eslint": "^8",
+    "eslint-config-next": "14.2.12"
+  }
+}

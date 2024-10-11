@@ -1,0 +1,271 @@
+@use "./common" as *;
+
+
+.hero-section {
+  .carousel-caption {
+    left: 0 !important;
+    text-align: right;
+    bottom: 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  .hero-title {
+    font-weight: 800;
+    font-size: 64px;
+    line-height: 81px;
+    color: #ED1C24;
+  }
+
+
+
+  .hero-body {
+    max-width: 503px;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 30px;
+    text-align: right;
+    color: #FFFFFF;
+
+    span {
+      color: $theme-color;
+    }
+
+  }
+}
+.hero-btn {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 178%;
+  font-feature-settings: 'liga' off;
+  color: #FFFFFF;
+  padding: 19px 36px;
+  background: $theme-color;
+  border-radius: 8px;
+
+}
+.product-name {
+  font-weight: 500;
+  font-size: 9.15px;
+  line-height: 12px;
+  letter-spacing: 0.16em;
+  color: #ED1C24;
+  margin-bottom: 8px;
+}
+
+.product-details {
+
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 19px;
+  color: #000000;
+  margin-bottom: 0;
+}
+
+.product-tag {
+  font-weight: 400;
+  font-size: 9.15px;
+  line-height: 12px;
+  color: #8F949B;
+}
+
+.try-now-btn {
+  font-weight: 700;
+  font-size: 9px;
+  line-height: 11px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #ED1C24;
+
+
+}
+
+.product-code {
+  font-weight: 700;
+  font-size: 9.15px;
+  line-height: 12px;
+  color: #8F949B;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+
+}
+
+.feature-body {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 23px;
+  text-align: center;
+  letter-spacing: -0.03em;
+  color: #2C2C2C;
+
+
+}
+
+.feature-logo {
+  img {
+    height: 125px;
+  }
+}
+
+.product-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.our-company-section {
+  background-color: $theme-color;
+  position: relative;
+  z-index: 1;
+
+  .c-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    opacity: 0.15;
+  }
+}
+
+.company-title {
+  font-weight: 800;
+  font-size: 45px;
+  line-height: 57px;
+  color: #FFFFFF;
+}
+
+.company-body {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 178%;
+  color: #FFFFFF;
+
+}
+
+
+.common-title {
+  font-weight: 800;
+  font-size: 45px;
+  line-height: 57px;
+  color: #2C2C2C;
+
+  span {
+    color: $theme-color;
+  }
+}
+
+.brand-logo-slider {
+  .slide-track {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 49px;
+    overflow: hidden;
+
+    .slide {
+      flex: none;
+      animation: scroll 20s linear infinite;
+
+      img {
+        height: 120px;
+        width: 175px;
+        object-fit: contain;
+
+      }
+    }
+  }
+}
+
+.brand-logo-slider-2 {
+  .slide {
+    img {
+      height: 80px !important;
+      width: 225px !important;
+    }
+  }
+}
+
+.solution-wrapper {
+  display: flex;
+  gap: 16px;
+
+  a {
+    border-radius: 16px;
+    overflow: hidden;
+    flex: 1;
+
+    p {
+      width: 100%;
+      min-height: 66px;
+      background-color: $theme-color;
+      padding: 18px 21px;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 15px;
+      display: inline-flex;
+      gap: 17px;
+      align-items: center;
+      letter-spacing: 0.2em;
+      color: #FFFFFF ;
+
+      img {
+        filter: brightness(100000000%);
+      }
+    }
+  }
+}
+
+
+.achievement-card{
+
+  padding: 41px 52px;
+  background: #FFFFFF;
+  box-shadow: 0px 0px 40px 6px rgba(237, 28, 36, 0.08);
+  border-radius: 15px;
+
+}
+
+.achievement-body-title{
+
+  font-style: normal;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 38px;
+  color: #2C2C2C;
+  margin-bottom: 0;
+}
+.achievement-card-img{
+  max-width: 350px;
+}
+.achievement-body-desc{
+
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 178%;
+  color: #2C2C2C;
+  margin-bottom: 0;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translatex(-1000%)
+  }
+}
