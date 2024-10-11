@@ -6,7 +6,7 @@ import Header from "@/components/common/Header/Header";
 export default function AboutPage(props) {
     return (
         <>
-            <h1>About Page</h1>
+            <h1>i am niggag</h1>
         </>
     );
 }
