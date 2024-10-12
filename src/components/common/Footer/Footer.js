@@ -23,7 +23,7 @@ const Footer = () => {
                     </div>
                     <div className="row justify-content-between ">
                         <div className="col-xl-5">
-                            <Link href="/" className="footer-logo p-b-50">
+                            <Link href="/public" className="footer-logo p-b-50">
                                 <img
                                     width="317"
                                     src="/img/logo/logo.svg" alt="thumb"

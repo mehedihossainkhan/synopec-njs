@@ -11,7 +11,7 @@ import React, {useEffect, useState} from "react";
 import {usePathname} from "next/navigation";
 import {Metadata} from "@/components/common/Metadata/Metadata";
 import Header from "@/components/common/Header/Header";
-import Footer from "@/components/Footer/Footer";
+import Footer from "@/components/common/Footer/Footer";
 
 export default function RootLayout({children}) {
 

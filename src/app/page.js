@@ -9,7 +9,6 @@ import WhyUsHome from "@/components/WhyUsHome/WhyUsHome";
 import BenifitsHome from "@/components/BenifitsHome/BenifitsHome";
 import SolutionHome from "@/components/SolutionHome/SolutionHome";
 import AchievementHome from "@/components/AchievementHome/AchievementHome";
-import Footer from "@/components/Footer/Footer";
 import CertificationHome from "@/components/CertificationHome/CertificationHome";
 
 export default function Home() {
