@@ -5,14 +5,13 @@ import "@/public/all.min";
 import "@/assets/css/bootstrap.min.css";
 import "@/assets/css/spacing.css";
 import "@/assets/css/fontawesome.min.css";
-
 import "@/assets/scss/main.scss";
-
 import Loading from "@/components/common/Loading/Loading";
 import React, {useEffect, useState} from "react";
 import {usePathname} from "next/navigation";
 import {Metadata} from "@/components/common/Metadata/Metadata";
 import Header from "@/components/common/Header/Header";
+import Footer from "@/components/Footer/Footer";
 
 export default function RootLayout({children}) {
 
@@ -27,7 +26,6 @@ export default function RootLayout({children}) {
 
         return () => clearTimeout(timer);
     }, [pathname]);
-
     return (
 
         <html lang="en">
@@ -43,10 +41,11 @@ export default function RootLayout({children}) {
         </head>
         <body>
         <Loading isLoading={isLoading}/>
-        <Header />
+        <Header  pathname={pathname}/>
         {!isLoading && children}
-
+        <Footer/>
         </body>
         </html>
     );
 }
+

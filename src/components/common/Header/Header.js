@@ -1,7 +1,9 @@
+"use client";
+import { useState } from "react";
 import Link from "next/link";
 import Home from "@/app/page";
 
-const Header = () => {
+const Header = ( { pathname }) => {
     return (
         <>
             <header className="header-section">
@@ -9,37 +11,37 @@ const Header = () => {
                     <div className="row align-items-center">
                         <div className="col-xl-3">
                             <a href="/" className="header-logo">
-                                <img src="/img/logo/logo.svg" alt="logo"/>
+                                <img src="/img/logo/logo.svg" alt="logo" />
                             </a>
                         </div>
                         <div className="col-xl-9 d-flex justify-content-end align-items-center">
                             <div className="header-menu p-r-50">
                                 <ul>
-                                    <li className="active">
-                                        <a href="/">
+                                    <li className={pathname === "/" ? "active" : ""}>
+                                        <Link href="/" >
                                             Home
-                                        </a>
+                                        </Link>
                                     </li>
-                                    <li>
-                                        <a href="/team">
+                                    <li className={pathname === "/team" ? "active" : ""}>
+                                        <Link href="/team" >
                                             Our Team
-                                        </a>
+                                        </Link>
                                     </li>
-                                    <li>
-                                        <a href="/catalogues">
+                                    <li className={pathname === "/catalogues" ? "active" : ""}>
+                                        <Link href="/catalogues" >
                                             Catalogues
-                                        </a>
+                                        </Link>
                                     </li>
-                                    <li>
-                                        <a href="/about">
+                                    <li className={pathname === "/about" ? "active" : ""}>
+                                        <Link href="/about" >
                                             About Us
-                                        </a>
+                                        </Link>
                                     </li>
                                 </ul>
                             </div>
                             <div className="header-search p-r-50">
                                 <button>
-                                    <img src="/img/vector/vector-12.svg" alt="vector"/>
+                                    <img src="/img/vector/vector-12.svg" alt="vector" />
                                 </button>
                             </div>
                             <div className="header-btn">
