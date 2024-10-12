@@ -269,3 +269,53 @@
     transform: translatex(-1000%)
   }
 }
+
+.certification-home-section{
+  .row{
+    background-color: #ED1C24;
+
+  }
+  .certification-left-pane{
+    padding-right: 113px;
+    .certification-title{
+      font-weight: 800;
+      font-size: 44px;
+      line-height: 55px;
+      color: #FFFFFF ;
+    }
+    .certification-desc{
+      padding-top: 27px;
+      gap: 28px;
+      img{
+        width: 109px;
+        height: 68px;
+      }
+      p{
+        font-style: normal;
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 15px;
+        color: #FFFFFF;
+      }
+    }
+    .certification-button{
+      padding: 16px 50px ;
+      border-radius: 8px;
+      border: none;
+      background-color: #2C2C2C;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 32px;
+      color: #FFFFFF;
+
+
+    }
+  }
+  .certification-right-pane{
+    padding-left: 0;
+  }
+}
+
+/* Carbon Neutral Certified */
+
+

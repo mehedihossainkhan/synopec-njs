@@ -4,7 +4,7 @@ import Link from 'next/link';
 const AchievementHome = () => {
     return (
         <>
-            <section className="achievement-section">
+            <section className="achievement-section p-b-65">
                 <div className="container">
                     <div className="row">
                         <div className="col-xl-12 p-b-20">
