@@ -32,13 +32,13 @@ const Catalogue = () => {
                                         </div>
                                         <div className="catalogue-btn-wrapper">
                                             {/* Download button */}
-                                            <Link
+                                            <a
                                                 href={`/upload/${catalogue.downloadFile}`}
                                                 className="catalogue-btn-1"
                                                 download={catalogue.downloadFile} // This will trigger the file download
                                             >
                                                 <img src="/img/vector/vector-15.svg" alt="Download" />
-                                            </Link>
+                                            </a>
                                             {/* Contact Us button */}
                                             <Link href="/contact" className="catalogue-btn-2">
                                                 <img src="/img/vector/vector-14.svg" alt="Contact Us" /> Contact Us

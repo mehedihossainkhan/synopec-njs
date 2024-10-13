@@ -8,7 +8,7 @@ const HeroBanner = ({heroImageUrl }) => {
     return (
         <>
           <div className="hero-banner">
-              <div className="container-fluid g-0">
+              <div className="container-fluid g-0 overflow-hidden">
                   <img src={heroImageUrl} alt=" Hero Banner" className="hero-banner-global"/>
               </div>
           </div>
