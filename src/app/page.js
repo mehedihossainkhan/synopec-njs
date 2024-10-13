@@ -12,6 +12,7 @@ import AchievementHome from "@/components/AchievementHome/AchievementHome";
 import CertificationHome from "@/components/CertificationHome/CertificationHome";
 import YoutubePlayerHome from "@/components/YoutubePlayerHome/YoutubePlayerHome";
 import ShopHome from "@/components/ShopHome/ShopHome";
+import TestimonialHome from "@/components/TestimonialHome/TestimonialHome";
 
 export default function Home() {
   return (
@@ -29,6 +30,7 @@ export default function Home() {
           <CertificationHome />
           <YoutubePlayerHome />
           <ShopHome />
+          <TestimonialHome />
       </>
   );
 }

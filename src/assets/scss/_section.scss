@@ -547,3 +547,119 @@ P{
 
   }
 }
+
+.testimonial-section{
+  padding: 113px 0;
+  background-color: #EFEFEF;
+	.header{
+		h1{
+			font-weight: 700;
+			font-size: 45px;
+			line-height: 60px;
+			padding: 5px;
+			margin-bottom: 12px;
+		}
+	}
+	.testimonial-rating{
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 32px;
+		margin-bottom: 12px;
+		.rating-item{
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			gap: 14px;
+			p{
+				font-style: normal;
+				font-weight: 400;
+				font-size: 18px;
+				line-height: 32px;
+				color: rgba(22, 29, 37, 0.5);
+				margin-bottom: 0;
+			}
+			img{
+				height: 19px;
+			}
+		}
+	}
+	.testimonial-paragraph{
+		margin-bottom: 12px;
+		flex-shrink: 0;
+    p{
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 22px;
+      text-align: justify;
+    }
+	}
+	.testimonial-clients{
+    .swiper{
+      .swiper-wrapper{
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        align-items: center;
+      }
+    }
+		.swiper-slide{
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: fit-content;
+			.client-item{
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				.client-image{
+					flex-shrink: 0;
+					img{
+						aspect-ratio: 1/1;
+						width: 74px;
+						border-radius: 50%;	
+					}
+				}
+				.client-content{
+					display: none;
+					flex-shrink: 0;
+					transition: all 0.3s ease;
+					// opacity: 0;
+					// visibility: hidden;
+					h3{
+						font-style: normal;
+						font-weight: 700;
+						font-size: 28px;
+						line-height: 36px;
+						color: #28293E;
+						margin-bottom: 0;
+					}
+					p{
+						font-style: normal;
+						font-weight: 400;
+						font-size: 18px;
+						line-height: 32px;
+						color: #28293E;
+						text-wrap:nowrap;
+					}
+				}
+			}
+
+			&.swiper-slide-active{
+				width: max-content;
+				
+				.client-item{
+					gap: 21px;
+					.client-content{
+						display: flex;
+						flex-direction: column;
+						
+					}
+				}
+			}
+		}
+
+	}
+
+
+}

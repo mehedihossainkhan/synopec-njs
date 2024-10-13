@@ -22,7 +22,7 @@ function ShopHomeItems({img, name, price}) {
 function ShopHome() {
     return (
       <>
-          <div className="p-t-65 p-b-65 shop-home-section">
+          <section className="p-t-65 p-b-65 shop-home-section">
               <div className="container">
                   <div className="row">
                       <div className="col-xl-12">
@@ -42,7 +42,7 @@ function ShopHome() {
   
                   </div>
               </div>
-          </div>
+          </section>
       </>
     );
   }

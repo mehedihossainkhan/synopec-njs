@@ -2,7 +2,7 @@
 function YoutubePlayerHome() {
   return (
     <>
-        <div className="p-t-65 p-b-65 youtube-player-section">
+        <section className="p-t-65 p-b-65 youtube-player-section">
             <div className="container">
                 <div className="row">
                     <div className="col-xl-12">
@@ -14,7 +14,7 @@ function YoutubePlayerHome() {
 
                 </div>
             </div>
-        </div>
+        </section>
     </>
   );
 }
