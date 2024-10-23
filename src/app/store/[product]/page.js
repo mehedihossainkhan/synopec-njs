@@ -1,4 +1,5 @@
 'use client';
+// /store/[:product]
 
 export default function Page({params}){
     return (
