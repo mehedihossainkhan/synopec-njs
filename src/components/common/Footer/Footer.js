@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
 
-const Footer = () => {
+const Footer = ({pathname}) => {
+
+
+    const headerRoutes = ["/", "/about", "/catalogues", "/team"];
     return (
         <>
             <section className="footer-section m-t-195 p-b-40" style={{backgroundImage: "url('/img/bg/bg-2.png')"}}>

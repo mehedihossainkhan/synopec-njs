@@ -17,7 +17,7 @@ export default function RootLayout({children}) {
 
     const [isLoading, setIsLoading] = useState(true);
     const pathname = usePathname();
-    const headerRoutes = ["/", "/about", "/catalogues"];
+    const headerRoutes = ["/", "/about", "/catalogues", "/team"];
 
     useEffect(() => {
         setIsLoading(true);
@@ -27,6 +27,7 @@ export default function RootLayout({children}) {
 
         return () => clearTimeout(timer);
     }, [pathname]);
+
     return (
         <html lang="en">
             <head>
@@ -44,7 +45,7 @@ export default function RootLayout({children}) {
                 {/* render the header if pathname includes the provided routes */}
                 {headerRoutes.includes(pathname) && <Header  pathname={pathname}/> }
                 {!isLoading && children}
-                <Footer/>
+                {headerRoutes.includes(pathname) && <Footer  pathname={pathname}/> }
             </body>
         </html>
     );

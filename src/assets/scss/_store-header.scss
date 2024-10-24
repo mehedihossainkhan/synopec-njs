@@ -1,0 +1,219 @@
+@use "common" as *;
+
+.header-cart {
+  position: relative;
+}
+.cart-btn {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.cart-btn img {
+  width: 32px;
+  height: 32px;
+}
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+}
+.store-header-search{
+   position: relative;
+   input{
+     max-width: 360px;
+     width: 100%;
+     background: #F3F3F3;
+     box-shadow: 0px 0px 0px rgba(0, 0, 0, 0.07);
+     border-radius: 51px;
+     border: none;
+     padding: 8.5px 40px;
+     &::placeholder{
+       font-weight: 400;
+       font-size: 15px;
+       line-height: 22px;
+       color: #B1B1B1;
+     }
+   }
+  .search-btn{
+      position: absolute;
+      left: 5px;
+      top: 5px;
+      background-color: transparent;
+      border: none;
+
+    }
+}
+.header-login-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  img{
+    width: 30px;
+    height: 30px;
+  }
+  span{
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.2;
+    color: #000000 !important;
+  }
+
+
+}
+.cart-modal-content{
+  width: 564px;
+  padding:30px 34px;
+  background: #FFFFFF;
+  box-shadow: 0px 16px 32px -8px rgba(12, 12, 13, 0.4);
+  border-radius: 15px;
+
+}
+.cart-modal-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  h1{
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 129% ;
+    font-feature-settings: 'liga' off;
+    color: #ED1C24;
+  }
+}
+.product-amount{
+  width: 104px;
+  height: 34px;
+  padding: 11px 8px;
+  background: #FFFFFF;
+  border-radius: 17px;
+  filter: drop-shadow(0px 0px 19.4px rgba(0, 0, 0, 0.09));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  button{
+    width: 20px;
+    height: 20px;
+    background: #ED1C24;
+    border: 1.39726px solid #ED1C24;
+    color:#fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    line-height: 1;
+    border-radius: 100px;
+  }
+
+}
+.cart-item{
+  display: flex;
+  gap: 29px;
+  padding-bottom: 33px;
+  .product-thumb{
+    width: 129px;
+    height: 129px;
+
+    background-color: #F3F1F1;
+    border-radius: 9px;
+    padding: 19px;
+    img{
+      object-fit: contain;
+    }
+
+  }
+  .product-name{
+    p{
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 178%;
+      font-feature-settings: 'liga' off;
+      color: #2C2C2C;
+    }
+  }
+  .product-price{
+    margin-bottom: 10px;
+    span{
+
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 178%;
+      font-feature-settings: 'liga' off;
+      color: #ED1C24;
+
+    }
+  }
+
+}
+.cart-subtotal-wrap{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 17px;
+  border-top: 2px solid #F1F1F1;
+  span{
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 178%;
+    display: flex;
+    align-items: center;
+    font-feature-settings: 'liga' off;
+    color: #2C2C2C;
+
+  }
+  p{
+
+    font-weight: 600;
+    font-size: 27px;
+    line-height:  119%;
+    font-feature-settings: 'liga' off;
+    color: #ED1C24;
+  }
+}
+.cart-modal-footer{
+  padding: 0;
+  border: none;
+  .cart-btn-1{
+    flex: 1;
+    background: #D9D9D9;
+    border-radius: 5px;
+    padding: 10px 38px;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 178%;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #2C2C2C;
+    border: none;
+    margin-left: 12px;
+  }
+  .cart-btn-2{
+    flex: 1;
+    background: #ED1C24;
+    border-radius: 5px;
+    padding: 10px 38px;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 178%;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #FFFFFF;
+    border: none;
+  }
+}

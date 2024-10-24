@@ -10,9 +10,9 @@ const Header = ( { pathname }) => {
                 <div className="container">
                     <div className="row align-items-center">
                         <div className="col-xl-3">
-                            <a href="/" className="header-logo">
+                            <Link href="/" className="header-logo">
                                 <img src="/img/logo/logo.svg" alt="logo" />
-                            </a>
+                            </Link>
                         </div>
                         <div className="col-xl-9 d-flex justify-content-end align-items-center">
                             <div className="header-menu p-r-50">
@@ -39,15 +39,19 @@ const Header = ( { pathname }) => {
                                     </li>
                                 </ul>
                             </div>
+
                             <div className="header-search p-r-50">
                                 <button>
                                     <img src="/img/vector/vector-12.svg" alt="vector" />
                                 </button>
                             </div>
                             <div className="header-btn">
-                                <a href="#">
-                                    Visit Store
-                                </a>
+                                <Link href="/store">
+                                    <span>
+                                         Visit Store
+                                    </span>
+
+                                </Link>
                             </div>
                         </div>
                     </div>

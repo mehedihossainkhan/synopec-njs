@@ -1,9 +1,11 @@
 // /store
 
+import StoreApp from "@/components/StoreApp/StoreApp";
+
 export default function StoreHome() {
     return (
-        <div>
-            <h1>Store Home</h1>
-        </div>
+        <>
+            <StoreApp/>
+        </>
     );
 }

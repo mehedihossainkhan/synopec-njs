@@ -1,0 +1,55 @@
+@use "common" as *;
+.store-body{
+  background: #f3f3f3 !important;
+}
+.sidebar-thumb{
+  display: block;
+  box-sizing: border-box;
+
+  border-radius: 15px;
+  img{
+    object-fit: cover;
+  }
+}
+.sidebar-product-filter-wrapper{
+  padding: 21px 23px;
+  background: #FFFFFF;
+  border-radius: 15px;
+.product-filter-title{
+  h3 {
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 125%;
+    color: #2C2C2C;
+    margin-bottom: 24px;
+  }
+}
+.sidebar-product-filter-wrap{
+  border-bottom: 1px solid #2C2C2C;
+  margin-bottom: 23px;
+  &:last-child{
+    border-bottom: none;
+  }
+}
+  .product-filter{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding-bottom: 18px;
+
+    input{
+      width: 19px;
+      height: 19px;
+    }
+    label{
+      font-weight: 400;
+      font-size: 18px;
+      line-height:178%;
+      color: #2C2C2C;
+    }
+  }
+}
+.store-app-side-bar{
+  max-width: 275px;
+  width: 100%;
+}
