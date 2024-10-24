@@ -1,6 +1,84 @@
-import React from 'react';
-
+'use client';
+import { useEffect, useState } from 'react';
 const StoreApp = () => {
+    const [products, setProducts] = useState([]);
+    const [instock, setInStock] = useState(0);
+    const [totalProducts, setTotalProducts] = useState(0);
+    const [sort, setSort] = useState({
+        instock: false,
+        outstock: false,
+        category: [],
+        type: []
+    });
+
+    const handleInstockChange = (e) => {
+        const value = e.target.checked;
+        setSort(prevSort => ({
+            ...prevSort,
+            instock: value
+        }));
+    };
+    const handleOutstockChange = (e) => {
+        const value = e.target.checked;
+        setSort(prevSort => ({
+            ...prevSort,
+            outstock: value
+        }));
+    };
+
+    const handleCategoryChange = (e) => {
+        const category = e.target.id;
+
+        setSort((prevSort) => {
+            if (e.target.checked) {
+                return {
+                    ...prevSort,
+                    category: [...prevSort.category, category]
+                };
+            } else {
+                return {
+                    ...prevSort,
+                    category: prevSort.category.filter((item) => item !== category)
+                };
+            }
+        });
+    }
+
+    const handleTypeChange = (e) => {
+        const type = e.target.id;
+        setSort((prevSort) => {
+            if (e.target.checked) {
+                return {
+                    ...prevSort,
+                    type: [...prevSort.type, type]
+                };
+            } else {
+                return {
+                    ...prevSort,
+                    type: prevSort.type.filter((item) => item !== type)
+                };
+            }
+        });
+    }
+
+    const fetchProducts = async () => {
+        try {
+            const query = new URLSearchParams(sort);
+            const response = await fetch(`/api/store/getproducts?${query.toString()}`);
+            const data = await response.json();
+            setProducts(data.products);
+            setInStock(data.instock);
+            setTotalProducts(data.totalProducts);
+
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    useEffect(() => {
+        fetchProducts();
+    }, [sort]);
+
     return (
         <>
             <div className="store-app-wrapper p-b-65">
@@ -9,7 +87,7 @@ const StoreApp = () => {
                         <div className="row p-b-25">
                             <div className="col-xl-12">
                                 <div className="store-banner">
-                                    <img src="/img/thumb/thumb-40.png" alt="banner"/>
+                                    <img src="/img/thumb/thumb-40.png" alt="banner" />
                                 </div>
                             </div>
                         </div>
@@ -17,7 +95,7 @@ const StoreApp = () => {
                             <div className="col-xl-4">
                                 <div className="store-app-side-bar">
                                     <div className="sidebar-thumb m-b-25">
-                                        <img src="/img/thumb/thumb-42.png" alt="thumb"/>
+                                        <img src="/img/thumb/thumb-42.png" alt="thumb" />
                                     </div>
                                     <div className="sidebar-product-filter-wrapper">
                                         <div className="sidebar-product-filter-wrap">
@@ -28,15 +106,19 @@ const StoreApp = () => {
                                             </div>
                                             <div className="sidebar-product-filter">
                                                 <div className="product-filter">
-                                                    <input type="checkbox" id="in-stock"/>
+                                                    <input type="checkbox" id="in-stock"
+                                                        onChange={handleInstockChange} checked={sort.instock}
+                                                    />
                                                     <label htmlFor="in-stock">
-                                                        In Stock (09)
+                                                        In Stock ({instock})
                                                     </label>
                                                 </div>
                                                 <div className="product-filter">
-                                                    <input type="checkbox" id=" Out of stock "/>
+                                                    <input type="checkbox" id=" Out of stock "
+                                                        onChange={handleOutstockChange} checked={sort.outstock}
+                                                    />
                                                     <label htmlFor=" Out of stock ">
-                                                        Out of stock (3)
+                                                        Out of stock ({totalProducts - instock})
                                                     </label>
                                                 </div>
                                             </div>
@@ -49,19 +131,25 @@ const StoreApp = () => {
                                             </div>
                                             <div className="sidebar-product-filter">
                                                 <div className="product-filter">
-                                                    <input type="checkbox" id="Fully Synthetic"/>
+                                                    <input type="checkbox" id="Fully Synthetic"
+                                                        onChange={handleCategoryChange} checked={sort.category.includes('Fully Synthetic')}
+                                                    />
                                                     <label htmlFor="Fully Synthetic">
                                                         Fully Synthetic
                                                     </label>
                                                 </div>
                                                 <div className="product-filter">
-                                                    <input type="checkbox" id="Semi Synthetic"/>
+                                                    <input type="checkbox" id="Semi Synthetic"
+                                                        onChange={handleCategoryChange} checked={sort.category.includes('Semi Synthetic')}
+                                                    />
                                                     <label htmlFor="Semi Synthetic">
                                                         Semi Synthetic
                                                     </label>
                                                 </div>
                                                 <div className="product-filter">
-                                                    <input type="checkbox" id="Mineral"/>
+                                                    <input type="checkbox" id="Mineral"
+                                                        onChange={handleCategoryChange} checked={sort.category.includes('Mineral')}
+                                                    />
                                                     <label htmlFor="Mineral">
                                                         Mineral
                                                     </label>
@@ -76,25 +164,33 @@ const StoreApp = () => {
                                             </div>
                                             <div className="sidebar-product-filter">
                                                 <div className="product-filter">
-                                                    <input type="checkbox" id="Car Engine Oils"/>
+                                                    <input type="checkbox" id="Car Engine Oils"
+                                                        onChange={handleTypeChange} checked={sort.type.includes('Car Engine Oils')}
+                                                    />
                                                     <label htmlFor="Car Engine Oils">
                                                         Car Engine Oils
                                                     </label>
                                                 </div>
                                                 <div className="product-filter">
-                                                    <input type="checkbox" id="Motorcycle Engine Oils"/>
+                                                    <input type="checkbox" id="Motorcycle Engine Oils"
+                                                        onChange={handleTypeChange} checked={sort.type.includes('Motorcycle Engine Oils')}
+                                                    />
                                                     <label htmlFor="Motorcycle Engine Oils">
                                                         Motorcycle Engine Oils
                                                     </label>
                                                 </div>
                                                 <div className="product-filter">
-                                                    <input type="checkbox" id="Bus/ Truck Engine Oils"/>
+                                                    <input type="checkbox" id="Bus/ Truck Engine Oils"
+                                                        onChange={handleTypeChange} checked={sort.type.includes('Bus/ Truck Engine Oils')}
+                                                    />
                                                     <label htmlFor="Bus/ Truck Engine Oils">
                                                         Bus/ Truck Engine Oils
                                                     </label>
                                                 </div>
                                                 <div className="product-filter">
-                                                    <input type="checkbox" id="Generator Engine Oils"/>
+                                                    <input type="checkbox" id="Generator Engine Oils"
+                                                        onChange={handleTypeChange} checked={sort.type.includes('Generator Engine Oils')}
+                                                    />
                                                     <label htmlFor="Generator Engine Oils">
                                                         Generator Engine Oils
                                                     </label>
@@ -103,7 +199,44 @@ const StoreApp = () => {
                                         </div>
                                     </div>
                                 </div>
+                            </div>
 
+                            <div className="col-xl-8 row ">
+                                {products.length > 0 ? (
+                                    products.map((product, index) => (
+                                        <div className="product-list-item col-xl-4" key={index}>
+                                            <div className="product-list-thumb">
+                                                <img src={product.image} alt="thumb" />
+                                            </div>
+                                            <div className="product-list-content">
+                                                <div className="product-list-title">
+                                                    <h4>
+                                                        {product.name}
+                                                    </h4>
+                                                </div>
+                                                <div className="product-list-category">
+                                                    <h5>
+                                                        {product.category} {product.type} {product.capacity}
+                                                    </h5>
+                                                </div>
+                                                <div className="product-list-price">
+                                                    <h5>
+                                                        {product.price}
+                                                    </h5>
+                                                </div>
+                                                <div className="product-list-description">
+                                                    <p>
+                                                        {product.description}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))
+                                ) :
+                                    <div className="no-product-found">
+                                        <h3> No Product Found </h3>
+                                    </div>
+                                }
                             </div>
                         </div>
                     </div>

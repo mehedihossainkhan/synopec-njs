@@ -12,10 +12,9 @@ export default function AboutPage(props) {
 
     return (
         <>
-            <HeroBanner heroImageUrl={bannerImage}
-            />
+            <HeroBanner heroImageUrl={bannerImage}/>
             <About/>
-           <ShopLink/>
+            <ShopLink/>
         </>
     );
 }
