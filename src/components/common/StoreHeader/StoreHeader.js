@@ -4,14 +4,8 @@ import {useState} from "react";
 import {usePathname} from "next/navigation";
 
 
-const StoreHeader = () => {
-    const [cartCount, setCartCount] = useState(0);
-    const pathname = usePathname();
+const StoreHeader = ({cartCount}) => {
 
-    // Function to simulate adding a product to the cart
-    const addToCart = () => {
-        setCartCount(prevCount => prevCount + 1);
-    };
     const [amount, setAmount] = useState(0);
 
     const increaseAmount = () => {
@@ -54,7 +48,7 @@ const StoreHeader = () => {
                                 </ul>
                             </div>
                             <div className="header-cart p-r-50">
-                                <button className="cart-btn" onClick={addToCart} type="button" data-bs-toggle="modal"
+                                <button className="cart-btn"  type="button" data-bs-toggle="modal"
                                         data-bs-target="#cartModal">
                                     <img src="/img/vector/vector-18.svg" alt="Cart"/>
                                     {cartCount > 0 && <span className="cart-count">{cartCount}</span>}

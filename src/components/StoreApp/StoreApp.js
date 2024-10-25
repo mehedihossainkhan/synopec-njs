@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-const StoreApp = () => {
+const StoreApp = ({ addToCart }) => {
     const [products, setProducts] = useState([]);
     const [instock, setInStock] = useState(0);
     const [totalProducts, setTotalProducts] = useState(0);
@@ -230,9 +230,15 @@ const StoreApp = () => {
                                                     </p>
                                                 </div>
                                             </div>
+                                            <div className="product-add-to-cart-btn">
+                                                <button onClick={() => addToCart(addToCart)}>
+                                                    Add to cart
+                                                </button>
+
+                                            </div>
                                         </div>
                                     ))
-                                ) :
+                                    ) :
                                     <div className="no-product-found">
                                         <h3> No Product Found </h3>
                                     </div>
