@@ -1,0 +1,65 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  user_id    Int      @id @default(autoincrement())
+  firstname  String
+  lastname   String
+  email      String
+  phone      String
+  password   String
+  isadmin    Boolean  @default(false)
+  createdat  DateTime
+  updatedat  DateTime
+  addresses  Address[]
+  otps       OTP[]
+}
+
+model Address {
+  address_id Int      @id @default(autoincrement())
+  name       String
+  phone      String
+  district   String
+  city       String
+  address    String
+  zip_code   String
+  note       String?
+  label      String   // Replace with `Enum` type if you want a strict enum type 
+  user_id    Int
+  createdat  DateTime
+  updatedat  DateTime
+  user       User     @relation(fields: [user_id], references: [user_id])
+}
+
+model Product {
+  product_id  Int      @id @default(autoincrement())
+  name        String
+  description String
+  price       Float
+  capacity    String
+  category    String
+  type        String
+  instock     Boolean  @default(true)
+  createdat   DateTime
+  updatedat   DateTime
+}
+
+model OTP{
+  otp_id    Int      @id @default(autoincrement())
+  user_id   Int
+  code      String
+  expireat  DateTime
+  user      User     @relation(fields: [user_id], references: [user_id]) 
+}
