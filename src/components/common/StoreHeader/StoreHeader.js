@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import {useState} from "react";
-import {usePathname} from "next/navigation";
+import {usePathname, useRouter} from "next/navigation";
 
 
-const StoreHeader = ({cartCount}) => {
+const StoreHeader = ({cartCount, session}) => {
 
     const [amount, setAmount] = useState(0);
-
+    const router = useRouter();
     const increaseAmount = () => {
         setAmount(prevAmount => prevAmount + 1);
     };
@@ -15,6 +15,17 @@ const StoreHeader = ({cartCount}) => {
     const decreaseAmount = () => {
         setAmount(prevAmount => (prevAmount > 0 ? prevAmount - 1 : 0));
     };
+
+    const logout = async () => {
+        const res = await fetch("/api/auth/logout", {
+            method: "POST",
+        });
+
+        if (res.ok) {
+            router.push("/store/login");
+        }
+    }
+
     return (
         <>
             <header className="header-section">
@@ -56,9 +67,20 @@ const StoreHeader = ({cartCount}) => {
                             </div>
 
                             <div className="profile-btn">
-                                <Link href="/store/dashboard">
-                                    <img src="/img/vector/vector-19.svg" alt="vector"/>
-                                </Link>
+                                {
+                                    session ? (
+                                        <>
+                                        <Link href="/store/dashboard">
+                                            <img src="/img/vector/vector-19.svg" alt="vector"/>
+                                        </Link>
+
+                                        <button onClick={logout}>Logout</button></>
+                                    ) : (
+                                        <Link href="/store/login">
+                                            <img src="/img/vector/vector-19.svg" alt="vector"/>
+                                        </Link>
+                                    )
+                                }
                             </div>
                         </div>
                     </div>
