@@ -6,10 +6,10 @@ import { useStore } from "@/context/StoreContext";
 
 const StoreHeader = () => {
     const { session, setSession } = useStore();
-    const {cart} = useStore();
+    const {cart,  updateItemQuantity} = useStore();
     const [amount, setAmount] = useState(0);
     const router = useRouter();
-    
+
     const increaseAmount = () => {
         setAmount(prevAmount => prevAmount + 1);
     };
@@ -101,75 +101,37 @@ const StoreHeader = () => {
                         </div>
                         <div className="modal-body">
                             <div className="cart-layout">
-                                <div className="cart-item">
-                                    <div className="product-thumb">
-                                        <img src="/img/thumb/thumb-37.png" alt="thumb"/>
-                                    </div>
-                                    <div className="cart-product-content-wrap">
-                                        <div className="product-name">
-                                            <p>
-                                                Justar J700 0W-20
-                                            </p>
+                            {cart.length === 0 ? (
+                                    <p className="empty-cart">Your cart is empty</p>
+                                ) : (
+                                    cart.map((item) => (
+                                        <div className="cart-item" key={item.id}>
+                                            <div className="product-thumb">
+                                                <img src={item.image || "/img/thumb/thumb-37.png"} alt={item.name} />
+                                            </div>
+                                            <div className="cart-product-content-wrap">
+                                                <div className="product-name">
+                                                    <p>{item.name}</p>
+                                                </div>
+                                                <div className="product-price">
+                                                    <span>৳{item.price}</span>
+                                                </div>
+                                                <div className="product-amount">
+                                                    <button onClick={() => updateItemQuantity(item.product_id, item.quantity - 1)}>-</button>
+                                                    <span>{item.quantity}</span>
+                                                    <button onClick={() => updateItemQuantity(item.product_id, item.quantity + 1)}>+</button>
+                                                </div>
+                                            </div>
+                                            
                                         </div>
-                                        <div className="product-price">
-                                          <span>
-                                              ৳4,000
-                                          </span>
-                                        </div>
-                                        <div className="product-amount">
-                                            <button onClick={decreaseAmount}>-</button>
-                                            <span>{amount}</span>
-                                            <button onClick={increaseAmount}>+</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="cart-item">
-                                    <div className="product-thumb">
-                                        <img src="/img/thumb/thumb-37.png" alt="thumb"/>
-                                    </div>
-                                    <div className="cart-product-content-wrap">
-                                        <div className="product-name">
-                                            <p>
-                                                Justar J700 0W-20
-                                            </p>
-                                        </div>
-                                        <div className="product-price">
-                                          <span>
-                                              ৳4,000
-                                          </span>
-                                        </div>
-                                        <div className="product-amount">
-                                            <button onClick={decreaseAmount}>-</button>
-                                            <span>{amount}</span>
-                                            <button onClick={increaseAmount}>+</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="cart-item">
-                                    <div className="product-thumb">
-                                        <img src="/img/thumb/thumb-37.png" alt="thumb"/>
-                                    </div>
-                                    <div className="cart-product-content-wrap">
-                                        <div className="product-name">
-                                            <p>
-                                                Justar J700 0W-20
-                                            </p>
-                                        </div>
-                                        <div className="product-price">
-                                          <span>
-                                              ৳4,000
-                                          </span>
-                                        </div>
-                                        <div className="product-amount">
-                                            <button onClick={decreaseAmount}>-</button>
-                                            <span>{amount}</span>
-                                            <button onClick={increaseAmount}>+</button>
-                                        </div>
-                                    </div>
-                                </div>
+                                    ))
+                                )}
+                                
                             </div>
                             <div className="cart-subtotal-wrap">
-                                <span>Subtotal</span> <p>৳9,275</p>
+                                <span>Subtotal</span> <p>৳{
+                                    cart.reduce((acc, item) => acc + item.price * item.quantity, 0)
+                                    }</p>
                             </div>
                         </div>
 

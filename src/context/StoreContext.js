@@ -31,6 +31,7 @@ export const StoreProvider = ({ children }) => {
       const existingItem = updatedCart.find(cartItem => cartItem.product_id === item.product_id);
       
       if (existingItem) {
+        console.log(existingItem);
         existingItem.quantity += 1;
       } else {
         updatedCart.push({ ...item, quantity: 1 });
@@ -42,15 +43,18 @@ export const StoreProvider = ({ children }) => {
 
   const removeItemFromCart = (itemId) => {
     setCart((prevCart) => {
-      const updatedCart = prevCart.filter(item => item.id !== itemId);
+      const updatedCart = prevCart.filter(item => item.product_id !== itemId);
       return updatedCart;
     });
   };
 
   const updateItemQuantity = (itemId, quantity) => {
+    if (quantity <= 0) {
+      return removeItemFromCart(itemId);
+    }
     setCart((prevCart) => {
       const updatedCart = prevCart.map(item =>
-        item.id === itemId ? { ...item, quantity } : item
+        item.product_id === itemId ? { ...item, quantity } : item
       );
       return updatedCart;
     });

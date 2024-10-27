@@ -4,7 +4,7 @@ import { useStore } from '@/context/StoreContext';
 const StoreApp = () => {
     const [products, setProducts] = useState([]);
     const [instock, setInStock] = useState(0);
-    const {addItemToCart} = useStore();
+    const {addItemToCart, cart, updateItemQuantity} = useStore();
     const [totalProducts, setTotalProducts] = useState(0);
     const [sort, setSort] = useState({
         instock: false,
@@ -231,9 +231,33 @@ const StoreApp = () => {
                                                 
                                             </div>
                                             <div className="product-add-to-cart-btn">
-                                                <button onClick={() => addItemToCart(product)}>
-                                                    Add to cart
-                                                </button>
+                                            {
+                                                (() => {
+                                                    const cartItem = cart.find(item => item.product_id === product.product_id);
+                                                    return cartItem ? (
+                                                    <div className="added-to-cart">
+                                                        <button
+                                                            onClick={() => updateItemQuantity(cartItem.product_id, cartItem.quantity + 1)}
+                                                        >
+                                                            +
+                                                        </button>
+                                                        <span>{cartItem.quantity}</span>
+                                                        <button
+                                                            onClick={() => {
+                                                                updateItemQuantity(cartItem.product_id, cartItem.quantity - 1);
+                                                            }}
+                                                        >
+                                                            -
+                                                        </button>
+                                                    </div>
+                                                
+                                                    ) : (
+                                                        <button onClick={() => addItemToCart(product)}>
+                                                            Add to cart
+                                                        </button>
+                                                    );
+                                                })()
+                                            }
 
                                             </div>
                                         </div>
