@@ -66,6 +66,10 @@ const StoreApp = ({ addToCart }) => {
             const query = new URLSearchParams(sort);
             const response = await fetch(`/api/store/getproducts?${query.toString()}`);
             const data = await response.json();
+            if (data.success === false) {
+                console.log(data.message);
+                return;
+            }
             setProducts(data.products);
             setInStock(data.instock);
             setTotalProducts(data.totalProducts);
