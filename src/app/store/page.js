@@ -29,7 +29,7 @@ export default function StoreHome() {
     
     return (
         <>
-            <StoreHeader addToCart={addToCart} cartCount={cartCount} session = {session}/>
+            <StoreHeader addToCart={addToCart} cartCount={cartCount}/>
             <StoreApp addToCart={ addToCart } session = {session}/>
         </>
     );

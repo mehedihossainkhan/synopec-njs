@@ -2,10 +2,10 @@
 import Link from "next/link";
 import {useState} from "react";
 import {usePathname, useRouter} from "next/navigation";
+import { useStore } from "@/context/StoreContext";
 
-
-const StoreHeader = ({cartCount, session}) => {
-
+const StoreHeader = ({cartCount}) => {
+    const { session, setSession } = useStore();
     const [amount, setAmount] = useState(0);
     const router = useRouter();
     const increaseAmount = () => {
@@ -22,6 +22,7 @@ const StoreHeader = ({cartCount, session}) => {
         });
 
         if (res.ok) {
+            setSession(null);
             router.push("/store/login");
         }
     }

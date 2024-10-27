@@ -1,8 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
-import { Next } from "react-bootstrap/esm/PageItem";
+import { NextResponse } from "next/server";
 import DB from "@/db/db";
 export async function GET(req){
-    // get query 
     const { searchParams } = new URL(req.url);
     const instock = searchParams.get('instock');
     const outstock = searchParams.get('outstock');
@@ -23,7 +21,6 @@ export async function GET(req){
     if (type) {
         filter.type = { in: type.split(',') };
     }
-
 
     try{
         //fetch products from the database
@@ -51,7 +48,7 @@ export async function GET(req){
             totalProducts: instockCount + outstockCount,
             searchParams: filter
         });
-        
+
     } catch (error){
         return NextResponse.json({
             success: false,
