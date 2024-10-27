@@ -96,7 +96,7 @@ const StoreApp = () => {
                             </div>
                         </div>
                         <div className="row">
-                            <div className="col-xl-4">
+                            <div className="col-xl-3">
                                 <div className="store-app-side-bar">
                                     <div className="sidebar-thumb m-b-25">
                                         <img src="/img/thumb/thumb-42.png" alt="thumb" />
@@ -205,68 +205,73 @@ const StoreApp = () => {
                                 </div>
                             </div>
 
-                            <div className="col-xl-8 row ">
-                                {products.length > 0 ? (
-                                    products.map((product, index) => (
-                                        <div className="product-list-item col-xl-4" key={index}>
-                                            <div className="product-list-thumb">
-                                                <img src={product.image} alt="thumb" />
-                                            </div>
-                                            <div className="product-list-content">
-                                                <div className="product-list-title">
-                                                    <h4>
-                                                        {product.name}
-                                                    </h4>
+                            <div className="col-xl-9">
+                                <div className='product-list-wrap'>
+                                    {products.length > 0 ? (
+                                        products.map((product, index) => (
+                                            <div className="product-list-item" key={index}>
+                                                <div className="product-list-thumb">
+                                                    <img src={product.img_url} alt={product.name} />
                                                 </div>
-                                                <div className="product-list-category">
-                                                    <h5>
-                                                        {product.category} {product.type} {product.capacity}
-                                                    </h5>
-                                                </div>
-                                                <div className="product-list-price">
-                                                    <h5>
-                                                        {product.price}
-                                                    </h5>
-                                                </div>
-                                                
-                                            </div>
-                                            <div className="product-add-to-cart-btn">
-                                            {
-                                                (() => {
-                                                    const cartItem = cart.find(item => item.product_id === product.product_id);
-                                                    return cartItem ? (
-                                                    <div className="added-to-cart">
-                                                        <button
-                                                            onClick={() => updateItemQuantity(cartItem.product_id, cartItem.quantity + 1)}
-                                                        >
-                                                            +
-                                                        </button>
-                                                        <span>{cartItem.quantity}</span>
-                                                        <button
-                                                            onClick={() => {
-                                                                updateItemQuantity(cartItem.product_id, cartItem.quantity - 1);
-                                                            }}
-                                                        >
-                                                            -
-                                                        </button>
+                                                <div className="product-list-content">
+                                                    <div className="product-list-title">
+                                                        <h4>
+                                                            {product.name}
+                                                        </h4>
                                                     </div>
-                                                
-                                                    ) : (
-                                                        <button onClick={() => addItemToCart(product)}>
-                                                            Add to cart
-                                                        </button>
-                                                    );
-                                                })()
-                                            }
+                                                    <div className="product-list-category">
+                                                        <h5 className='product-capacity'>
+                                                            {product.capacity}
+                                                        </h5>
+                                                        <h5 className='product-type'>
+                                                            {product.category}
+                                                        </h5>
+                                                    </div>
+                                                    <div className="product-list-price">
+                                                        <h5>
+                                                            ৳ {(product.price).toLocaleString("en-US")}
+                                                        </h5>
+                                                    </div>
+                                                    
+                                                </div>
+                                                <div className="product-add-to-cart-btn">
+                                                {
+                                                    (() => {
+                                                        const cartItem = cart.find(item => item.product_id === product.product_id);
+                                                        return cartItem ? (
+                                                        <div className="added-to-cart">
+                                                            <button
+                                                                onClick={() => updateItemQuantity(cartItem.product_id, cartItem.quantity + 1)}
+                                                            >
+                                                                +
+                                                            </button>
+                                                            <span>{cartItem.quantity}</span>
+                                                            <button
+                                                                onClick={() => {
+                                                                    updateItemQuantity(cartItem.product_id, cartItem.quantity - 1);
+                                                                }}
+                                                            >
+                                                                -
+                                                            </button>
+                                                        </div>
+                                                    
+                                                        ) : (
+                                                            <button onClick={() => addItemToCart(product)}>
+                                                                Add to cart
+                                                            </button>
+                                                        );
+                                                    })()
+                                                }
 
+                                                </div>
                                             </div>
+                                        ))
+                                        ) :
+                                        <div className="no-product-found">
+                                            <h3> No Product Found </h3>
                                         </div>
-                                    ))
-                                    ) :
-                                    <div className="no-product-found">
-                                        <h3> No Product Found </h3>
-                                    </div>
-                                }
+                                    }
+                                </div>
                             </div>
                         </div>
                     </div>

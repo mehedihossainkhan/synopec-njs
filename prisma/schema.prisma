@@ -52,6 +52,7 @@ model Product {
   category    String
   type        String
   instock     Boolean  @default(true)
+  img_url     String
   createdat   DateTime
   updatedat   DateTime
 }

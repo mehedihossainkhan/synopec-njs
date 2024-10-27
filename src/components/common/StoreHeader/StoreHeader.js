@@ -130,7 +130,7 @@ const StoreHeader = () => {
                             </div>
                             <div className="cart-subtotal-wrap">
                                 <span>Subtotal</span> <p>৳{
-                                    cart.reduce((acc, item) => acc + item.price * item.quantity, 0)
+                                    (cart.reduce((acc, item) => acc + item.price * item.quantity, 0)).toLocaleString("en-US")
                                     }</p>
                             </div>
                         </div>
