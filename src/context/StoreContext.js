@@ -7,6 +7,10 @@ export const StoreProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
   const [session, setSession] = useState(null);
 
+  const addToCart = (product) => {
+    setCart((prevCart) => [...prevCart, product]);
+  };
+
   useEffect(() => {
     const fetchSession = async () => {
       const res = await fetch("/api/auth/session");
@@ -21,8 +25,47 @@ export const StoreProvider = ({ children }) => {
     fetchSession();
   }, []);
 
+  const addItemToCart = (item) => {
+    setCart((prevCart) => {
+      const updatedCart = [...prevCart];
+      const existingItem = updatedCart.find(cartItem => cartItem.product_id === item.product_id);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        updatedCart.push({ ...item, quantity: 1 });
+      }
+      
+      return updatedCart;
+    });
+  };
+
+  const removeItemFromCart = (itemId) => {
+    setCart((prevCart) => {
+      const updatedCart = prevCart.filter(item => item.id !== itemId);
+      return updatedCart;
+    });
+  };
+
+  const updateItemQuantity = (itemId, quantity) => {
+    setCart((prevCart) => {
+      const updatedCart = prevCart.map(item =>
+        item.id === itemId ? { ...item, quantity } : item
+      );
+      return updatedCart;
+    });
+  };
+
   return (
-    <StoreContext.Provider value={{ cart, setCart, session, setSession }}>
+    <StoreContext.Provider value={{ 
+        cart, 
+        setCart, 
+        session, 
+        setSession,
+        addItemToCart,
+        removeItemFromCart,
+        updateItemQuantity
+      }}>
       {children}
     </StoreContext.Provider>
   );

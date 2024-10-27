@@ -1,8 +1,10 @@
 'use client';
 import { useEffect, useState } from 'react';
-const StoreApp = ({ addToCart }) => {
+import { useStore } from '@/context/StoreContext';
+const StoreApp = () => {
     const [products, setProducts] = useState([]);
     const [instock, setInStock] = useState(0);
+    const {addItemToCart} = useStore();
     const [totalProducts, setTotalProducts] = useState(0);
     const [sort, setSort] = useState({
         instock: false,
@@ -25,7 +27,6 @@ const StoreApp = ({ addToCart }) => {
             outstock: value
         }));
     };
-
     const handleCategoryChange = (e) => {
         const category = e.target.id;
 
@@ -43,7 +44,6 @@ const StoreApp = ({ addToCart }) => {
             }
         });
     }
-
     const handleTypeChange = (e) => {
         const type = e.target.id;
         setSort((prevSort) => {
@@ -228,14 +228,10 @@ const StoreApp = ({ addToCart }) => {
                                                         {product.price}
                                                     </h5>
                                                 </div>
-                                                <div className="product-list-description">
-                                                    <p>
-                                                        {product.description}
-                                                    </p>
-                                                </div>
+                                                
                                             </div>
                                             <div className="product-add-to-cart-btn">
-                                                <button onClick={() => addToCart(addToCart)}>
+                                                <button onClick={() => addItemToCart(product)}>
                                                     Add to cart
                                                 </button>
 

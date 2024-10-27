@@ -1,13 +1,15 @@
 "use client";
 import Link from "next/link";
 import {useState} from "react";
-import {usePathname, useRouter} from "next/navigation";
+import { useRouter} from "next/navigation";
 import { useStore } from "@/context/StoreContext";
 
-const StoreHeader = ({cartCount}) => {
+const StoreHeader = () => {
     const { session, setSession } = useStore();
+    const {cart} = useStore();
     const [amount, setAmount] = useState(0);
     const router = useRouter();
+    
     const increaseAmount = () => {
         setAmount(prevAmount => prevAmount + 1);
     };
@@ -63,7 +65,7 @@ const StoreHeader = ({cartCount}) => {
                                 <button className="cart-btn"  type="button" data-bs-toggle="modal"
                                         data-bs-target="#cartModal">
                                     <img src="/img/vector/vector-18.svg" alt="Cart"/>
-                                    {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
+                                    {cart.length > 0 && <span className="cart-count">{cart.length}</span>}
                                 </button>
                             </div>
 
