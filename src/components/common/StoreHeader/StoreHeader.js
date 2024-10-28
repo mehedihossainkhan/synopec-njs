@@ -31,7 +31,7 @@ const StoreHeader = () => {
 
     return (
         <>
-            <header className="header-section">
+            <header className="header-section header-2">
                 <div className="container">
                     <div className="row align-items-center">
                         <div className="col-xl-3">

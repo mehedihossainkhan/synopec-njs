@@ -13,7 +13,6 @@ export default function StoreLayout ({children}) {
                     <Footer/>
                 </div>
             </StoreProvider>
-
         </>
     );
 }
