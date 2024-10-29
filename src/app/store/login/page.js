@@ -1,5 +1,5 @@
 "use client";
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from "next/link";
 
@@ -9,10 +9,14 @@ export default function Login() {
   const [error, setError] = useState("");
   const router = useRouter();
 
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
-
+    if (!email || !password) {
+      setError("Please fill in all fields.");
+      return;
+    }
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
@@ -65,8 +69,17 @@ export default function Login() {
                       required
                   />
                 </form>
+
               </div>
-              <button className="login-button" for="user-signin" type="submit">Login</button>
+              <button className="login-button" for="user-signin" type="submit" onClick={handleLogin}>Login</button>
+              <div className='bar-container'>
+                <div className='bars'></div>
+                <p className='bar-message'>Don't have an account?</p>
+                <div className='bars'></div>
+              </div>
+              <button className="register-button" for="user-register" 
+                onClick={() => router.push("/store/register")}
+              >Create Your Account</button>
             </div>
           </div>
         </div>

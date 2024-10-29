@@ -24,7 +24,6 @@ model User {
   createdat  DateTime
   updatedat  DateTime
   addresses  Address[]
-  otps       OTP[]
 }
 
 model Address {
@@ -72,10 +71,9 @@ model Product_data {
 
   product         Product  @relation(fields: [product_id], references: [product_id])
 }
-model OTP{
+model Otp{
   otp_id    Int      @id @default(autoincrement())
-  user_id   Int
+  email     String
   code      String
   expireat  DateTime
-  user      User     @relation(fields: [user_id], references: [user_id]) 
 }

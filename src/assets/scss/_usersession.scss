@@ -65,6 +65,82 @@
   text-align: center;
   color: #FFFFFF;
 
+}
 
+.bar-container{
+  margin-top: 35px;
+  margin-bottom: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  .bars{
+    height: 1px;
+    background-color: #989898;
+    width: 100%;
+  }
+  .bar-message{
+    color: #989898;
+    text-wrap: nowrap;
+    margin-bottom: 0;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 16px;
+    leading-trim: both;
+    text-edge: cap;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #989898;
+  }
+}
+.center-items-div{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+}
 
+.subtext-small{
+  color: #989898;
+  margin-bottom: 0;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 16px;
+  leading-trim: both;
+  text-edge: cap;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #989898;
+}
+
+.subtext-link{
+  color: #ED1C24;
+  margin-bottom: 0;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 16px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  text-decoration: underline;
+}
+.register-button{
+  margin-top: 20px;
+  border: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+  background: #d9d9d9;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 20px;
+  line-height:160%;
+  leading-trim: both;
+  text-edge: cap;
+  text-align: center;
+  color: #2c2c2c;
 }
