@@ -1,0 +1,93 @@
+@use "common" as *;
+
+.user-profile-dashboard{
+  background: #FFFFFF;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 24px;
+  width: 100%;
+  margin-bottom: 12px;
+  .user-thumb{
+    width: 65px;
+    button{
+      border: none;
+      background: transparent;
+      img{
+        width: 65px;
+        object-fit: cover;
+        border-radius: 100px;
+        height: 65px;
+      }
+    }
+  }
+  .user-meta-wrap{
+    .title{
+      p{
+        font-weight: 400;
+        font-size: 14px;
+        line-height:229%;
+        color: #2C2C2C;
+        margin-bottom: 0;
+      }
+    }
+    .user-name{
+      p{
+        font-weight: 500;
+        font-size: 22px;
+        line-height:145% ;
+        color: #2C2C2C;
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+.dashboard-head-btn{
+  margin-bottom: 12px;
+  &:last-child{
+    margin-bottom: 0;
+  }
+  button{
+    border: none;
+    background: #FFFFFF;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 20px 25px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height:200%;
+    color: #2C2C2C;
+    @include transition(0.3s);
+    img{
+      @include transition(0.3s);
+    }
+    &:hover{
+      img{
+        filter:brightness(1000000000000000%);
+      }
+      color: #fff;
+      background: #ED1C24;
+    }
+  }
+}
+
+.edit-profile-form-wrapper{
+  h2{}
+  form{
+    .form-group-layout{}
+    .form-group{}
+    input{
+
+    }
+    label{
+
+    }
+    .edit-form-button-wrapper{
+      
+    }
+  }
+}

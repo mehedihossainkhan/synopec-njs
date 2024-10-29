@@ -116,57 +116,28 @@ export default function Page({params}) {
                                     </div>
                                     <div className="typical-data-table-wrap">
                                         <div className="table-title">
-                                            <h4>
-                                                Sinopec Justar J700 C3/SP 52-30 Engine Oil
-                                            </h4>
+                                            <h4>Sinopec Justar J700 C3/SP 52-30 Engine Oil</h4>
                                         </div>
-                                        <div className="types-of-data">
-                                            <div className="properties-data">
-                                                <p>
-                                                    Properties
-                                                </p>
-                                            </div>
-                                            <div className="method-data">
-                                                <p>
-                                                    Method
-                                                </p>
-                                            </div>
-                                            <div className="result-data">
-                                                <p>
-                                                    Results
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div className="table-data-wrap">
-                                            <div className="properties">
-                                                <p>Kinematic viscosity@40°C, mm2/s</p>
-                                                <p>Kinematic viscosity@100°C, mm2/s</p>
-                                                <p>Viscosity Index</p>
-                                                <p>Low Temperature Pumpability(MRV) @-35°C, mPa.s</p>
-                                                <p>Pour point, °C</p>
-                                                <p>Flash point (COC), °C</p>
-                                                <p>Density @ 15°C, kg/l</p>
-                                            </div>
-                                            <div className="method">
-                                                <p>ASTM D445</p>
-                                                <p>ASTM D445</p>
-                                                <p>ASTM D2270</p>
-                                                <p>ASTM D4684</p>
-                                                <p>ASTM D97</p>
-                                                <p>ASTM D92</p>
-                                                <p>ASTM D4052</p>
-                                            </div>
-                                            <div className="result">
-                                                <p>69.70</p>
-                                                <p>11.91</p>
-                                                <p>168</p>
-                                                <p>21500</p>
-                                                <p>-42</p>
-                                                <p>230</p>
-                                                <p>0.843</p>
-                                            </div>
+                                        <div>
+                                            <table>
+                                                <thead>
+                                                <tr className="types-of-data">
+                                                    <th>Properties</th>
+                                                    <th>Method</th>
+                                                    <th>Results</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr className="table-data-wrap">
+                                                    <td>Kinematic viscosity@40°C, mm²/s</td>
+                                                    <td>ASTM D445</td>
+                                                    <td>69.70</td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
                                         </div>
                                     </div>
+
                                 </div>
                             </div>
                             <div className="col-xl-12">
@@ -179,7 +150,8 @@ export default function Page({params}) {
                                     <div className="specifications-table-wrap">
                                         <div className="table-title">
                                             <h4>
-                                                SINOPEC JUSTAR J700 C3/SP 5W-30 Engine Oil meets the performance requirements of the following industry and OEM specifications:
+                                                SINOPEC JUSTAR J700 C3/SP 5W-30 Engine Oil meets the performance
+                                                requirements of the following industry and OEM specifications:
                                             </h4>
                                         </div>
                                         <div className="types-of-specifications">
@@ -197,13 +169,13 @@ export default function Page({params}) {
                                                             </p>
                                                         </div>
                                                     </>
-                                            )}
+                                                )}
                                             {
                                                 product.acea_classnamification && (
                                                     <>
                                                         <div className="specifications">
                                                             <p>
-                                                                ACEA classNameification
+                                                            ACEA classNameification
                                                             </p>
                                                         </div>
                                                         <div className="specifications">

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from "next/link";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -35,26 +36,42 @@ export default function Login() {
   };
 
   return (
-    <div>
-      <h1>Login</h1>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <form onSubmit={handleLogin}>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email"
-          required
-        />
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Password"
-          required
-        />
-        <button type="submit">Login</button>
-      </form>
-    </div>
+    <>
+      <div class="login-page-wrap p-t-65">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-xl-7">
+              <div class="common-user-form-wrap">
+                <h1>Account Login</h1>
+                {error && <p style={{color: "red"}}>{error}</p>}
+                <form id="user-signin" onSubmit={handleLogin}>
+                  <label>Phone/Email*</label>
+                  <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Email"
+                      required
+                  />
+                  <div class="label-wrap">
+                    <label>Password*</label>
+                    <Link href="/"><p> Forgot Password?</p></Link>
+                  </div>
+                  <input
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Password"
+                      required
+                  />
+                </form>
+              </div>
+              <button className="login-button" for="user-signin" type="submit">Login</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </>
   );
 }
