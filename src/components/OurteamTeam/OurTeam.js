@@ -14,7 +14,7 @@ const OurTeam = () => {
                             </h2>
                         </div>
                     </div>
-                    <div className="row align-items-center">
+                    <div className="row align-items-center p-b-65">
                         <div className="col-xl-5">
                             <div className="team-member-thumb">
                                 <img src="/img/thumb/thumb-30.png" alt="thumb"/>
@@ -28,69 +28,56 @@ const OurTeam = () => {
                                 Managing Director
                             </p>
                             <p className="team-member-desc">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam
+                                Nafiur Rahman graduated with an Electrical Engineering degree from the National
+                                University of Singapore and brings his experience in the Oil & Gas sector to the
+                                company. He contributes to the growth and diversification strategy of the company.
                             </p>
                         </div>
                     </div>
-                    <div className="row align-items-center team-row">
+                    <div className="row align-items-center p-b-65 team-row">
                         <div className="col-xl-7">
                             <h4 className="team-member-name">
-                                Nafiur Rahman
+                                Chowdhury Manarat Mahfuza
                             </h4>
                             <p className="team-member-designation">
-                                Managing Director
+                                Chairman
                             </p>
                             <p className="team-member-desc">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam
+                                With a doctorate in Business and Master from University College London (UCL), Ms.
+                                Mahfuza brings with her years of experience and relationships in Bangladesh which adds
+                                unparalleled value to the company.
                             </p>
                         </div>
                         <div className="col-xl-5">
                             <div className="team-member-thumb">
-                                <img src="/img/thumb/thumb-30.png" alt="thumb"/>
+                                <img src="/img/thumb/thumb-45.png" alt="thumb"/>
                             </div>
                         </div>
 
                     </div>
-                    <div className="row align-items-center">
+                    <div className="row align-items-center ">
                         <div className="col-xl-5">
                             <div className="team-member-thumb">
-                                <img src="/img/thumb/thumb-30.png" alt="thumb"/>
+                                <img src="/img/thumb/thumb-46.png" alt="thumb"/>
                             </div>
                         </div>
                         <div className="col-xl-7">
                             <h4 className="team-member-name">
-                                Nafiur Rahman
+                                Tahsin Rahman
                             </h4>
                             <p className="team-member-designation">
-                                Managing Director
+                                Director
                             </p>
                             <p className="team-member-desc">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam
+                                Tahsin Rahman has been an influential leader at General Engineers Ltd. since 2018,
+                                holding the position of Director. He dynamic approach and strategic vision have played a
+                                pivotal role in driving the company’s lubricant sales to new heights. As the head of the
+                                sales team, Tahsin has meticulously structured operations, fostering a results-driven
+                                culture that emphasizes collaboration and innovation. Her leadership is marked by a
+                                hands-on approach to developing and nurturing key client relationships, securing new
+                                partnerships and expanding the company’s market reach.
                             </p>
                         </div>
-                    </div>
-                    <div className="row align-items-center team-row">
-                        <div className="col-xl-7">
-                            <h4 className="team-member-name">
-                                Nafiur Rahman
-                            </h4>
-                            <p className="team-member-designation ">
-                                Managing Director
-                            </p>
-                            <p className="team-member-desc ">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam
-                            </p>
-                        </div>
-                        <div className="col-xl-5">
-                            <div className="team-member-thumb">
-                                <img src="/img/thumb/thumb-30.png" alt="thumb"/>
-                            </div>
-                        </div>
-
                     </div>
                 </div>
             </section>

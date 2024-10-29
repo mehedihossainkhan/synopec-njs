@@ -1,6 +1,6 @@
 "use client"
 import "@/public/fonts/plusjankatrasans.css";
-import "@/public/custom-boostrap-js/bootstrap.bundle.min.js";
+import "@/public/custom-boostrap-js/bootstrap.min.js";
 import "@/public/all.min";
 import "@/assets/css/bootstrap.min.css";
 import "@/assets/css/spacing.css";
