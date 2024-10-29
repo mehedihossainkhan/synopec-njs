@@ -25,7 +25,17 @@ export async function GET(req){
     try{
         //fetch products from the database
         const products = await DB.product.findMany({
-            where: filter
+            where: filter,
+            select: {
+                product_id: true,
+                name: true,
+                price: true,
+                instock: true,
+                category: true,
+                type: true,
+                capacity: true,
+                img_url: true
+            }
         });
 
         const instockCount = await DB.product.count({

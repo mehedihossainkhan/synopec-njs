@@ -44,19 +44,34 @@ model Address {
 }
 
 model Product {
-  product_id  Int      @id @default(autoincrement())
-  name        String
-  description String
-  price       Float
-  capacity    String
-  category    String
-  type        String
-  instock     Boolean  @default(true)
-  img_url     String
-  createdat   DateTime
-  updatedat   DateTime
+  product_id                    Int      @id @default(autoincrement())
+  name                          String
+  description                   String
+  application                   String
+  price                         Float
+  capacity                      String
+  category                      String
+  type                          String
+  api_service_classnamification String?
+  acea_classnamification        String?
+  oem_specifications            String?
+  instock                       Boolean  @default(true)
+  img_url                       String
+  createdat                     DateTime
+  updatedat                     DateTime
+
+  product_data Product_data[]
 }
 
+model Product_data {
+  data_id Int      @id @default(autoincrement())
+  product_id      Int
+  name            String
+  method          String
+  results         String
+
+  product         Product  @relation(fields: [product_id], references: [product_id])
+}
 model OTP{
   otp_id    Int      @id @default(autoincrement())
   user_id   Int

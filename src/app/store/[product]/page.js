@@ -1,8 +1,22 @@
 'use client';
-
+import {useState, useEffect} from "react";
 export default function Page({params}) {
+    const [product, setProduct] = useState(null);
+
+    useEffect(() => {
+        fetch(`/api/store/getproductbyid?id=${params.product}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    setProduct(data.product);
+                    console.log(data.product);
+                }
+            });
+    }, []);
+    
     return (
         <>
+            {product && (
             <div className="product-single-template p-t-65">
                 <section className="product-details-section">
                     <div className="container">
@@ -10,14 +24,14 @@ export default function Page({params}) {
                             <div className="col-xl-5">
                                 <div className="product-single-thumb-wrap single-card-layout">
                                     <div className="product-single-main-thumb">
-                                        <img src="/img/thumb/thumb-37.png" alt="thumb"/>
+                                        <img src={product.img_url} alt="thumb"/>
                                     </div>
                                     <div className="product-single-sub-thumb">
                                         <div className="sub-thumb">
-                                            <img src="/img/thumb/thumb-38.png" alt=""/>
+                                            <img src={product.img_url} alt=""/>
                                         </div>
                                         <div className="sub-thumb">
-                                            <img src="/img/thumb/thumb-38.png" alt=""/>
+                                            <img src={product.img_url} alt=""/>
                                         </div>
                                     </div>
                                 </div>
@@ -26,18 +40,18 @@ export default function Page({params}) {
                                 <div className="product-single-content-wrap single-card-layout">
                                     <div className="product-single-common-title ">
                                         <h2>
-                                            Justar J700 C3/SP 5W-30
+                                            {product.name}
                                         </h2>
                                     </div>
                                     <div className="product-single-tag-wrap">
                                         <div className="product-single-tag">
                                             <p>
-                                                4 litters
+                                                {product.capacity}
                                             </p>
                                         </div>
                                         <div className="product-single-tag">
                                             <p>
-                                                Fully Synthetic
+                                                {product.category}
                                             </p>
                                         </div>
                                     </div>
@@ -46,14 +60,7 @@ export default function Page({params}) {
                                             Product Description
                                         </p>
                                         <span>
-                                                SINOPEC JUSTAR J700 C3/SP 5W-30 Engine Oil is formulated with fully
-                                            synthetic base oils and high-quality multifunctional additives. It provides
-                                            excellent oxidation resistance, deposit and wear protection and can meets
-                                            the requirements of some European automobile OEMs’ specifications. It’s well
-                                            compatible with the exhaust after treatment system (GPF/DPF/TWC). Specially
-                                            designed to meet the requirements of GM Dexos2, ACEA C3 for light duty
-                                            diesel engines; also suitable for petrol engines that require an API
-                                            SP/SN quality oil.
+                                                {product.description}
                                         </span>
                                     </div>
                                     <div className="product-price">
@@ -61,7 +68,7 @@ export default function Page({params}) {
                                             750 tk
                                         </span>
                                         <p>
-                                            650 tk
+                                            {product.price} tk
                                         </p>
                                     </div>
                                     <div className="product-single-btn-wrap">
@@ -95,11 +102,7 @@ export default function Page({params}) {
                                     </div>
                                     <div className="product-single-aplication-description">
                                         <p>
-                                            Suitable for high-performance petrol, diesel, E10, LPG and CNG/LNG passenger
-                                            cars or SUV, MPV and other light duty vehicles (esp. European brands),
-                                            especially engines with various new exhaust emission technologies including
-                                            GPF/DPF/TWC and turbocharging (TGDI/GDI/TFSI), variable timing valve (VVT),
-                                            double injection, automatic start stop, hybrid power and etc.
+                                            {product.application}
                                         </p>
                                     </div>
                                 </div>
@@ -180,50 +183,62 @@ export default function Page({params}) {
                                             </h4>
                                         </div>
                                         <div className="types-of-specifications">
-                                            <div className="specifications">
-                                                <p>
-                                                    API Service classNameification
-                                                </p>
-                                            </div>
-                                            <div className="specifications">
-                                                <p>
-                                                    Petrol/Gasoline: SP and earlier specifications
-                                                </p>
-                                            </div>
-                                            <div className="specifications">
-                                                <p>
-                                                    ACEA classNameification
-                                                </p>
-                                            </div>
-                                            <div className="specifications">
-                                                <p>
-                                                    C3
-                                                </p>
-                                            </div>
-                                            <div className="specifications">
-                                                <p>
-                                                    OEM Specifications
-                                                </p>
-                                            </div>
-                                            <div className="specifications">
-                                                <p>
-                                                    MB-Approval 229.31;
-                                                    <br/>
-                                                    MB-Approval 229.51;
-                                                    <br/>
-                                                    MB-Approval 229.52;
-                                                    <br/>
-                                                    BMW LL-04;
-                                                    <br/>
-                                                    GM Dexos2;
-                                                    <br/>
-                                                    Opel OV040 1547;
-                                                    <br/>
-                                                    PSA B71 2290;
-                                                    <br/>
-                                                    Renault RN17
-                                                </p>
-                                            </div>
+                                            {
+                                                product.api_service_classnamification && (
+                                                    <>
+                                                        <div className="specifications">
+                                                            <p>
+                                                                API Service classNameification
+                                                            </p>
+                                                        </div>
+                                                        <div className="specifications">
+                                                            <p>
+                                                                {product.api_service_classnamification}
+                                                            </p>
+                                                        </div>
+                                                    </>
+                                            )}
+                                            {
+                                                product.acea_classnamification && (
+                                                    <>
+                                                        <div className="specifications">
+                                                            <p>
+                                                                ACEA classNameification
+                                                            </p>
+                                                        </div>
+                                                        <div className="specifications">
+                                                            <p>
+                                                                {product.acea_classnamification}
+                                                            </p>
+                                                        </div>
+                                                    </>
+
+                                            )}
+                                            {
+                                                product.oem_specifications && (
+                                                    <>
+                                                        <div className="specifications">
+                                                            <p>
+                                                                OEM Specifications
+                                                            </p>
+                                                        </div>
+                                                        <div className="specifications">
+                                                            <p>
+                                                                {product.oem_specifications.split(';').map((spec, index, array) => (
+                                                                    <>
+                                                                        {spec}
+                                                                        {index < array.length - 1 && (
+                                                                            <>
+                                                                                ;<br />
+                                                                            </>
+                                                                        )}
+                                                                    </>
+                                                                ))}
+                                                            </p>
+                                                        </div>
+                                                    </>
+                                            )}
+                                            
                                         </div>
                                     </div>
                                 </div>
@@ -234,6 +249,7 @@ export default function Page({params}) {
                     </div>
                 </section>
             </div>
+            )}
         </>
     )
 }

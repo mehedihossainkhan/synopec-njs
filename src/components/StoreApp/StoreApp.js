@@ -1,11 +1,13 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useStore } from '@/context/StoreContext';
+import { useRouter } from 'next/navigation';
 const StoreApp = () => {
     const [products, setProducts] = useState([]);
     const [instock, setInStock] = useState(0);
     const {addItemToCart, cart, updateItemQuantity} = useStore();
     const [totalProducts, setTotalProducts] = useState(0);
+    const router = useRouter();
     const [sort, setSort] = useState({
         instock: false,
         outstock: false,
@@ -209,7 +211,9 @@ const StoreApp = () => {
                                 <div className='product-list-wrap'>
                                     {products.length > 0 ? (
                                         products.map((product, index) => (
-                                            <div className="product-list-item" key={index}>
+                                            <div className="product-list-item" key={index} onClick={() =>{
+                                                router.push(`store/${product.product_id}`);
+                                            }}>
                                                 <div className="product-list-thumb">
                                                     <img src={product.img_url} alt={product.name} />
                                                 </div>
