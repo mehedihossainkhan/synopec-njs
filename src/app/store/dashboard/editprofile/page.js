@@ -30,7 +30,7 @@ export default function EditProfile () {
 
                            <div class="edit-from-button-wrap">
                                <button type="button" onClick="goBack()">Go Back</button>
-                               <button type="submit">Save Changes</button>
+                               <button class="save-btn" type="submit">Save Changes</button>
                            </div>
                        </form>
 
