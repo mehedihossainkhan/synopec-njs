@@ -2,6 +2,7 @@
 
 
 .hero-section {
+  
   .carousel-caption {
     left: 0 !important;
     text-align: right;
@@ -11,15 +12,27 @@
     justify-content: flex-end;
     align-items: flex-end;
   }
+  .carousel-item:nth-child(even){
+    .carousel-caption{
+      text-align: left;
+      align-items: flex-start;
+      left: 15% !important;
 
+      .hero-body{
+        text-align: left;
+        color: #2C2C2C;
+        ;
+      }
+    }
+    
+  }
+  
   .hero-title {
     font-weight: 800;
     font-size: 64px;
     line-height: 81px;
     color: #ED1C24;
   }
-
-
 
   .hero-body {
     max-width: 503px;
@@ -32,7 +45,6 @@
     span {
       color: $theme-color;
     }
-
   }
 }
 .hero-btn {

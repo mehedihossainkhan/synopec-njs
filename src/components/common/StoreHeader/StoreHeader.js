@@ -107,7 +107,7 @@ const StoreHeader = () => {
                                     cart.map((item) => (
                                         <div className="cart-item" key={item.id}>
                                             <div className="product-thumb">
-                                                <img src={item.image || "/img/thumb/thumb-37.png"} alt={item.name} />
+                                                <img src={item.img_url|| "/img/thumb/thumb-37.png"} alt={item.name} />
                                             </div>
                                             <div className="cart-product-content-wrap">
                                                 <div className="product-name">
@@ -117,9 +117,11 @@ const StoreHeader = () => {
                                                     <span>৳{item.price}</span>
                                                 </div>
                                                 <div className="product-amount">
-                                                    <button onClick={() => updateItemQuantity(item.product_id, item.quantity - 1)}>-</button>
+                                                    <button className="minus-btn" onClick={() => updateItemQuantity(item.product_id, item.quantity - 1)}><i class="fa-solid fa-minus"></i></button>
                                                     <span>{item.quantity}</span>
-                                                    <button onClick={() => updateItemQuantity(item.product_id, item.quantity + 1)}>+</button>
+                                                    <button onClick={() => updateItemQuantity(item.product_id, item.quantity + 1)}>
+                                                        <i class="fa-solid fa-plus"></i>
+                                                    </button>
                                                 </div>
                                             </div>
                                             

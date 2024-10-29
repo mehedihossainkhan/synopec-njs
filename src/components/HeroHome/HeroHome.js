@@ -28,24 +28,20 @@ const HeroHome = () => {
                                         </div>
                                     </div>
                                     <div className="carousel-item ">
-                                        <img src="/img/thumb/thumb-1.png" className="d-block w-100" alt="..."/>
+                                        <img src="/img/thumb/thumb-43.png" className="d-block w-100" alt="..."/>
                                         <div className="carousel-caption">
-                                            <h2 className="hero-title text-right m-b-0">Benz & Sinopec</h2>
-                                            <p className="hero-body text-right m-b-50">Hand shaking of two Giants bring
-                                                incessant
-                                                innovation to <span> technology</span></p>
-                                            <a href="#" className="hero-btn"> Visit Store <img
+                                            <h2 className="hero-title text-right m-b-0">Best Solution For a<br /> Powerful Engine</h2>
+                                            <p className="hero-body text-right m-b-50">Try our uniquely formulated Mercedes-Benz genuine engine oil.</p>
+                                            <a href="#" className="hero-btn"> Shop Now <img
                                                 src="/img/vector/vector-13.svg" alt="vector"/></a>
                                         </div>
                                     </div>
                                     <div className="carousel-item ">
-                                        <img src="/img/thumb/thumb-1.png" className="d-block w-100" alt="..."/>
+                                        <img src="/img/thumb/thumb-44.png" className="d-block w-100" alt="..."/>
                                         <div className="carousel-caption">
-                                            <h2 className="hero-title text-right m-b-0">Benz & Sinopec</h2>
-                                            <p className="hero-body text-right m-b-50">Hand shaking of two Giants bring
-                                                incessant
-                                                innovation to <span> technology</span></p>
-                                            <a href="#" className="hero-btn"> Visit Store <img
+                                            <h2 className="hero-title text-right m-b-0">Stronger Power &<br /> Smooth Feeling</h2>
+                                            <p className="hero-body text-right m-b-50">Try our uniquely formulated 100% synthetic engine oil specially made for trucks and buses.</p>
+                                            <a href="#" className="hero-btn"> Shop Now <img
                                                 src="/img/vector/vector-13.svg" alt="vector"/></a>
                                         </div>
                                     </div>

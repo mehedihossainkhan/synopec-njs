@@ -211,13 +211,13 @@ const StoreApp = () => {
                                 <div className='product-list-wrap'>
                                     {products.length > 0 ? (
                                         products.map((product, index) => (
-                                            <div className="product-list-item" key={index} onClick={() =>{
-                                                router.push(`store/${product.product_id}`);
-                                            }}>
+                                            <div className="product-list-item" key={index} >
                                                 <div className="product-list-thumb">
                                                     <img src={product.img_url} alt={product.name} />
                                                 </div>
-                                                <div className="product-list-content">
+                                                <div className="product-list-content" onClick={() =>{
+                                                    router.push(`store/${product.product_id}`);
+                                                }}>
                                                     <div className="product-list-title">
                                                         <h4>
                                                             {product.name}
@@ -245,22 +245,22 @@ const StoreApp = () => {
                                                         return cartItem ? (
                                                         <div className="added-to-cart">
                                                             <button
-                                                                onClick={() => updateItemQuantity(cartItem.product_id, cartItem.quantity + 1)}
-                                                            >
-                                                                +
-                                                            </button>
-                                                            <span>{cartItem.quantity}</span>
-                                                            <button
                                                                 onClick={() => {
                                                                     updateItemQuantity(cartItem.product_id, cartItem.quantity - 1);
                                                                 }}
                                                             >
-                                                                -
+                                                                <i class="fa-solid fa-minus"></i>
+                                                            </button>
+                                                            <span>{cartItem.quantity}</span>
+                                                            <button className='plus-btn'
+                                                                onClick={() => updateItemQuantity(cartItem.product_id, cartItem.quantity + 1)}
+                                                            >
+                                                                <i class="fa-solid fa-plus"></i>
                                                             </button>
                                                         </div>
                                                     
                                                         ) : (
-                                                            <button onClick={() => addItemToCart(product)}>
+                                                            <button className='add-to-cart-btn' onClick={() => addItemToCart(product)}>
                                                                 Add to cart
                                                             </button>
                                                         );

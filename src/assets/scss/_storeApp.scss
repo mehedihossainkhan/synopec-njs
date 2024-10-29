@@ -60,13 +60,15 @@
   border-radius: 15px;
   padding: 18px 20px;
   max-width: 260px;
-  cursor: pointer;
   .product-list-thumb{
     margin-bottom: 10px;
     text-align: center;
     img{
       max-width: 160px;
     }
+  }
+  .product-list-content{
+    cursor: pointer;
   }
   .product-list-category{
     display: flex;
@@ -133,7 +135,10 @@
   justify-content: space-around;
   gap: 16px;
   .product-add-to-cart-btn{
-    button{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .add-to-cart-btn{
       display: inline-flex;
       gap: 7px;
       border: none;
@@ -151,6 +156,38 @@
 
 
 
+    }
+
+    .added-to-cart{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 140px;
+      width: 100%;
+      filter: drop-shadow(0px 0px 19.4px rgba(0, 0, 0, 0.09));
+      border-radius: 99999px;
+      padding: 8px 10px;
+      background: #FFF;
+      button{
+        aspect-ratio: 1;
+        width: 30px;
+        border-radius: 9999px;
+        font-size: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        background: transparent;
+        color: #2C2C2C;
+        
+        border: 1.5px solid #2c2c2c;
+      }
+
+      .plus-btn{
+        background: #ED1C24;
+        color: #FFF;
+        border: none;
+      }
     }
   }
 }

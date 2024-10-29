@@ -116,9 +116,14 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 14px;
+    font-size: 10px;
     line-height: 1;
     border-radius: 100px;
+  }
+  .minus-btn{
+    border: 1.5px solid #2c2c2c;
+    background: transparent;
+    color: #2C2C2C;
   }
 
 }
