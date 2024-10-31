@@ -15,6 +15,8 @@ const StoreApp = () => {
         type: []
     });
 
+    console.log(cart);
+
     const handleInstockChange = (e) => {
         const value = e.target.checked;
         setSort(prevSort => ({

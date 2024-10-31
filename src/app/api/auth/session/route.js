@@ -2,13 +2,11 @@
 import { NextResponse } from 'next/server';
 import jwt from 'jsonwebtoken';
 import DB from "@/db/db"; // Ensure you have access to your database
-import Email from 'next-auth/providers/email';
 
 const SECRET_KEY = process.env.JWT_SECRET || 'your-secret-key';
 
 export async function GET(req) {
   const token = req.cookies.get('token'); // Use NextResponse to access cookies
-  console.log(token);
   if (!token) {
     return NextResponse.json({ message: "Not authenticated" }, { status: 401 });
   }
@@ -26,7 +24,6 @@ export async function GET(req) {
     }
 
     // Return the user data along with the session confirmation
-    console.log(user);
     return NextResponse.json({ 
         email: user.email,
         isAdmin: user.isadmin,
