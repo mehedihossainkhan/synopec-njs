@@ -5,7 +5,7 @@ export default function EditProfile () {
         <>
                <div class="dashboard-edit-profile">
                    <div class="edit-profile-form-wrapper">
-                       <h2>Edit Profile</h2>
+                       <h2>Change Password</h2>
                        <form>
                            <div class="form-group-layout">
                                <div class="form-group">
@@ -28,7 +28,7 @@ export default function EditProfile () {
                                <input type="tel" id="phone" name="phone" placeholder="+880 17XX XXX XXX" required/>
                            </div>
 
-                           <div class="edit-from-button-wrap">
+                           <div class="edit-from-button-wrap p-t-35">
                                <button type="button" onClick="goBack()">Go Back</button>
                                <button class="save-btn" type="submit">Save Changes</button>
                            </div>

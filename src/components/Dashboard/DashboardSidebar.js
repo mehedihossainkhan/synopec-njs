@@ -8,7 +8,7 @@ const DashboardSidebar = () => {
                 <a class="user-profile-dashboard" href="/store/dashboard">
                     <div class="user-thumb">
                         <button >
-                            <img src="/img/thumb/thumb-30.png" alt=""/>
+                            <img src="/img/thumb/thumb-47.png" alt=""/>
                         </button>
 
                     </div>
@@ -26,10 +26,12 @@ const DashboardSidebar = () => {
                     </div>
                 </a>
                 <div class="dashboard-head-btn">
+                    <Link href="/store/dashboard/myorders">
                     <button>
                         <img src="/img/vector/vector-21.svg" alt="vector"/>
                         My Orders
                     </button>
+                    </Link>
                 </div>
                 <div class="dashboard-head-btn">
                     <Link href="/store/dashboard/editprofile">

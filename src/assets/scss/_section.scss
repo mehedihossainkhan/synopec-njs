@@ -2,14 +2,17 @@
 
 
 .hero-section {
-  
+  .carousel-item{
+    align-items: center;
+  }
   .carousel-caption {
     left: 0 !important;
     text-align: right;
-    bottom: 20%;
+    bottom: 50%;
+    transform: translateY(50%);
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: center;
     align-items: flex-end;
   }
   .carousel-item:nth-child(even){
@@ -433,6 +436,7 @@ P{
     display: flex;
     gap: 5px;
     align-items: center;
+    justify-content: center;
     font-weight: 400;
     font-size: 18px;
     line-height:1;

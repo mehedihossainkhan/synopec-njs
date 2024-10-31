@@ -15,10 +15,10 @@ const HeroHome = () => {
                                     <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
                                             aria-label="Slide 3"></button>
                                 </div>
-                                <div className="carousel-inner">
+                                <div className="carousel-inner ">
                                     <div className="carousel-item active">
                                         <img src="/img/thumb/thumb-1.png" className="d-block w-100" alt="..."/>
-                                        <div className="carousel-caption">
+                                        <div className="carousel-caption sld-1-caption">
                                             <h2 className="hero-title text-right m-b-0">Benz & Sinopec</h2>
                                             <p className="hero-body text-right m-b-50">Hand shaking of two Giants bring
                                                 incessant
