@@ -116,7 +116,7 @@ export default function Page({params}) {
                                     </div>
                                     <div className="typical-data-table-wrap">
                                         <div className="table-title">
-                                            <h4>Sinopec Justar J700 C3/SP 52-30 Engine Oil</h4>
+                                            <h4 className="m-b-0 ">{product.name} {product.type}</h4>
                                         </div>
                                         <div>
                                             <table>
@@ -128,11 +128,15 @@ export default function Page({params}) {
                                                 </tr>
                                                 </thead>
                                                 <tbody>
-                                                <tr className="table-data-wrap">
-                                                    <td>Kinematic viscosity@40°C, mm²/s</td>
-                                                    <td>ASTM D445</td>
-                                                    <td>69.70</td>
-                                                </tr>
+                                                {
+                                                    product.product_data.map((data, index) => (
+                                                        <tr className="table-data-wrap">
+                                                            <td>{data.name}</td>
+                                                            <td>{data.method}</td>
+                                                            <td>{data.results}</td>
+                                                        </tr>
+                                                    ))
+                                                }
                                                 </tbody>
                                             </table>
                                         </div>
@@ -149,56 +153,25 @@ export default function Page({params}) {
                                     </div>
                                     <div className="specifications-table-wrap">
                                         <div className="table-title">
-                                            <h4>
-                                                SINOPEC JUSTAR J700 C3/SP 5W-30 Engine Oil meets the performance
+                                            <h4 className="m-b-0 p-l-20 p-r-20">
+                                                {product.name} {product.type} meets the performance
                                                 requirements of the following industry and OEM specifications:
                                             </h4>
                                         </div>
                                         <div className="types-of-specifications">
                                             {
-                                                product.api_service_classnamification && (
+                                                product.product_specification.map((spec, index) => (
                                                     <>
                                                         <div className="specifications">
                                                             <p>
-                                                                API Service classNameification
+                                                                {spec.name}
                                                             </p>
                                                         </div>
                                                         <div className="specifications">
                                                             <p>
-                                                                {product.api_service_classnamification}
-                                                            </p>
-                                                        </div>
-                                                    </>
-                                                )}
-                                            {
-                                                product.acea_classnamification && (
-                                                    <>
-                                                        <div className="specifications">
-                                                            <p>
-                                                            ACEA classNameification
-                                                            </p>
-                                                        </div>
-                                                        <div className="specifications">
-                                                            <p>
-                                                                {product.acea_classnamification}
-                                                            </p>
-                                                        </div>
-                                                    </>
-
-                                            )}
-                                            {
-                                                product.oem_specifications && (
-                                                    <>
-                                                        <div className="specifications">
-                                                            <p>
-                                                                OEM Specifications
-                                                            </p>
-                                                        </div>
-                                                        <div className="specifications">
-                                                            <p>
-                                                                {product.oem_specifications.split(';').map((spec, index, array) => (
+                                                                {spec.value.split(';').map((value, index, array) => (  
                                                                     <>
-                                                                        {spec}
+                                                                        {value}
                                                                         {index < array.length - 1 && (
                                                                             <>
                                                                                 ;<br />
@@ -206,10 +179,12 @@ export default function Page({params}) {
                                                                         )}
                                                                     </>
                                                                 ))}
+
                                                             </p>
                                                         </div>
                                                     </>
-                                            )}
+                                                ))
+                                            }
                                             
                                         </div>
                                     </div>

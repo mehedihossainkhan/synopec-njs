@@ -7,15 +7,31 @@ export async function GET(req) {
 
     try {
         // fetch product from the database
-        const product = await DB.product.findUnique({
+        const productWithDetails = await DB.product.findUnique({
             where: {
-                product_id: parseInt(id)
-            }
-        });
+              product_id: parseInt(id),
+            },
+            include: {
+              product_data: {
+                
+                select: {
+                  name: true,
+                  method: true,
+                  results: true,
+                },
+              },
+              product_specification: {
+                select: {
+                  name: true,
+                  value: true,
+                },
+              },
+            },
+          });
 
         return NextResponse.json({
             success: true,
-            product: product
+            product: productWithDetails
         });
 
     } catch (error) {

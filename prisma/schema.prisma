@@ -53,9 +53,6 @@ model Product {
   capacity                      String
   category                      String
   type                          String
-  api_service_classnamification String?
-  acea_classnamification        String?
-  oem_specifications            String?
   instock                       Boolean  @default(true)
   img_url                       String
   createdat                     DateTime
@@ -63,6 +60,7 @@ model Product {
 
   product_data Product_data[]
   cart         Cart[]
+  product_specification Product_specification[]
 }
 
 model Product_data {
@@ -73,6 +71,15 @@ model Product_data {
   results         String
 
   product         Product  @relation(fields: [product_id], references: [product_id])
+}
+
+model Product_specification {
+  spec_id    Int      @id @default(autoincrement())
+  name       String
+  value      String
+  product_id Int
+
+  product    Product  @relation(fields: [product_id], references: [product_id])
 }
 model Otp{
   otp_id    Int      @id @default(autoincrement())
