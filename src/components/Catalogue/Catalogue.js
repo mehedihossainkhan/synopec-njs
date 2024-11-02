@@ -41,7 +41,7 @@ const Catalogue = () => {
                                             </a>
                                             {/* Contact Us button */}
                                             <Link href="/contact" className="catalogue-btn-2">
-                                                <img src="/img/vector/vector-14.svg" alt="Contact Us" /> Contact Us
+                                                <img src="/img/vector/vector-14.svg" alt="Contact Us" /> Download
                                             </Link>
                                         </div>
                                     </div>
