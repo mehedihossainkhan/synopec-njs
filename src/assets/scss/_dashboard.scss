@@ -127,27 +127,28 @@
       color: #2C2C2C;
       margin-bottom: 8px;
     }
-    .edit-from-button-wrap{
-      display: flex;
-      gap: 15px;
-      justify-content: flex-end;
-        button{
-          border: none;
-          background-color: #D9D9D9;
-          border-radius: 5px;
-          padding: 10px 60px;
-          font-weight: 400;
-          font-size: 18px;
-          line-height: 178% ;
-          text-align: center;
-          color: #2C2C2C;
-          
-        }
-      .save-btn{
-        background: #ED1C24;
-        color: #fff;
-      }
-    }
+
+  }
+}
+.edit-from-button-wrap{
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+  button{
+    border: none;
+    background-color: #D9D9D9;
+    border-radius: 5px;
+    padding: 10px 60px;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 178% ;
+    text-align: center;
+    color: #2C2C2C;
+    width: 100%;
+  }
+  .save-btn{
+    background: #ED1C24;
+    color: #fff;
   }
 }
 .label-select-wrap{
@@ -192,14 +193,42 @@
   width: 100%;
 }
 .dashboard-orders{
-
-  .accordion-button{
+  .accordion{
     display: flex;
     flex-direction: column;
+    gap: 16px;
+  }
+  .accordion-item{
+    border-radius: 8px;
+  }
+  .order-border{
+    padding-bottom: 15px;
+    width: 100%;
+    border-bottom: 2px solid #d1d1d1;
+  }
+  .accordion-button{
+    display: flex;
+    flex-direction: row;
     text-align: left;
     width: 100%;
     align-items: flex-start;
-    padding-bottom: 0;
+    padding:38px 40px;
+    border-radius: 8px;
+    overflow: hidden;
+    &:focus{
+      outline: none;
+    }
+  }
+  .accordion-button:focus {
+    z-index: 3;
+    border-color:transparent;
+    outline: 0;
+    box-shadow:none;
+    background: transparent;
+  }
+  .accordion-button:not(.collapsed) {
+    background-color:#fff;
+
   }
   .accordion-header{
 
@@ -250,8 +279,7 @@
     font-size: 10px;
     line-height: 191%;
     color: #B1B1B1;
-
-
+    position: relative;
   }
 
   ol.progtrckr[data-progtrckr-steps="2"] li { width: 49%; }
@@ -273,6 +301,11 @@
   }
 
   ol.progtrckr li:after {
+    content: "Wed, 1 lth Jan";
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    line-height: 1;
   }
   ol.progtrckr li:before {
     content: "";
@@ -304,4 +337,372 @@
     bottom: -10px;
   }
 
+}
+.dashboard-card-wrap{
+  padding: 26px 33px 41px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  width: 100%;
+  h2{
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 129%;
+    font-feature-settings: 'liga' off;
+    color: #ED1C24;
+  }
+
+}
+.address-item{
+  width: 100%;
+  background: #F9F9F9;
+  border-radius: 8px;
+  padding: 23px 26px;
+  margin-bottom: 15px;
+  .address-item-top{
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    .label-select-wrap{
+      .address-select{
+        label{
+          padding: 6px 15px;
+          border-radius: 30px;
+        }
+      }
+    }
+    .edit-btn{
+      button{
+        background: none;
+        border: none;
+        img{
+          width: 24px;
+        }
+      }
+    }
+  }
+
+}
+.address-body{
+  p{
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 138%;
+    font-feature-settings: 'liga' off;
+    color: #2C2C2C;
+    margin-bottom: 0;
+  }
+}
+.add-new-address-btn{
+  padding-top: 40px;
+  text-align: right;
+  button{
+    padding: 10px 45px;
+    border: none;
+    background: #ED1C24;
+    border-radius: 5px;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 178%;
+    color: #FFFFFF;
+  }
+}
+
+.order-product-wrap{
+  max-width: 80%;
+  width: 100%;
+  border-bottom: 2px solid #F1F1F1;
+  padding: 26px 0;
+}
+.order-product{
+  display: flex;
+  justify-content: space-between;
+  .product-left{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    .product-thumb{
+      width: 83px;
+      height: 83px;
+      background: #F3F1F1;
+      border-radius: 5px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      img{
+        width: 69px;
+        height: 69px;
+      }
+    }
+    .product-meta-wrap{
+      .product-title{
+        p{
+          font-weight: 400;
+          font-size: 13px;
+          line-height: 246%;
+          font-feature-settings: 'liga' off;
+          color: #2C2C2C;
+          margin-bottom: 3px;
+        }
+      }
+      .product-tag{
+        display: flex;
+        align-items: center;
+        gap: 4.77px;
+        p{
+          font-weight: 400;
+          font-size: 6px;
+          line-height: 1;
+          color: #2C2C2C;
+          padding: 5px 7px;
+          display: inline-block;
+          border-radius: 18.8308px;
+          margin-bottom: 0;
+        }
+        .tag-1{
+          background: rgba(247, 195, 46, 0.3);
+        }
+        .tag-2{
+          background: rgba(237, 28, 36, 0.3);
+        }
+      }
+    }
+  }
+  .product-price{
+    text-align: right;
+    p{
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.2 ;
+      font-feature-settings: 'liga' off;
+      color: #ED1C24;
+    }
+  }
+  .product-quantity{
+    text-align: right;
+    p{
+      font-weight: 400;
+      font-size: 9px;
+      line-height: 2 ;
+      font-feature-settings: 'liga' off;
+      color: #2C2C2C;
+    }
+  }
+}
+.order-summery{
+  width: 100%;
+  max-width: 80%;
+  h3{
+
+    font-weight: 700;
+    font-size: 28px;
+    line-height:129% ;
+    font-feature-settings: 'liga' off;
+    color: #EF3025;
+  }
+  .order-summery-item{
+    .subtotal{
+      display: flex;
+      justify-content: space-between;
+      p{
+
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 178% ;
+        font-feature-settings: 'liga' off;
+        color: #2C2C2C;
+        span{
+          color: #ED1C24;
+        }
+      }
+      span{
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 178% ;
+        font-feature-settings: 'liga' off;
+        color: #ED1C24;
+      }
+    }
+    .discount{
+      display: flex;
+      justify-content: space-between;
+      p{
+
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 178% ;
+        font-feature-settings: 'liga' off;
+        color: #2C2C2C;
+        span{
+          color: #ED1C24;
+        }
+      }
+      span{
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 178% ;
+        font-feature-settings: 'liga' off;
+        color: #ED1C24;
+      }
+    }
+    .shipping{
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #F1F1F1;
+      p{
+
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 178% ;
+        font-feature-settings: 'liga' off;
+        color: #2C2C2C;
+        span{
+          color: #B1B1B1;
+        }
+      }
+      span{
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 178% ;
+        font-feature-settings: 'liga' off;
+        color: #ED1C24;
+      }
+  }
+    .total{
+      margin-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      p{
+
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 178% ;
+        font-feature-settings: 'liga' off;
+        color: #2C2C2C;
+        span{
+          color: #B1B1B1;
+        }
+      }
+      span{
+        font-weight: 600;
+        font-size: 27px;
+        line-height: 178% ;
+        font-feature-settings: 'liga' off;
+        color: #ED1C24;
+      }
+    }
+  }
+}
+.promo-code{
+  background: #FFFFFF;
+  border-radius: 15px;
+  padding: 18px 25px;
+  margin-bottom: 17px;
+  p{
+    margin-bottom: 11px;
+    font-weight: 400;
+    font-size: 18px;
+    line-height:178%;
+    font-feature-settings: 'liga' off;
+    color: #2C2C2C;
+  }
+  .promo-input{
+    display: grid;
+    grid-template-columns: 2.5fr 1fr;
+    input{
+      background: #F1F1F1;
+      border-radius: 8px 0 0 8px;
+      padding: 14px 40px;
+      border: none;
+      &::placeholder{
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 178%;
+        font-feature-settings: 'liga' off;
+        color: #2C2C2C;
+        opacity: 0.5;
+
+      }
+    }
+    button{
+      border: none;
+      background: #ED1C24;
+      border-radius: 0px 8px 8px 0px;
+      font-weight: 400;
+      font-size: 18px;
+      line-height:178%;
+      font-feature-settings: 'liga' off;
+      color: #FFFFFF;
+    }
+  }
+}
+.order-summery-wrap{
+  background: #FFFFFF;
+  border-radius: 15px;
+  padding: 16px 25px;
+  width: 100%;
+  .order-summery{
+    max-width: 100%;
+  }
+}
+.ps-text{
+  padding: 19px 25px;
+  p{
+    font-style: italic;
+    font-weight: 500;
+    font-size: 11px;
+    line-height: 1;
+    color: #989898;
+  }
+}
+.place-order-btn{
+  margin-bottom: 18px;
+  button{
+    width: 100%;
+    padding: 12px 0;
+    background: #ED1C24;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 160% ;
+    text-align: center;
+    color: #FFFFFF;
+    border: none;
+  }
+}
+.agreement-text{
+  p{
+    font-weight: 500;
+    font-size: 11px;
+    line-height: 145%;
+    text-align: center;
+    color: #989898;
+    a{
+      color: #989898;
+      text-decoration: underline;
+    }
+  }
+}
+.shipping-address-card{
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  border-radius: 8px;
+  padding: 20px 25px;
+  .title{
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 200% ;
+    font-feature-settings: 'liga' off;
+    color: #2C2C2C;
+    margin-bottom: 0;
+  }
+  .label-select-wrap{
+    margin-bottom: 13px;
+    label{
+      padding: 4px 8px;
+      border-radius: 30px;
+    }
+  }
 }
