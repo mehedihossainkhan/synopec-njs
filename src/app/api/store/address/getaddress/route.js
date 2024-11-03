@@ -1,0 +1,37 @@
+import { NextResponse } from "next/server";
+import DB from "@/db/db";
+const SECRET_KEY = process.env.JWT_SECRET || 'your-secret-key';
+import jwt from 'jsonwebtoken';
+
+
+export async function GET(req) {
+    const token = req.cookies.get('token'); // Use NextResponse to access cookies
+    if (!token) {
+        return NextResponse.json({ message: "Not authenticated" }, { status: 401 });
+    }
+
+    try {
+        const decoded = jwt.verify(token.value, SECRET_KEY);
+        
+        // Fetch the complete user information from the database if needed
+        const user = await DB.user.findFirst({
+          where: { user_id: decoded.id }, // Assuming decoded.id holds the user's ID
+        });
+    
+        if (!user) {
+          return NextResponse.json({ message: "User not found" }, { status: 404 });
+        }
+
+        // Fetch all addresses associated with the user
+        const addresses = await DB.address.findMany({
+          where: { user_id: decoded.id },
+        });
+
+        return NextResponse.json({ addresses }, { status: 200 });
+        
+
+        
+    } catch (err) {
+        return NextResponse.json({ message: "Invalid token" }, { status: 403 });
+    }
+}

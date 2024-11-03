@@ -130,7 +130,7 @@ export default function Page({params}) {
                                                 <tbody>
                                                 {
                                                     product.product_data.map((data, index) => (
-                                                        <tr className="table-data-wrap">
+                                                        <tr className="table-data-wrap" key={index}>
                                                             <td>{data.name}</td>
                                                             <td>{data.method}</td>
                                                             <td>{data.results}</td>

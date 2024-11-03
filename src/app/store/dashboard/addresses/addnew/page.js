@@ -1,41 +1,47 @@
 'use client';
 import { useState } from 'react';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 
 export default function AddNewAddress() {
-    const [addresses, setAddresses] = useState([]);
-    const addAddress = async (addressData) => {
-        console.log("Adding address:", addressData);
-        const session = { user: { id: 'user-id' } }; // Replace with your actual session logic
+    const [address, setAddress] = useState({
+        name: "",
+        phone: "",
+        district: "",
+        city: "",
+        address: "",
+        zip_code: "",
+        note: "",
+    });
+    const [label, setLabel] = useState("");
 
-        if (!session) {
-            console.error("User not authenticated");
-            return;
-        }
+    const router = useRouter();
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        const data = {
+            name: address.name,
+            phone: address.phone,
+            district: address.district,
+            city: address.city,
+            address: address.address,
+            zip_code: address.zip_code,
+            note: address.note,
+            label: label
+        };
 
-        const response = await fetch('/api/store/address', {
+        // Send the data to the server
+        const response = await fetch('/api/store/address/addaddress', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json',
+                'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ ...addressData, user_id: session.user.id }),
+            body: JSON.stringify(data)
         });
 
         if (response.ok) {
-            const newAddress = await response.json();
-            setAddresses((prev) => [...prev, newAddress]);
-            console.log("Address added successfully");
-        } else {
-            console.error('Failed to add address');
+            router.push('/store/dashboard/addresses');
         }
-    };
-    const handleSubmit = async (event) => {
-        event.preventDefault();
-        console.log("Form submitted"); // Check if this is logged
-        const formData = new FormData(event.target);
-        const addressData = Object.fromEntries(formData.entries());
-        console.log(addressData); // Log the address data
-        await addAddress(addressData);
+
+
     };
 
     return (
@@ -46,44 +52,72 @@ export default function AddNewAddress() {
                     <div className="form-group-layout">
                         <div className="form-group">
                             <label htmlFor="name">Name*</label>
-                            <input type="text" id="name" name="name" placeholder="Name" required />
+                            <input type="text" id="name" name="name" placeholder="Name" required 
+                                onChange={(e) => setAddress({ ...address, name: e.target.value })}
+                                value={address.name}
+                            />
                         </div>
                         <div className="form-group">
                             <label htmlFor="phone">Phone*</label>
-                            <input type="tel" id="phone" name="phone" placeholder="Number" required />
+                            <input type="tel" id="phone" name="phone" placeholder="Number" required 
+                                onChange={(e) => setAddress({ ...address, phone: e.target.value })}
+                                value={address.phone}
+                                maxLength={11}
+                            />
                         </div>
                     </div>
                     <div className="form-group">
                         <label htmlFor="district">District*</label>
-                        <input type="text" id="district" name="district" placeholder="Type Here" required />
+                        <input type="text" id="district" name="district" placeholder="Type Here" required 
+                            onChange={(e) => setAddress({ ...address, district: e.target.value })}
+                            value={address.district}
+                        />
                     </div>
                     <div className="form-group">
                         <label htmlFor="city">City*</label>
-                        <input type="text" id="city" name="city" placeholder="Type Here" required />
+                        <input type="text" id="city" name="city" placeholder="Type Here" required 
+                            onChange={(e) => setAddress({ ...address, city: e.target.value })}
+                            value={address.city}
+                        />
                     </div>
                     <div className="form-group">
                         <label htmlFor="address">Address*</label>
-                        <input type="text" id="address" name="address" placeholder="Type here" required />
+                        <input type="text" id="address" name="address" placeholder="Type here" required 
+                            onChange={(e) => setAddress({ ...address, address: e.target.value })}
+                            value={address.address}
+                        />
                     </div>
                     <div className="form-group">
                         <label htmlFor="postcode">Postcode/Zip Code*</label>
-                        <input type="number" id="postcode" name="postcode" placeholder="Type here" required />
+                        <input type="number" id="postcode" name="postcode" placeholder="Type here" required 
+                            onChange={(e) => setAddress({ ...address, zip_code: e.target.value })}
+                            value={address.zip_code}
+                        />
                     </div>
                     <div className="form-group">
                         <label htmlFor="note">Note (optional)</label>
-                        <input type="text" id="note" name="note" placeholder="Type here" />
+                        <input type="text" id="note" name="note" placeholder="Type here" 
+                            onChange={(e) => setAddress({ ...address, note: e.target.value })}
+                            value={address.note}
+                        />
                     </div>
                     <label>Select a label for effective delivery:</label>
                     <div className="label-select-wrap">
                         <div className="address-select">
-                            <input type="radio" id="address-radio" name="address-radio" />
+                            <input type="radio" id="address-radio" name="address-radio" 
+                                checked = {label === "Home"} 
+                                onChange={() => setLabel("Home")}
+                            />
                             <label htmlFor="address-radio">
                                 <img src="/img/vector/vector-26.svg" alt="" />
                                 Home
                             </label>
                         </div>
                         <div className="address-select">
-                            <input type="radio" id="address-radio-2" name="address-radio" />
+                            <input type="radio" id="address-radio-2" name="address-radio" 
+                                checked = {label === "Office"} 
+                                onChange={() => setLabel("Office")}
+                            />
                             <label htmlFor="address-radio-2">
                                 <img src="/img/vector/vector-27.svg" alt="" />
                                 Office
