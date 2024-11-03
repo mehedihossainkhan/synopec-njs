@@ -23,7 +23,26 @@ export async function POST(req) {
         }
 
         const data = await req.json();
-        console.log(data);
+        const address = await DB.address.create({
+            data: {
+                name: data.name,
+                phone: data.phone,
+                district: data.district,
+                city: data.city,
+                address: data.address,
+                zip_code: data.zip_code,
+                note: data.note,
+                label: data.label,
+                user_id: user.user_id,
+                createdat: new Date(),
+                updatedat: new Date()
+            }
+        });
+
+        if (!address) {
+            return NextResponse.json({ message: "Address not added" }, { status: 500 });
+        }
+
         return NextResponse.json({ message: "Address added" }, { status: 200 });
     } catch (err) {
         return NextResponse.json({ message: "Invalid token" }, { status: 403 });
