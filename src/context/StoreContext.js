@@ -95,6 +95,8 @@ export const StoreProvider = ({ children }) => {
     });
   };
 
+  // ?==========================
+
   return (
     <StoreContext.Provider value={{ 
         cart, 
@@ -111,3 +113,4 @@ export const StoreProvider = ({ children }) => {
 };
 
 export const useStore = () => useContext(StoreContext);
+

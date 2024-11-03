@@ -1,8 +1,11 @@
+'use client'
 import DashboardSidebar from "@/components/Dashboard/DashboardSidebar";
+import {StoreProvider} from "@/context/StoreContext";
+import {useEffect} from "react";
 
 export default function DashboardLayout ({children}) {
     return (
-        <>
+        <StoreProvider>
             <div class="dashboard-layout p-t-65">
                 <div class="container">
                     <div class="row">
@@ -16,6 +19,6 @@ export default function DashboardLayout ({children}) {
                 </div>
             </div>
 
-        </>
+        </StoreProvider>
     );
 }
