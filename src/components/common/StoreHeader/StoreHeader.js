@@ -141,7 +141,9 @@ const StoreHeader = () => {
                             <button type="button" className="cart-btn-1" data-bs-dismiss="modal">Continue
                                 Shopping
                             </button>
-                            <button type="button" className="cart-btn-2">Checkout Now</button>
+                            <button type="button" className="cart-btn-2" data-bs-dismiss="modal"
+                                    onClick={() => router.push("/store/checkout")}
+                            >Checkout Now</button>
                         </div>
                     </div>
                 </div>

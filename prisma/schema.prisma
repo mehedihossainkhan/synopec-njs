@@ -109,10 +109,10 @@ model Order{
   total_price           Float
   discount              Float
   shipping_fee          Float
-  order_confirm_date    DateTime
-  shipped_date          DateTime
-  out_for_delivery_date DateTime
-  delivered_date        DateTime
+  order_confirm_date    DateTime?
+  shipped_date          DateTime?
+  out_for_delivery_date DateTime?
+  delivered_date        DateTime?
   status                String
   createdat             DateTime
   updatedat             DateTime
