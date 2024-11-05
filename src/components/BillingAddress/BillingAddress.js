@@ -2,6 +2,7 @@
 import React, { use } from 'react';
 import {useRouter} from "next/navigation";
 import {useEffect, useState} from "react";
+import BillingDetailsForm from '../BillingDetailsForm/BillingDetailsForm';
 
 
 const BillingAddress = ({choosenAddress, setChoosenAddress}) => {
@@ -10,20 +11,21 @@ const BillingAddress = ({choosenAddress, setChoosenAddress}) => {
     const [createAddress, setCreateAddress] = useState(false);
     const [chooseAddress, setChooseAddress] = useState(false);
 
-    useEffect(() => {
-        const fetchAddresses = async () => {
-            const response = await fetch('/api/store/address/getaddress', {
-                credentials: 'include', // Include cookies for authentication
-            });
+    const fetchAddresses = async () => {
+        const response = await fetch('/api/store/address/getaddress', {
+            credentials: 'include', // Include cookies for authentication
+        });
 
-            if (response.ok) {
-                const data = await response.json();
-                setAddress(data.addresses); // Access the addresses array from the response
-            } else {
-                // Handle errors appropriately (e.g., show a message)
-                console.error('Failed to fetch addresses:', response.status);
-            }
-        };
+        if (response.ok) {
+            const data = await response.json();
+            setAddress(data.addresses); // Access the addresses array from the response
+        } else {
+            // Handle errors appropriately (e.g., show a message)
+            console.error('Failed to fetch addresses:', response.status);
+        }
+    };
+    
+    useEffect(() => {
 
         fetchAddresses();
 
@@ -38,6 +40,17 @@ const BillingAddress = ({choosenAddress, setChoosenAddress}) => {
             setCreateAddress(true);
         }
     }, [address]);
+
+    if (createAddress) {
+        return (
+            <BillingDetailsForm 
+                setCreateAddress={setCreateAddress}
+                setChooseAddress={setChooseAddress}
+                myaddress = {address}
+                fetchAddresses = {fetchAddresses}
+            />
+        )
+    }
 
     return (
         <>
@@ -107,13 +120,7 @@ const BillingAddress = ({choosenAddress, setChoosenAddress}) => {
                             ))
                         )
                     }
-                    {
-                        createAddress && (
-                            <>
-                                create address form
-                            </>
-                        )
-                    }
+                    
                     <div className="edit-from-button-wrap p-t-35">
                         
                         {   !createAddress && !chooseAddress && (

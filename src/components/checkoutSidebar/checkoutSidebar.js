@@ -2,6 +2,7 @@
 import {useState} from 'react';
 import { useStore } from "@/context/StoreContext";
 
+
 const CheckoutSidebar = ({choosenAddress}) => {
     console.log(choosenAddress);
     const {cart} = useStore();

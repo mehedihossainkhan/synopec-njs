@@ -610,11 +610,11 @@
   }
   .promo-input{
     display: grid;
-    grid-template-columns: 2.5fr 1fr;
+    grid-template-columns: 2fr 1fr;
     input{
       background: #F1F1F1;
       border-radius: 8px 0 0 8px;
-      padding: 14px 40px;
+      padding: 14px 0 14px 40px;
       border: none;
       &::placeholder{
         font-weight: 400;
@@ -635,6 +635,7 @@
       line-height:178%;
       font-feature-settings: 'liga' off;
       color: #FFFFFF;
+      padding: 10px;
     }
   }
 }
