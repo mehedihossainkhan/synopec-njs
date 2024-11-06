@@ -2,6 +2,33 @@
 import {useState, useEffect} from 'react';
 import { useStore } from "@/context/StoreContext";
 
+function formatDate(date) {
+    const dayOfWeek = new Intl.DateTimeFormat('en', { weekday: 'short' }).format(date); // e.g. 'Wed'
+    const dayOfMonth = date.getDate(); // e.g. 11
+    const month = new Intl.DateTimeFormat('en', { month: 'short' }).format(date); // e.g. 'Jan'
+  
+    // Function to get the ordinal suffix for the day of the month
+    function getOrdinalSuffix(n) {
+      const j = n % 10;
+      const k = n % 100;
+      if (j === 1 && k !== 11) {
+        return n + "st";
+      }
+      if (j === 2 && k !== 12) {
+        return n + "nd";
+      }
+      if (j === 3 && k !== 13) {
+        return n + "rd";
+      }
+      return n + "th";
+    }
+  
+    const dayWithOrdinal = getOrdinalSuffix(dayOfMonth);
+  
+    // Combine all parts and return the formatted string
+    return `${dayOfWeek}, ${dayWithOrdinal} ${month}`;
+}
+
 export default function MyOrders() {
     const [orders, setOrders] = useState([]);
     const [error, setError] = useState(null);
@@ -43,23 +70,23 @@ export default function MyOrders() {
 
     return (
         <div className="dashboard-orders ">
-            <div class="accordion" id="accordionExample">
+            <div className="accordion" id="accordionExample">
                 {
-                    error && <div class="alert alert-danger">{error}</div>
+                    error && <div className="alert alert-danger">{error}</div>
                 }
 
-                { orders.length === 0 && <div class="alert alert-info">No orders found</div> }
+                { orders.length === 0 && <div className="alert alert-info">No orders found</div> }
 
                 { orders.length > 0 &&
                     orders.map(order => (
-                        <div class="accordion-item" key={order.order_id}>
-                            <h2 class="accordion-header">
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                        <div className="accordion-item" key={order.order_id}>
+                            <h2 className="accordion-header">
+                                <button className="accordion-button" type="button" data-bs-toggle="collapse"
                                         data-bs-target={`#collapse-${order.order_id}`} aria-expanded="false" aria-controls={`collapse-${order.order_id}`}>
                                     <div class=" order-border d-flex flex-column">
                                         <h2>Order ID: {order.order_id}</h2>
-                                        <span class="order-meta-wrap">
-                                        <span class="order-meta">
+                                        <span className="order-meta-wrap">
+                                        <span className="order-meta">
                                             Order date: <strong className="fw-semibold">{
                                                 new Date(order.createdat).toLocaleDateString('en-US', {
                                                     year: 'numeric',
@@ -68,55 +95,96 @@ export default function MyOrders() {
                                                 })
                                                 }</strong>
                                         </span>
-                                        <span class="order-meta-2">
-                                        <img src="/img/vector/vector-28.svg" alt="vector"/>  Estimated delivery: <strong
-                                            className="fw-semibold">May 16, 2022</strong>
+                                        <span className="order-meta-2">
+                                            {
+                                                order.status === 'pending' ? (
+                                                    <>
+                                                        Order status: <strong className="fw-semibold">Pending</strong>
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                    <img src="/img/vector/vector-28.svg" alt="vector"/>  Estimated delivery: <strong
+                                                        className="fw-semibold">{
+
+                                                        new Date(order.delivered_date).toLocaleDateString('en-US', {
+                                                            year: 'numeric',
+                                                            month: 'long',
+                                                            day: 'numeric',
+                                                        })
+                                                        }</strong>
+                                                    
+                                                    </>
+                                                )
+                                            }
                                         </span>
                                     </span>
                                     </div>
                                 </button>
                             </h2>
                             <div id={`collapse-${order.order_id}`} class="accordion-collapse collapse " data-bs-parent="#accordionExample">
-                                <div class="order-accord-body">
-                                    <div class="data-progress-bar">
-                                        <ol class="progtrckr" data-progtrckr-steps="5">
-                                            <li class="progtrckr-done">
+                                <div className="order-accord-body">
+                                    <div className="data-progress-bar">
+                                        <ol className="progtrckr" data-progtrckr-steps="5">
+                                            <li className={order.status !== 'pending' ? 'progtrckr-done' : 'progtrckr-todo'}
+                                                data-date = {
+                                                    order.order_confirm_date && formatDate(new Date(order.order_confirm_date))
+                                                }>
+                                            
                                                 Order Confirmed
                                             </li>
-                                            <li class="progtrckr-done">Shipped</li>
-                                            <li class="progtrckr-done">Out For Delivery</li>
-                                            <li class="progtrckr-todo">Delivered</li>
+                                            <li className={order.status === 'shipped' || order.status ==='outfordelivery' || order.status === "delivered" ? 'progtrckr-done' : 'progtrckr-todo'}
+                                                data-date = {
+                                                    order.shipped_date && formatDate(new Date(order.shipped_date))
+                                                }
+                                            >
+                                                Shipped
+                                            </li>
+                                            <li className={order.status === 'outfordelivery' || order.status === "delivered" ? 'progtrckr-done' : 'progtrckr-todo'}
+                                                data-date = {
+                                                    order.out_for_delivery_date && formatDate(new Date(order.out_for_delivery_date))
+                                                }
+                                            >
+                                                Out For Delivery
+                                            </li>
+                                            <li className={order.status === 'delivered' ? 'progtrckr-done' : 'progtrckr-todo'}
+                                                data-date = {
+                                                       order.delivered_date && formatDate(new Date(order.delivered_date))
+                                                }
+                                            >
+                                                Delivered
+                                            </li>
+                                        
                                         </ol>
                                     </div>
-                                    <div class="order-product-wrap">
+                                    <div className="order-product-wrap">
                                         {
                                             order.order_item.map(item => (
-                                                <div class="order-product m-t-10" key={item.product_id}>
-                                                    <div class="product-left">
-                                                        <div class="product-thumb">
+                                                <div className="order-product m-t-10" key={item.product_id}>
+                                                    <div className="product-left">
+                                                        <div className="product-thumb">
                                                             <img src={item.product.img_url || "/img/thumb/thumb-37.png"} alt="thumb"/>
                                                         </div>
-                                                        <div class="product-meta-wrap">
-                                                            <div class="product-title">
+                                                        <div className="product-meta-wrap">
+                                                            <div className="product-title">
                                                                 <p>{item.product.name}</p>
                                                             </div>
-                                                            <div class="product-tag">
-                                                                <p class="tag-1">
+                                                            <div className="product-tag">
+                                                                <p className="tag-1">
                                                                     {item.product.capacity}
                                                                 </p>
-                                                                <p class="tag-2">
+                                                                <p className="tag-2">
                                                                     {item.product.category}
                                                                 </p>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="product-right">
-                                                        <div class="product-price">
+                                                    <div className="product-right">
+                                                        <div className="product-price">
                                                             <p>
                                                                 ৳{item.price}
                                                             </p>
                                                         </div>
-                                                        <div class="product-quantity">
+                                                        <div className="product-quantity">
                                                             <p>
                                                                 Qty: {item.quantity}
                                                             </p>
@@ -127,32 +195,32 @@ export default function MyOrders() {
                                         }
 
                                     </div>
-                                    <div class="order-summery">
+                                    <div className="order-summery">
                                         <h3>
                                             Order Summary
                                         </h3>
-                                        <div class="order-summery-item">
-                                            <div class="subtotal">
+                                        <div className="order-summery-item">
+                                            <div className="subtotal">
                                                 <p>Subtotal <span> ({
                                                         order.order_item.reduce((acc, item) => acc + item.quantity, 0)
                                                     })</span></p><span>৳{
                                                         (order.order_item.reduce((acc, item) => acc + item.price * item.quantity, 0)).toLocaleString("en-US")
                                                     }</span>
                                             </div>
-                                            <div class="discount">
+                                            <div className="discount">
                                                 <p>Discount</p><span>৳{
                                                     order.discount || 0
                                                 }
                                                 </span>
                                             </div>
-                                            <div class="shipping">
+                                            <div className="shipping">
                                                 <p>Shipping <span> {
                                                         order.shipping_fee === 75 ? '' : '( Outside Dhaka )'
                                                     }</span></p><span>৳{
                                                         order.shipping_fee
                                                     }</span>
                                             </div>
-                                            <div class="total">
+                                            <div className="total">
                                                 <p>Subtotal<span></span></p><span>৳{
                                                     (order.order_item.reduce((acc, item) => acc + item.price * item.quantity, 0) + order.shipping_fee).toLocaleString("en-US")
                                                     }</span>

@@ -301,7 +301,7 @@
   }
 
   ol.progtrckr li:after {
-    content: "Wed, 1 lth Jan";
+    content: attr(data-date);
     position: absolute;
     bottom: -20px;
     left: 0;
