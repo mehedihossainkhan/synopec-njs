@@ -14,7 +14,7 @@ export async function POST(req) {
     const decoded = jwt.verify(token.value, SECRET_KEY);
 
     const user = await DB.user.findFirst({
-      where: { user_id: decoded.id },
+      where: { email: decoded.email },
     });
 
     if (!user) {

@@ -1,7 +1,13 @@
+'use client'
 import React from 'react';
 import Link from "next/link";
+import { useStore } from '@/context/StoreContext';
 
 const DashboardSidebar = () => {
+    const {session} = useStore();
+    
+    
+
     return (
         <>
             <div class="dashboardSidebar">
@@ -20,7 +26,9 @@ const DashboardSidebar = () => {
                         </div>
                         <div class="user-name">
                             <p>
-                                James Bond
+                                {
+                                    session ? session.firstname+ " " + session.lastname : "User"
+                                }
                             </p>
                         </div>
                     </div>

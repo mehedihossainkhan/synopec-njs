@@ -14,7 +14,7 @@ export async function GET (req) {
         
         // Fetch the complete user information from the database if needed
         const user = await DB.user.findFirst({
-          where: { user_id: decoded.id }, // Assuming decoded.id holds the user's ID
+          where: { email: decoded.email }, // Assuming decoded.id holds the user's ID
         });
     
         if (!user) {

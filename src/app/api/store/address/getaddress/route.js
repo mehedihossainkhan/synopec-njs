@@ -15,7 +15,7 @@ export async function GET(req) {
         
         // Fetch the complete user information from the database if needed
         const user = await DB.user.findFirst({
-          where: { user_id: decoded.id }, // Assuming decoded.id holds the user's ID
+          where: { email: decoded.email }, // Assuming decoded.id holds the user's ID
         });
     
         if (!user) {
@@ -24,7 +24,7 @@ export async function GET(req) {
 
         // Fetch all addresses associated with the user
         const addresses = await DB.address.findMany({
-          where: { user_id: decoded.id },
+          where: { user_id: user.user_id },
         });
 
         return NextResponse.json({ addresses }, { status: 200 });

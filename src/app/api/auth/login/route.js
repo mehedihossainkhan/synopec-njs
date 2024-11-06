@@ -9,6 +9,8 @@ export async function POST(req) {
   const body = await req.json();
   const { email, password } = body;
 
+  console.log("new login request")
+  console.log(body)
   const user = await DB.user.findFirst({
     where: { email },
   });
@@ -31,6 +33,8 @@ export async function POST(req) {
     SECRET_KEY,
     { expiresIn: '1h' }
   );
+
+  console.log("token", token);
 
   // Set the JWT as an HTTP-only cookie in the response
   const response = NextResponse.json({ message: "Logged in" }, { status: 200 });

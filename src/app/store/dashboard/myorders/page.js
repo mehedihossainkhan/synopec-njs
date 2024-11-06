@@ -1,6 +1,5 @@
 'use client'
 import {useState, useEffect} from 'react';
-import { useStore } from "@/context/StoreContext";
 
 function formatDate(date) {
     const dayOfWeek = new Intl.DateTimeFormat('en', { weekday: 'short' }).format(date); // e.g. 'Wed'
@@ -33,7 +32,9 @@ export default function MyOrders() {
     const [orders, setOrders] = useState([]);
     const [error, setError] = useState(null);
 
+
     const fetchOrders = async () => {
+        
         try {
             const response = await fetch('/api/store/order/getorder', {
                 credentials: 'include', // Include cookies for authentication
@@ -71,6 +72,7 @@ export default function MyOrders() {
     return (
         <div className="dashboard-orders ">
             <div className="accordion" id="accordionExample">
+
                 {
                     error && <div className="alert alert-danger">{error}</div>
                 }
