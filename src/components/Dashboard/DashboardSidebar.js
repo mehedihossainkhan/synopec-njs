@@ -2,29 +2,30 @@
 import React from 'react';
 import Link from "next/link";
 import { useStore } from '@/context/StoreContext';
+import { useState, useEffect } from 'react';
+
 
 const DashboardSidebar = () => {
     const {session} = useStore();
     
-    
 
     return (
         <>
-            <div class="dashboardSidebar">
-                <a class="user-profile-dashboard" href="/store/dashboard">
-                    <div class="user-thumb">
+            <div className="dashboardSidebar">
+                <a className="user-profile-dashboard" href="/store/dashboard">
+                    <div className="user-thumb">
                         <button >
                             <img src="/img/thumb/thumb-47.png" alt=""/>
                         </button>
 
                     </div>
-                    <div class="user-meta-wrap">
-                        <div class="title">
+                    <div className="user-meta-wrap">
+                        <div className="title">
                             <p>
                                 Hello,
                             </p>
                         </div>
-                        <div class="user-name">
+                        <div className="user-name">
                             <p>
                                 {
                                     session ? session.firstname+ " " + session.lastname : "User"
@@ -33,7 +34,7 @@ const DashboardSidebar = () => {
                         </div>
                     </div>
                 </a>
-                <div class="dashboard-head-btn">
+                <div className="dashboard-head-btn">
                     <Link href="/store/dashboard/myorders">
                     <button>
                         <img src="/img/vector/vector-21.svg" alt="vector"/>
@@ -41,7 +42,7 @@ const DashboardSidebar = () => {
                     </button>
                     </Link>
                 </div>
-                <div class="dashboard-head-btn">
+                <div className="dashboard-head-btn">
                     <Link href="/store/dashboard/editprofile">
                     <button>
 
@@ -50,7 +51,7 @@ const DashboardSidebar = () => {
                     </button>
                     </Link>
                 </div>
-                <div class="dashboard-head-btn">
+                <div className="dashboard-head-btn">
                     <Link href="/store/dashboard/changepassword">
                     <button>
                             <img src="/img/vector/vector-23.svg" alt="vector"/>
@@ -58,7 +59,7 @@ const DashboardSidebar = () => {
                     </button>
                 </Link>
                 </div>
-                <div class="dashboard-head-btn">
+                <div className="dashboard-head-btn">
                     <Link href="/store/dashboard/addresses">
                     <button>
 
@@ -68,7 +69,7 @@ const DashboardSidebar = () => {
                     </button>
                     </Link>
                 </div>
-                <div class="dashboard-head-btn">
+                <div className="dashboard-head-btn">
                     <button>
                             <img src="/img/vector/vector-25.svg" alt="vector"/>
                             Logout

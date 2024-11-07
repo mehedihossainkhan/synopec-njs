@@ -6,13 +6,13 @@ import {useEffect} from "react";
 export default function DashboardLayout ({children}) {
     return (
         <StoreProvider>
-            <div class="dashboard-layout p-t-65">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-xl-4">
+            <div className="dashboard-layout p-t-65">
+                <div className="container">
+                    <div className="row">
+                        <div className="col-xl-4">
                             <DashboardSidebar/>
                         </div>
-                        <div class="col-xl-8">
+                        <div className="col-xl-8">
                             {children}
                         </div>
                     </div>
