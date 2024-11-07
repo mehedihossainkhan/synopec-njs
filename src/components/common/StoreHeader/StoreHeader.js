@@ -10,15 +10,6 @@ const StoreHeader = () => {
     const [amount, setAmount] = useState(0);
     const router = useRouter();
 
-    const increaseAmount = () => {
-        setAmount(prevAmount => prevAmount + 1);
-    };
-
-    const decreaseAmount = () => {
-        setAmount(prevAmount => (prevAmount > 0 ? prevAmount - 1 : 0));
-    };
-
-    
 
     return (
         <>

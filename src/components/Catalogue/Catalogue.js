@@ -3,9 +3,9 @@ import React from 'react';
 
 const Catalogue = () => {
     const catalogues = [
-        { id: 1, name: "Gasoline Engine", file: "PDF01", downloadFile: "test.txt" },
-        { id: 2, name: "Diesel Engine", file: "PDF01", downloadFile: "test.txt" },
-        { id: 3, name: "Industrial Oil", file: "PDF01", downloadFile: "test.txt" },
+        { id: 1, name: "JUSTAR PCMO", file: "PDF01", downloadFile: "JUSTAR PCMO.pdf", img:"JUSTAR PCMO.png"  },
+        { id: 2, name: "MCO", file: "PDF01", downloadFile: "MCO.pdf", img:"MCO.png" },
+        { id: 3, name: "TULUX DEO", file: "PDF01", downloadFile: "TULUX DEO.pdf", img:"TULUX DEO.png" },
     ];
 
     return (
@@ -25,7 +25,7 @@ const Catalogue = () => {
                                 {catalogues.map((catalogue) => (
                                     <div key={catalogue.id} className="col-xl-4">
                                         <div className="file-thumb m-b-30">
-                                            <span>{catalogue.file}</span> {/* Display the file name */}
+                                            <img src={`/uploads/${catalogue.img}`} alt={catalogue.name} /> {/* Display the catalogue image */}
                                         </div>
                                         <div className="catalogue-name m-b-30">
                                             <p>{catalogue.name}</p> {/* Display the catalogue name */}
@@ -33,14 +33,14 @@ const Catalogue = () => {
                                         <div className="catalogue-btn-wrapper">
                                             {/* Download button */}
                                             <a
-                                                href={`/upload/${catalogue.downloadFile}`}
+                                                href={`/uploads/${catalogue.downloadFile}`}
                                                 className="catalogue-btn-1"
                                                 download={catalogue.downloadFile} // This will trigger the file download
                                             >
                                                 <img src="/img/vector/vector-15.svg" alt="Download" />
                                             </a>
                                             {/* Contact Us button */}
-                                            <Link href="/contact" className="catalogue-btn-2">
+                                            <Link href={`/uploads/${catalogue.downloadFile}`} className="catalogue-btn-2">
                                                 <img src="/img/vector/vector-14.svg" alt="Contact Us" /> Download
                                             </Link>
                                         </div>

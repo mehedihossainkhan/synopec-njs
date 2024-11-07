@@ -1,7 +1,13 @@
 'use client';
 import {useState, useEffect} from "react";
+
+import { useRouter } from "next/navigation";
+import { useStore } from "@/context/StoreContext";
+
 export default function Page({params}) {
     const [product, setProduct] = useState(null);
+    const router = useRouter();
+    const {cart, updateItemQuantity, addItemToCart} = useStore();
 
     useEffect(() => {
         fetch(`/api/store/getproductbyid?id=${params.product}`)
@@ -9,7 +15,6 @@ export default function Page({params}) {
             .then(data => {
                 if (data.success) {
                     setProduct(data.product);
-                    console.log(data.product);
                 }
             });
     }, []);
@@ -64,29 +69,69 @@ export default function Page({params}) {
                                         </span>
                                     </div>
                                     <div className="product-price">
-                                        <span className="discounted">
+                                        {/* <span className="discounted">
                                             750 tk
-                                        </span>
+                                        </span> */}
                                         <p>
-                                            {product.price} tk
+                                            {
+                                                product.price
+                                            } tk
                                         </p>
                                     </div>
                                     <div className="product-single-btn-wrap">
                                         <div className="cart-btn-wrap">
                                             <div className="cart-inc-dec">
-                                                <button className="button-dec">-</button>
-                                                <span>0</span>
-                                                <button className="button-inc">+</button>
+                                                <button className="button-dec"
+                                                    onClick={() => updateItemQuantity (product.product_id, cart.find(item => item.product_id === product.product_id)?.quantity - 1)}
+                                                >-</button>
+                                                <span>{
+                                                        cart.find(item => item.product_id === product.product_id)?.quantity || 0
+                                                    }</span>
+                                                <button className="button-inc"
+                                                    onClick={() => {
+                                                        if (cart.find(item => item.product_id === product.product_id)) {
+                                                            updateItemQuantity (product.product_id, cart.find(item => item.product_id === product.product_id)?.quantity + 1)
+                                                            
+                                                        } else {
+                                                            addItemToCart({
+                                                                product_id: product.product_id,
+                                                                name: product.name,
+                                                                img_url: product.img_url,
+                                                                price: product.price,
+                                                            
+                                                            })
+                                                        }
+                                                    }
+                                                }
+                                                >+</button>
                                             </div>
                                             <div className="add-to-cart-2">
-                                                <button>
+                                                <button
+                                                    onClick={() => {
+                                                        if (cart.find(item => item.product_id === product.product_id)) {
+                                                            updateItemQuantity (product.product_id, cart.find(item => item.product_id === product.product_id)?.quantity + 1)
+                                                            
+                                                        } else {
+                                                            addItemToCart({
+                                                                product_id: product.product_id,
+                                                                name: product.name,
+                                                                img_url: product.img_url,
+                                                                price: product.price,
+                                                            
+                                                            })
+                                                        }
+
+                                                    }}
+                                                >
                                                     <img src="/img/vector/vector-20.svg" alt="thumb"/>
                                                     Add to Cart
                                                 </button>
                                             </div>
                                         </div>
                                         <div className="product-add-to-cart-btn">
-                                            <button>Buy Now</button>
+                                            <button
+                                                onClick={() => router.push(`/store/checkout`)}
+                                            >Buy Now</button>
                                         </div>
                                     </div>
                                 </div>
