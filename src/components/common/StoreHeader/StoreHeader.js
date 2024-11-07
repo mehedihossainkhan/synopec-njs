@@ -5,9 +5,29 @@ import { useRouter} from "next/navigation";
 import { useStore } from "@/context/StoreContext";
 
 const StoreHeader = () => {
-    const {cart,  updateItemQuantity, session} = useStore();
+    const { session, setSession } = useStore();
+    const {cart,  updateItemQuantity} = useStore();
+    const [amount, setAmount] = useState(0);
     const router = useRouter();
 
+    const increaseAmount = () => {
+        setAmount(prevAmount => prevAmount + 1);
+    };
+
+    const decreaseAmount = () => {
+        setAmount(prevAmount => (prevAmount > 0 ? prevAmount - 1 : 0));
+    };
+
+    const logout = async () => {
+        const res = await fetch("/api/auth/logout", {
+            method: "POST",
+        });
+
+        if (res.ok) {
+            setSession(null);
+            router.push("/store/login");
+        }
+    }
 
     return (
         <>
@@ -52,11 +72,12 @@ const StoreHeader = () => {
                             <div className="profile-btn">
                                 {
                                     session ? (
-                                        
+                                        <>
                                         <Link href="/store/dashboard">
                                             <img src="/img/vector/vector-19.svg" alt="vector"/>
                                         </Link>
 
+                                        <button onClick={logout}>Logout</button></>
                                     ) : (
                                         <Link href="/store/login">
                                             <img src="/img/vector/vector-19.svg" alt="vector"/>

@@ -1,22 +1,13 @@
-
+'use client'
 import React from 'react';
 import Link from "next/link";
 import { useStore } from '@/context/StoreContext';
-import { useRouter } from 'next/navigation';
+import { useState, useEffect } from 'react';
+
 
 const DashboardSidebar = () => {
-    const {session, setSession} = useStore();
-    const router = useRouter();
-    const logout = async () => {
-        const res = await fetch("/api/auth/logout", {
-            method: "POST",
-        });
-
-        if (res.ok) {
-            setSession(null);
-            router.push("/store");
-        }
-    }
+    const {session} = useStore();
+    
 
     return (
         <>
@@ -79,9 +70,7 @@ const DashboardSidebar = () => {
                     </Link>
                 </div>
                 <div className="dashboard-head-btn">
-                    <button
-                        onClick={logout}
-                    >
+                    <button>
                             <img src="/img/vector/vector-25.svg" alt="vector"/>
                             Logout
                     </button>

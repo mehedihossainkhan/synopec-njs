@@ -1,41 +1,14 @@
 "use client";
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { signIn } from 'next-auth/react'
 import Link from "next/link";
-import { set } from 'lodash';
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
-  const onLogin = async (e) => {
-    e.preventDefault();
-    try {
-      setLoading(true)
-      setError('')
-      const result = await signIn('credentials', {
-          email: email,
-          password: password,
-          redirect: false
-
-      })
-
-      if (result?.ok) {
-          router.push('/store')
-
-      } else {
-          setError(result.error)
-      }
-    } catch (error) {
-      setError(error.message)
-    } finally {
-      setLoading(false)
-    }
-  }
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -98,7 +71,7 @@ export default function Login() {
                 </form>
 
               </div>
-              <button className="login-button" for="user-signin" type="submit" onClick={onLogin}>Login</button>
+              <button className="login-button" for="user-signin" type="submit" onClick={handleLogin}>Login</button>
               <div className='bar-container'>
                 <div className='bars'></div>
                 <p className='bar-message'>Don't have an account?</p>
