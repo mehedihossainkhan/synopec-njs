@@ -92,7 +92,7 @@ const StoreApp = () => {
             <div className="store-app-wrapper p-b-65">
                 <section className="store-app-banner">
                     <div className="container">
-                        <div className="row p-b-25">
+                        <div className="row p-b-25 p-t-65">
                             <div className="col-xl-12">
                                 <div className="store-banner">
                                     <img src="/img/thumb/thumb-40.png" alt="banner" />

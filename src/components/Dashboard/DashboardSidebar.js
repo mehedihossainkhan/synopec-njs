@@ -3,11 +3,22 @@ import React from 'react';
 import Link from "next/link";
 import { useStore } from '@/context/StoreContext';
 import { useState, useEffect } from 'react';
-
+import { useRouter } from 'next/navigation';
 
 const DashboardSidebar = () => {
-    const {session} = useStore();
-    
+    const {session, setSession} = useStore();
+
+    const router = useRouter();
+    const logout = async () => {
+        const res = await fetch("/api/auth/logout", {
+            method: "POST",
+        });
+
+        if (res.ok) {
+            setSession(null);
+            router.push("/store");
+        }
+    }
 
     return (
         <>
@@ -34,14 +45,34 @@ const DashboardSidebar = () => {
                         </div>
                     </div>
                 </a>
-                <div className="dashboard-head-btn">
-                    <Link href="/store/dashboard/myorders">
-                    <button>
-                        <img src="/img/vector/vector-21.svg" alt="vector"/>
-                        My Orders
-                    </button>
-                    </Link>
-                </div>
+                {
+                    session && !session.isAdmin && (
+                        <div className="dashboard-head-btn">
+                            <Link href="/store/dashboard/myorders">
+                            <button>
+                                <img src="/img/vector/vector-21.svg" alt="vector"/>
+                                My Orders
+                            </button>
+                            </Link>
+                        </div>
+                    )
+
+                }
+                {
+                    session && session.isAdmin && (
+                        <>
+                            <div className="dashboard-head-btn">
+                                <Link href="/store/dashboard/pendingorders">
+                                <button>
+                                    <img src="/img/vector/vector-21.svg" alt="vector"/>
+                                    Order Management
+                                </button>
+                                </Link>
+                            </div>
+                            
+                        </>
+                    )
+                }
                 <div className="dashboard-head-btn">
                     <Link href="/store/dashboard/editprofile">
                     <button>
@@ -70,7 +101,9 @@ const DashboardSidebar = () => {
                     </Link>
                 </div>
                 <div className="dashboard-head-btn">
-                    <button>
+                    <button
+                        onClick={logout}
+                    >
                             <img src="/img/vector/vector-25.svg" alt="vector"/>
                             Logout
                     </button>

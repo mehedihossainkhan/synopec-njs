@@ -18,16 +18,7 @@ const StoreHeader = () => {
         setAmount(prevAmount => (prevAmount > 0 ? prevAmount - 1 : 0));
     };
 
-    const logout = async () => {
-        const res = await fetch("/api/auth/logout", {
-            method: "POST",
-        });
-
-        if (res.ok) {
-            setSession(null);
-            router.push("/store/login");
-        }
-    }
+    
 
     return (
         <>
@@ -72,12 +63,12 @@ const StoreHeader = () => {
                             <div className="profile-btn">
                                 {
                                     session ? (
-                                        <>
+                                        
                                         <Link href="/store/dashboard">
                                             <img src="/img/vector/vector-19.svg" alt="vector"/>
                                         </Link>
 
-                                        <button onClick={logout}>Logout</button></>
+                                        
                                     ) : (
                                         <Link href="/store/login">
                                             <img src="/img/vector/vector-19.svg" alt="vector"/>
