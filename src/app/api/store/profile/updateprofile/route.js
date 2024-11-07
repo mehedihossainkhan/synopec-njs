@@ -29,11 +29,13 @@ export async function POST(req){
     }
 
     const { firstname, lastname, phone } = body;
-
+    const decoded = jwt.verify(token.value, SECRET_KEY);
     try {
+
+
         const updatedUser = await DB.user.update({
             where: {
-                email: user.email
+                email: decoded.email
             },
             data: {
                 firstname,

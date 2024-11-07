@@ -20,6 +20,18 @@ export async function middleware (req){
         return NextResponse.redirect(new URL('/store/dashboard', req.url))
     }
 
+    if (token && (
+        url.pathname.startsWith('/store/register')
+    )) {
+        return NextResponse.redirect(new URL('/store/dashboard', req.url))
+    }
+
+    if (token && (
+        url.pathname.startsWith('/store/forgotpassword')
+    )) {
+        return NextResponse.redirect(new URL('/store/dashboard', req.url))
+    }
+
     if (!token && (
         url.pathname.startsWith('/store/checkout')
     )) {

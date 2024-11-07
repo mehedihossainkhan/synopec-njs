@@ -5,12 +5,25 @@ import { useStore } from "@/context/StoreContext";
 
 const CheckoutSidebar = ({choosenAddress}) => {
     console.log(choosenAddress);
-    const {cart} = useStore();
+    const {cart, fetchCart} = useStore();
 
     const [error, setError] = useState(null);
     const [success, setSuccess] = useState(null);
+    const [loading, setLoading] = useState(false);
     
     const submitOrder = async () => {
+        setLoading(true);
+        if (!choosenAddress) {
+            setError('Please select an address');
+            setLoading(false);
+            return;
+        }
+
+        if (cart.length === 0) {
+            setError('Cart is empty');
+            setLoading(false);
+            return;
+        }
         const payload = {
             addressid: choosenAddress.address_id,
             items: cart.map(item => ({
@@ -33,16 +46,16 @@ const CheckoutSidebar = ({choosenAddress}) => {
             });
 
             if (response.ok) {
-                console.log('Order submitted successfully');
                 setSuccess('Order submitted successfully');
+                fetchCart();
+
             } else {
-                console.error('Failed to submit order:', response.status);
                 setError('Failed to submit order');
             }
         } catch (err) { 
-            console.error('Failed to submit order:', err);
             setError('Failed to submit order');
         }
+        setLoading(false);
 
     }
     return (
@@ -105,7 +118,7 @@ const CheckoutSidebar = ({choosenAddress}) => {
                             </div>
                             <div class="place-order-btn">
                                 <button
-                                    onClick={submitOrder}
+                                    onClick={submitOrder} disabled={loading}
                                 >
                                     Place Order
                                 </button>

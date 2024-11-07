@@ -105,7 +105,8 @@ export const StoreProvider = ({ children }) => {
         setSession,
         addItemToCart,
         removeItemFromCart,
-        updateItemQuantity
+        updateItemQuantity,
+        fetchCart,
       }}>
       {children}
     </StoreContext.Provider>

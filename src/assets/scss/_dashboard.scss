@@ -1,5 +1,33 @@
 @use "common" as *;
 
+.dashboard-profile-info-wrapper{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  .dashboard-item{
+    background: #F1F1F1;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 15px;
+    border-radius: 8px;
+    .dashboard-item-label{
+      label{
+        font-weight: 400;
+        font-size: 14px;
+        line-height:229%;
+        color: #ED1C24;
+        margin-bottom: 0;
+      }
+    }
+    .dashboard-item-value{
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 178%;
+      color: #2C2C2C;
+    }
+  }
+}
+
 .user-profile-dashboard{
   background: #FFFFFF;
   border-radius: 8px;

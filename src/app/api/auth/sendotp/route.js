@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import DB from "@/db/db";
-import nodemailer from 'nodemailer';
+import transporter from "@/mail/mail";
 
 export async function POST(req) {
     const body = await req.json();
@@ -42,16 +42,7 @@ export async function POST(req) {
             },
         });
 
-        // Send the OTP to the user's email
-        const transporter = nodemailer.createTransport({
-            host: process.env.SMTP_HOST,
-            port: process.env.SMTP_PORT,
-            auth: {
-              user: process.env.SMTP_USER,
-              pass: process.env.SMTP_PASS,
-            },
-        });
-
+        
         const mailOptions = {
             from: process.env.SMTP_USER,
             to: email,

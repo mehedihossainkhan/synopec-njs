@@ -59,7 +59,7 @@ export default function Login() {
                   />
                   <div class="label-wrap">
                     <label>Password*</label>
-                    <Link href="/"><p> Forgot Password?</p></Link>
+                    <Link href="/store/forgotpassword"><p> Forgot Password?</p></Link>
                   </div>
                   <input
                       type="password"

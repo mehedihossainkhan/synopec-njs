@@ -99,9 +99,9 @@ export default function MyOrders() {
                                         </span>
                                         <span className="order-meta-2">
                                             {
-                                                order.status === 'pending' ? (
+                                                (order.status === 'pending' || order.status === "cancelled") ? (
                                                     <>
-                                                        Order status: <strong className="fw-semibold">Pending</strong>
+                                                        Order status: <strong className="fw-semibold">{order.status}</strong>
                                                     </>
                                                 ) : (
                                                     <>
@@ -125,39 +125,50 @@ export default function MyOrders() {
                             </h2>
                             <div id={`collapse-${order.order_id}`} class="accordion-collapse collapse " data-bs-parent="#accordionExample">
                                 <div className="order-accord-body">
-                                    <div className="data-progress-bar">
-                                        <ol className="progtrckr" data-progtrckr-steps="5">
-                                            <li className={order.status !== 'pending' ? 'progtrckr-done' : 'progtrckr-todo'}
-                                                data-date = {
-                                                    order.order_confirm_date && formatDate(new Date(order.order_confirm_date))
-                                                }>
-                                            
-                                                Order Confirmed
-                                            </li>
-                                            <li className={order.status === 'shipped' || order.status ==='outfordelivery' || order.status === "delivered" ? 'progtrckr-done' : 'progtrckr-todo'}
-                                                data-date = {
-                                                    order.shipped_date && formatDate(new Date(order.shipped_date))
-                                                }
-                                            >
-                                                Shipped
-                                            </li>
-                                            <li className={order.status === 'outfordelivery' || order.status === "delivered" ? 'progtrckr-done' : 'progtrckr-todo'}
-                                                data-date = {
-                                                    order.out_for_delivery_date && formatDate(new Date(order.out_for_delivery_date))
-                                                }
-                                            >
-                                                Out For Delivery
-                                            </li>
-                                            <li className={order.status === 'delivered' ? 'progtrckr-done' : 'progtrckr-todo'}
-                                                data-date = {
-                                                       order.delivered_date && formatDate(new Date(order.delivered_date))
-                                                }
-                                            >
-                                                Delivered
-                                            </li>
-                                        
-                                        </ol>
-                                    </div>
+                                    {
+                                        order.status === 'cancelled' && (
+                                            <div className="alert alert-danger">
+                                                This order has been cancelled
+                                            </div>
+                                        )
+                                    }
+                                    {
+                                        order.status !== 'cancelled' && (
+                                            <div className="data-progress-bar">
+                                                <ol className="progtrckr" data-progtrckr-steps="5">
+                                                    <li className={order.status !== 'pending' ? 'progtrckr-done' : 'progtrckr-todo'}
+                                                        data-date = {
+                                                            order.order_confirm_date && formatDate(new Date(order.order_confirm_date))
+                                                        }>
+                                                    
+                                                        Order Confirmed
+                                                    </li>
+                                                    <li className={order.status === 'shipped' || order.status ==='outfordelivery' || order.status === "delivered" ? 'progtrckr-done' : 'progtrckr-todo'}
+                                                        data-date = {
+                                                            order.shipped_date && formatDate(new Date(order.shipped_date))
+                                                        }
+                                                    >
+                                                        Shipped
+                                                    </li>
+                                                    <li className={order.status === 'outfordelivery' || order.status === "delivered" ? 'progtrckr-done' : 'progtrckr-todo'}
+                                                        data-date = {
+                                                            order.out_for_delivery_date && formatDate(new Date(order.out_for_delivery_date))
+                                                        }
+                                                    >
+                                                        Out For Delivery
+                                                    </li>
+                                                    <li className={order.status === 'delivered' ? 'progtrckr-done' : 'progtrckr-todo'}
+                                                        data-date = {
+                                                            order.delivered_date && formatDate(new Date(order.delivered_date))
+                                                        }
+                                                    >
+                                                        Delivered
+                                                    </li>
+                                                
+                                                </ol>
+                                            </div>
+                                        )
+                                    }
                                     <div className="order-product-wrap">
                                         {
                                             order.order_item.map(item => (
@@ -227,6 +238,44 @@ export default function MyOrders() {
                                                     (order.order_item.reduce((acc, item) => acc + item.price * item.quantity, 0) + order.shipping_fee).toLocaleString("en-US")
                                                     }</span>
                                             </div>
+                                        </div>
+                                    </div>
+                                    {
+                                        order.status === 'pending' && (
+                                            <div className="order-action m-b-20">
+                                                <button className="btn btn-danger"
+                                                        onClick={async () => {
+                                                            try {
+                                                                const response = await fetch('/api/store/order/cancelorder', {
+                                                                    method: 'POST',
+                                                                    credentials: 'include', // Include cookies for authentication
+                                                                    headers: {
+                                                                        'Content-Type': 'application/json',
+                                                                    },
+                                                                    body: JSON.stringify({ order_id: order.order_id }),
+                                                                });
+
+                                                                if (response.ok) {
+                                                                    
+                                                                    fetchOrders();
+                                                                } else {
+                                                                    // Handle HTTP error
+                                                                    console.error('Failed to cancel order:', response.status);
+                                                                    setError('Failed to cancel order');
+                                                                }
+                                                            } catch (err) {
+                                                                // Handle any errors during fetch
+                                                                console.error('Error cancelling order:', err);
+                                                                setError('An error occurred while cancelling order');
+                                                            }
+                                                        }}
+                                                >Cancel Order</button>
+                                            </div>
+                                        )
+                                    }
+                                    <div className="order-summery">
+                                        <div className="order-summery-item">
+                                            
                                         </div>
                                     </div>
                                 </div>
