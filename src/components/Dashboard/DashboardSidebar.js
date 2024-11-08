@@ -100,22 +100,27 @@ const DashboardSidebar = () => {
                     </button>
                 </Link>
                 </div>
-                <div className="dashboard-head-btn">
-                    <Link href="/store/dashboard/addresses">
-                    <button>
+                {
+                    session && !session.isAdmin&& (
+                        <div className="dashboard-head-btn">
+                            <Link href="/store/dashboard/addresses">
+                                <button>
 
-                            <img src="/img/vector/vector-24.svg" alt="vector"/>
-                            My Addresses
+                                    <img src="/img/vector/vector-24.svg" alt="vector"/>
+                                    My Addresses
 
-                    </button>
-                    </Link>
-                </div>
+                                </button>
+                            </Link>
+                        </div>
+                    )
+                }
+
                 <div className="dashboard-head-btn">
                     <button
                         onClick={logout}
                     >
-                            <img src="/img/vector/vector-25.svg" alt="vector"/>
-                            Logout
+                        <img src="/img/vector/vector-25.svg" alt="vector"/>
+                        Logout
                     </button>
                 </div>
 
