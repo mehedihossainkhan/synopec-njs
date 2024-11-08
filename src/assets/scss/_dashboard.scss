@@ -5,11 +5,8 @@
   grid-template-columns: 1fr 1fr;
   gap: 20px;
   .dashboard-item{
-    background: #F1F1F1;
     display: flex;
     flex-direction: column;
-    padding: 10px 15px;
-    border-radius: 8px;
     .dashboard-item-label{
       label{
         font-weight: 400;
@@ -20,6 +17,9 @@
       }
     }
     .dashboard-item-value{
+      background: #F1F1F1;
+      padding: 14px 24px;
+      border-radius: 8px;
       font-weight: 400;
       font-size: 18px;
       line-height: 178%;

@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import DB from "@/db/db";
 import jwt from 'jsonwebtoken';
-import { includes, update } from 'lodash';
 const SECRET_KEY = process.env.JWT_SECRET;
 export async function GET(req) {
     // Get query parameters for pagination and filters
