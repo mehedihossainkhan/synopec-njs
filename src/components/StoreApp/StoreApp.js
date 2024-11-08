@@ -235,7 +235,9 @@ const StoreApp = () => {
                                                     </div>
                                                     <div className="product-list-price">
                                                         <h5>
-                                                            ৳ {(product.price).toLocaleString("en-US")}
+                                                            ৳ {(
+                                                                product.discount ? (product.price - product.discount) : product.price
+                                                            ).toLocaleString("en-US")}
                                                         </h5>
                                                     </div>
                                                     

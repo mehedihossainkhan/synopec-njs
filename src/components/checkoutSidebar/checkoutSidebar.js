@@ -29,7 +29,7 @@ const CheckoutSidebar = ({choosenAddress}) => {
             items: cart.map(item => ({
                 product_id: item.product_id,
                 quantity: item.quantity,
-                price: item.price
+                price:  item.discount ? item.price - item.discount : item.price,
             })),
             discount: 0,
             shipping: choosenAddress.district.toLowerCase() === 'dhaka' ? 75 : 120,
@@ -89,7 +89,11 @@ const CheckoutSidebar = ({choosenAddress}) => {
                                             <p>Subtotal <span> ({
                                                 cart.reduce((acc, item) => acc + item.quantity, 0)
                                                 })</span></p><span>৳{
-                                                (cart.reduce((acc, item) => acc + item.price * item.quantity, 0)).toLocaleString("en-US")
+                                                    (cart.reduce((acc, item) => {
+                                                        const priceAfterDiscount = item.discount ? item.price - item.discount : item.price;
+                                                        return acc + priceAfterDiscount * item.quantity;
+                                                      }, 0)).toLocaleString("en-US")
+
                                                     }</span>
                                         </div>
                                         <div class="discount">
@@ -105,7 +109,10 @@ const CheckoutSidebar = ({choosenAddress}) => {
                                         <div class="total">
                                             <p>Subtotal<span></span></p><span>৳{
 
-                                                (cart.reduce((acc, item) => acc + item.price * item.quantity, 0) + (choosenAddress && choosenAddress.district.toLowerCase() === 'dhaka' ? 75 : 120)).toLocaleString("en-US")
+                                                (cart.reduce((acc, item) => {
+                                                    const priceAfterDiscount = item.discount ? item.price - item.discount : item.price;
+                                                    return acc + priceAfterDiscount * item.quantity;
+                                                  }, 0) + (choosenAddress && choosenAddress.district.toLowerCase() === 'dhaka' ? 75 : 120)).toLocaleString("en-US")
                                                 }</span>
                                         </div>
                                     </div>

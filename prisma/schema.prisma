@@ -53,6 +53,7 @@ model Product {
   description      String
   application      String
   price            Float
+  discount         Float?
   capacity         String
   category         String
   type             String

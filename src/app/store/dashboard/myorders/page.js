@@ -99,7 +99,7 @@ export default function MyOrders() {
                                         </span>
                                         <span className="order-meta-2">
                                             {
-                                                (order.status === 'pending' || order.status === "cancelled") ? (
+                                                (order.status === 'pending' || order.status === "cancelled" || order.status === "delivered") ? (
                                                     <>
                                                         Order status: <strong className="fw-semibold">{order.status}</strong>
                                                     </>

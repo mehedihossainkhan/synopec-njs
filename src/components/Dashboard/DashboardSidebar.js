@@ -47,6 +47,7 @@ const DashboardSidebar = () => {
                 </a>
                 {
                     session && !session.isAdmin && (
+                        <>
                         <div className="dashboard-head-btn">
                             <Link href="/store/dashboard/myorders">
                             <button>
@@ -55,6 +56,8 @@ const DashboardSidebar = () => {
                             </button>
                             </Link>
                         </div>
+                        
+                        </>
                     )
 
                 }
@@ -69,7 +72,14 @@ const DashboardSidebar = () => {
                                 </button>
                                 </Link>
                             </div>
-                            
+                            <div className="dashboard-head-btn">
+                                <Link href="/store/dashboard/productmanagement">
+                                <button>
+                                    <img src="/img/vector/vector-21.svg" alt="vector"/>
+                                    Product Management
+                                </button>
+                                </Link>
+                            </div>
                         </>
                     )
                 }

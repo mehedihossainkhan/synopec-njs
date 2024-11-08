@@ -15,6 +15,7 @@ export default function Page({params}) {
             .then(data => {
                 if (data.success) {
                     setProduct(data.product);
+                    console.log(data.product);
                 }
             });
     }, []);
@@ -69,12 +70,14 @@ export default function Page({params}) {
                                         </span>
                                     </div>
                                     <div className="product-price">
-                                        {/* <span className="discounted">
-                                            750 tk
-                                        </span> */}
+                                        <span className="discounted">
+                                            {
+                                                product.discount ? product.price : ''
+                                            }
+                                        </span>
                                         <p>
                                             {
-                                                product.price
+                                                product.discount ? product.price - product.discount : product.price
                                             } tk
                                         </p>
                                     </div>

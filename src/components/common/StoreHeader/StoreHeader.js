@@ -96,7 +96,9 @@ const StoreHeader = () => {
                                                     <p>{item.name}</p>
                                                 </div>
                                                 <div className="product-price">
-                                                    <span>৳{item.price}</span>
+                                                    <span>৳{
+                                                            item.discount ? (item.price - item.discount) : item.price
+                                                        }</span>
                                                 </div>
                                                 <div className="product-amount">
                                                     <button className="minus-btn" onClick={() => updateItemQuantity(item.product_id, item.quantity - 1)}><i class="fa-solid fa-minus"></i></button>
@@ -114,7 +116,10 @@ const StoreHeader = () => {
                             </div>
                             <div className="cart-subtotal-wrap">
                                 <span>Subtotal</span> <p>৳{
-                                    (cart.reduce((acc, item) => acc + item.price * item.quantity, 0)).toLocaleString("en-US")
+                                    (cart.reduce((acc, item) => {
+                                        const priceAfterDiscount = item.discount ? item.price - item.discount : item.price;
+                                        return acc + priceAfterDiscount * item.quantity;
+                                      }, 0)).toLocaleString("en-US")
                                     }</p>
                             </div>
                         </div>

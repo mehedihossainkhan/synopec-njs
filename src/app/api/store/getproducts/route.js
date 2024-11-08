@@ -30,6 +30,7 @@ export async function GET(req){
                 product_id: true,
                 name: true,
                 price: true,
+                discount: true,
                 instock: true,
                 category: true,
                 type: true,

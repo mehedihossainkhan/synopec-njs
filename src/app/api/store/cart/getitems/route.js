@@ -24,7 +24,7 @@ export async function GET (req) {
         const cartProducts = await DB.cart.findMany({
             where: { user_id: user.user_id },
             include: { product: {
-                select: { product_id: true, name: true, price: true, img_url: true, capacity: true, category: true, instock: true}
+                select: { product_id: true, name: true, price: true, discount:true, img_url: true, capacity: true, category: true, instock: true}
             } }
         });
         const response = cartProducts.map((product) => {
@@ -32,6 +32,7 @@ export async function GET (req) {
                 product_id: product.product_id,
                 name: product.product.name,
                 price: product.product.price,
+                discount: product.product.discount,
                 img_url: product.product.img_url,
                 capacity: product.product.capacity,
                 category: product.product.category,

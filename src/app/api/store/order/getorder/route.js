@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import DB from "@/db/db";
 const SECRET_KEY = process.env.JWT_SECRET || 'your-secret-key';
 import jwt from 'jsonwebtoken';
+import { orderBy } from "lodash";
 
 export async function GET(req) {
     const token = req.cookies.get('token'); // Use NextResponse to access cookies
@@ -40,6 +41,9 @@ export async function GET(req) {
                         },
                     }
                 }
+            },
+            orderBy: {
+                createdat: 'desc'
             }
         });
 
