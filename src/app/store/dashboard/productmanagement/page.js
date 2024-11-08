@@ -248,7 +248,7 @@ export default function AdminProducts() {
                 <div className='row'>
 
                     <div className='col-xl-6'>
-                        <div className="form-floating">
+                            <label htmlFor="floatingProductCategory" className='form-label text-danger'>Product Category</label>
                             <select className="form-select outline-none" id="floatingProductCategory" value={category} onChange={handleCategoryChange}>
                                 <option value="">All</option>
                                 <option value="Fully Synthetic">Fully Synthetic</option>
@@ -256,11 +256,9 @@ export default function AdminProducts() {
                                 <option value="Mineral">Mineral</option>
                                 
                             </select>
-                            <label htmlFor="floatingProductCategory">Product Category</label>
-                        </div>
                     </div>
                     <div className='col-xl-6'>
-                        <div className="form-floating">
+                            <label htmlFor="floatingProductType" className='form-label text-danger'>Product Type</label>
                             <select className="form-select outline-none" id="floatingProductType" value={type} onChange={handleTypeChange}>
                                 <option value="">All</option>
                                 <option value="Car Engine Oils">Car Engine Oils</option>
@@ -269,8 +267,6 @@ export default function AdminProducts() {
                                 <option value="Generator Engine Oils">Generator Engine Oils</option>
                                 
                             </select>
-                            <label htmlFor="floatingProductType">Product Type</label>
-                        </div>
                     </div>
 
                     

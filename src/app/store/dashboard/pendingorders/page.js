@@ -469,7 +469,9 @@ const AdminOrders = () => {
                 <div className='row'>
 
                     <div className='col-xl-6'>
-                        <div className="form-floating">
+                        
+
+                            <label htmlFor="floatingOrderStatus" className='form-label text-danger'>Order Status</label>
                             <select className="form-select outline-none" id="floatingOrderStatus" onChange={handleStatusChange}>
                                 <option value="">All</option>
                                 <option value="pending">Pending</option>
@@ -479,20 +481,19 @@ const AdminOrders = () => {
                                 <option value="delivered">Delivered</option>
                                 <option value="cancelled">Cancelled</option>
                             </select>
-                            <label htmlFor="floatingOrderStatus">Order Status</label>
-                        </div>
+                        
                     </div>
 
                     {/* Page Size Selector */}
                     <div className='col-xl-6'>
-                        <div className="form-floating">
+                        
+                            <label htmlFor="floatingPageSize" className='form-label text-danger'>Orders per Page</label>
                             <select className="form-select outline-none" id="floatingPageSize" value={pageSize} onChange={handlePageSizeChange}>
                                 <option value={5}>5</option>
                                 <option value={10}>10</option>
                                 <option value={20}>20</option>
                             </select>
-                            <label htmlFor="floatingPageSize">Orders per Page</label>
-                        </div>
+                        
                     </div>
                 </div>
             </div>
