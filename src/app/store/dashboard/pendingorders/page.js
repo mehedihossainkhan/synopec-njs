@@ -421,10 +421,13 @@ const AdminOrders = () => {
         totalOrders: 0,
     });
 
+    const [loading, setLoading] = useState(false);
+
     
 
     // Fetch orders from the API with filters and pagination
     const fetchOrders = async () => {
+        setLoading(true);
         try {
             const response = await fetch(`/api/admin/order/getallorder?status=${statusFilter}&page=${page}&pageSize=${pageSize}`);
             const data = await response.json();
@@ -438,6 +441,7 @@ const AdminOrders = () => {
         } catch (error) {
             console.error("Failed to fetch orders:", error);
         }
+        setLoading(false);
     };
 
     useEffect(() => {
@@ -494,8 +498,8 @@ const AdminOrders = () => {
             </div>
             <div className="dashboard-orders ">
                 <div className="accordion" id="accordionExample">
-
-                    { orders.length === 0 && <div className="alert alert-info">No orders found</div> }
+                    { loading && <div className="alert alert-info">Loading...</div> }
+                    { !loading && orders.length === 0 && <div className="alert alert-info">No orders found</div> }
 
                     { orders.length > 0 &&
                         orders.map(order => (

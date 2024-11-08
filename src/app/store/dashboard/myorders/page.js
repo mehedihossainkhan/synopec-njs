@@ -31,10 +31,11 @@ function formatDate(date) {
 export default function MyOrders() {
     const [orders, setOrders] = useState([]);
     const [error, setError] = useState(null);
+    const [loading, setLoading] = useState(false);
 
 
     const fetchOrders = async () => {
-        
+        setLoading(true);
         try {
             const response = await fetch('/api/store/order/getorder', {
                 credentials: 'include', // Include cookies for authentication
@@ -63,6 +64,7 @@ export default function MyOrders() {
             setError('An error occurred while fetching orders');
             setOrders([]); // Ensure orders is an empty array
         }
+        setLoading(false);
     };
 
     useEffect(() => {
@@ -76,8 +78,11 @@ export default function MyOrders() {
                 {
                     error && <div className="alert alert-danger">{error}</div>
                 }
+                {
+                    loading && <div className="alert alert-info">Loading...</div>
+                }
 
-                { orders.length === 0 && <div className="alert alert-info">No orders found</div> }
+                { !loading && orders.length === 0 && <div className="alert alert-info">No orders found</div> }
 
                 { orders.length > 0 &&
                     orders.map(order => (

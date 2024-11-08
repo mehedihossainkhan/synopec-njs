@@ -264,8 +264,13 @@ const StoreApp = () => {
                                                         </div>
                                                     
                                                         ) : (
-                                                            <button className='add-to-cart-btn' onClick={() => addItemToCart(product)}>
-                                                                Add to cart
+                                                            <button className='add-to-cart-btn' onClick={() => addItemToCart(product)}
+                                                                disabled={!product.instock}
+                                                            >
+                                                                {
+                                                                    product.instock ? "Add to cart" : "Out of stock"
+                                                                }
+                                                                
                                                             </button>
                                                         );
                                                     })()

@@ -106,6 +106,10 @@ export default function Page({params}) {
                                                         }
                                                     }
                                                 }
+
+                                                disabled= {
+                                                    product.instock === false
+                                                }
                                                 >+</button>
                                             </div>
                                             <div className="add-to-cart-2">
@@ -124,10 +128,16 @@ export default function Page({params}) {
                                                             })
                                                         }
 
-                                                    }}
+                                                    }} disabled= { product.instock === false}
                                                 >
-                                                    <img src="/img/vector/vector-20.svg" alt="thumb"/>
-                                                    Add to Cart
+                                                    {
+                                                        product.instock ? (
+                                                            <>
+                                                                <img src="/img/vector/vector-20.svg" alt="thumb"/>
+                                                                Add to Cart
+                                                            </>
+                                                        ) : 'Out of Stock'
+                                                    }
                                                 </button>
                                             </div>
                                         </div>
