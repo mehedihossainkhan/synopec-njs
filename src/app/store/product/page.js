@@ -1,9 +1,9 @@
 'use client';
-import {useState, useEffect} from "react";
+import {useState, useEffect, Suspense} from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useStore } from "@/context/StoreContext";
 
-export default function Page() {
+function ProductPage() {
     const [product, setProduct] = useState(null);
     const { cart, updateItemQuantity, addItemToCart } = useStore();
     const [loading, setLoading] = useState(false);
@@ -282,3 +282,11 @@ export default function Page() {
         </>
     )
 }
+
+export default function Page() {
+    return (
+      <Suspense fallback={<div>Loading...</div>}>
+        <ProductPage />
+      </Suspense>
+    );
+  }
