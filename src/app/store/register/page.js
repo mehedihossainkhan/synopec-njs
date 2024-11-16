@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from "next/link";
 
@@ -169,7 +169,7 @@ export default function Register() {
                             <div class="col-xl-7">
                                 <div class="common-user-form-wrap">
                                     <h1>Register Account</h1>
-                                    <p>We've send a verification code to your Email - {email}</p>
+                                    <p>We&apos;ve send a verification code to your Email - {email}</p>
                                     {error && <p style={{ color: "red" }}>{error}</p>}
                                     <form id="user-signin" onSubmit={handleRegister}>
                                         <label>OTP*</label>

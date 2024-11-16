@@ -1,7 +1,8 @@
 'use client'
+
 import CheckoutSidebar from "@/components/checkoutSidebar/checkoutSidebar";
 import BillingAddress from "@/components/BillingAddress/BillingAddress";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 
 export default function Checkout() {

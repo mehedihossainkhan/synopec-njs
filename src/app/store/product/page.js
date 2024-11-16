@@ -1,27 +1,51 @@
 'use client';
 import {useState, useEffect} from "react";
-
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useStore } from "@/context/StoreContext";
 
-export default function Page({params}) {
+export default function Page() {
     const [product, setProduct] = useState(null);
+    const { cart, updateItemQuantity, addItemToCart } = useStore();
+    const [loading, setLoading] = useState(false);
     const router = useRouter();
-    const {cart, updateItemQuantity, addItemToCart} = useStore();
+    const [productId, setProductId] = useState(null);
+    const searchParams = useSearchParams();
+    const [error, setError] = useState(null)
+    useEffect(() => {
+        const id = searchParams.get('id');
+        setProductId(id);
+    }, []);
 
     useEffect(() => {
-        fetch(`/api/store/getproductbyid?id=${params.product}`)
+        if (!productId) return;
+        
+        setLoading(true);
+        fetch(`/api/store/getproductbyid?id=${productId}`)
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
                     setProduct(data.product);
-                    console.log(data.product);
                 }
+
+                if (!data.success) {
+                    setError(data.message);
+                }
+                setLoading(false);
+            })
+            .catch(error => {
+                console.error("Error fetching product:", error);
+                setLoading(false);
             });
-    }, []);
+    }, [productId]);
     
     return (
         <>
+            {
+                loading && <div>Loading...</div>
+            }
+            {
+                error && <div>{error}</div>
+            }
             {product && (
             <div className="product-single-template p-t-65">
                 <section className="product-details-section">

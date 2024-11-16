@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from "next/link";
 
@@ -74,7 +74,7 @@ export default function Login() {
               <button className="login-button" for="user-signin" type="submit" onClick={handleLogin}>Login</button>
               <div className='bar-container'>
                 <div className='bars'></div>
-                <p className='bar-message'>Don't have an account?</p>
+                <p className='bar-message'>Don&apos;t have an account?</p>
                 <div className='bars'></div>
               </div>
               <button className="register-button" for="user-register" 

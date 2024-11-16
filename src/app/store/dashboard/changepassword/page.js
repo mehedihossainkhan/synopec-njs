@@ -13,7 +13,9 @@ export default function ChangePassword () {
     const router = useRouter();
 
     const goBack = () => {
-        window.history.back();
+        if (typeof window !== "undefined") {
+            window.history.back();
+        }
     }
 
     const saveChanges = async (e) => {

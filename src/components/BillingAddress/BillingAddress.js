@@ -1,12 +1,9 @@
 'use client'
-import React, { use } from 'react';
-import {useRouter} from "next/navigation";
+
 import {useEffect, useState} from "react";
 import BillingDetailsForm from '../BillingDetailsForm/BillingDetailsForm';
 
-
 const BillingAddress = ({choosenAddress, setChoosenAddress}) => {
-
     const [address, setAddress] = useState([]);
     const [createAddress, setCreateAddress] = useState(false);
     const [chooseAddress, setChooseAddress] = useState(false);
@@ -26,10 +23,7 @@ const BillingAddress = ({choosenAddress, setChoosenAddress}) => {
     };
     
     useEffect(() => {
-
         fetchAddresses();
-
-
     }, []);
 
     useEffect(() => {

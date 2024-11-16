@@ -1,7 +1,6 @@
 'use client'
 import { useState } from 'react';
 
-
 const BillingDetailsForm = ({
     setCreateAddress,
     setChooseAddress,
@@ -62,7 +61,6 @@ const BillingDetailsForm = ({
 
         }
     }
-
 
     return (
         <>

@@ -1,4 +1,4 @@
-import Header from "@/components/common/Header/Header";
+
 import HeroHome from "@/components/HeroHome/HeroHome";
 import AboutProduct from "@/components/AboutProductHome/AboutProduct";
 import CompanyFeatureHome from "@/components/CompanyFeatureHome/CompanyFeatureHome";

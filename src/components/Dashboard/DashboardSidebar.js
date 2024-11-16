@@ -80,6 +80,14 @@ const DashboardSidebar = () => {
                                 </button>
                                 </Link>
                             </div>
+                            <div className="dashboard-head-btn">
+                                <Link href="/store/dashboard/adminadd">
+                                <button>
+                                    <img src="/img/vector/vector-21.svg" alt="vector"/>
+                                    Create Admin
+                                </button>
+                                </Link>
+                            </div>
                         </>
                     )
                 }

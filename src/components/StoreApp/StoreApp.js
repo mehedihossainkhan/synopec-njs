@@ -218,7 +218,7 @@ const StoreApp = () => {
                                                     <img src={product.img_url} alt={product.name} />
                                                 </div>
                                                 <div className="product-list-content" onClick={() =>{
-                                                    router.push(`store/${product.product_id}`);
+                                                    router.push(`store/product?id=${product.product_id}`);
                                                 }}>
                                                     <div className="product-list-title">
                                                         <h4>

@@ -1,6 +1,6 @@
 "use client"
-import "@/public/fonts/plusjankatrasans.css";
-import "@/public/custom-boostrap-js/bootstrap.min.js";
+
+// import "@/public/custom-boostrap-js/bootstrap.min.js";
 import "@/public/all.min";
 import "@/assets/css/bootstrap.min.css";
 import "@/assets/css/spacing.css";
@@ -12,21 +12,17 @@ import {usePathname} from "next/navigation";
 import {Metadata} from "@/components/common/Metadata/Metadata";
 import Header from "@/components/common/Header/Header";
 import Footer from "@/components/common/Footer/Footer";
+import Script from 'next/script';
 
 export default function RootLayout({children}) {
-    const [isLoading, setIsLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(false);
     const pathname = usePathname();
     
     const headerRoutes = ["/", "/about", "/catalogues", "/team"];
 
     useEffect(() => {
-        setIsLoading(true);
-        const timer = setTimeout(() => {
-            setIsLoading(false);
-        }, 100); // Adjust the loading duration as needed
-
-        return () => clearTimeout(timer);
-    }, [pathname]);
+        
+    }, []);
 
     
     return (
@@ -35,6 +31,7 @@ export default function RootLayout({children}) {
                 <title>{Metadata.title}</title>
                 <meta name="description" content={Metadata.description}/>
                 <link rel="icon" href="/img/logo/favicon.png" sizes="any"/>
+                <Script src="/custom-boostrap-js/bootstrap.min.js" strategy="afterInteractive" />
                 <link rel="preconnect" href="https://fonts.googleapis.com"/>
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true"/>
                 <link
