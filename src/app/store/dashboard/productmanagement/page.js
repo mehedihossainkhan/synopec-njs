@@ -194,7 +194,6 @@ const Product = ({ product }) => {
     );
 };
 
-
 export default function AdminProducts() {
     const [products, setProducts] = useState([]);
     const [category, setCategory] = useState('');

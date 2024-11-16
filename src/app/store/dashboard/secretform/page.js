@@ -16,16 +16,30 @@ const ProductForm = () => {
     });
     const [loading, setLoading] = useState(false);
     const [productData, setProductData] = useState([
+        { name: "", method: "", results: "" },
+        
+    ]);
+
+    const EngineOilPreset = [
         { name: "Kinematic viscosity @40°C , mm²/s", method: "ASTM D445", results: "" },
         { name: "Kinematic viscosity @100°C , mm²/s", method: "ASTM D445", results: "" },
         { name: "Viscosity index", method: "ASTM D2270", results: "" },
         { name: "Low Temperature Pumpability(MRV) @-40°C, mPa.s", method: "ASTM D4684", results: "" },
         { name: "Pour point, °C", method: "ASTM D97", results: "" },
         { name: "Flash point (COC), °C", method: "ASTM D92", results: "" },
-        { name: "Density @15°C, kg/l", method: "ASTM D4052", results: "" },
-        
+        { name: "Density @15°C, kg/l", method: "ASTM D4052", results: "" }
+    ]
 
-    ]);
+    const BikeOilPreset = [
+        { name: "SAE grade", method: "", results: "" },
+        { name: "Kinematic viscosity, cSt @ 100°C", method: " ASTM D 445", results: "" },
+        { name: "CCS, CP @ -25°C", method: "ASTM D5293", results: "" },
+        { name: "MRV, CP @ -30°C", method: "ASTM D4684", results: "" },
+        { name: "High-temperature, high-shear viscosity (HTHS), CP @ 150°C", method: "ASTM D4683", results: "" },
+        { name: "Total base number, mg KOH/g", method: "ASTM D 2896", results: "" },
+        { name: "Pour point, C", method: "ASTM D 97", results: "" },
+        { name: "Flash point (COC), C", method: "ASTM D 92", results: "" },
+    ]
     const [productSpecifications, setProductSpecifications] = useState([{ name: "", value: "" }]);
 
     const handleProductChange = (e) => {
@@ -52,6 +66,20 @@ const ProductForm = () => {
 
     const addProductData = () => setProductData([...productData, { name: "", method: "", results: "" }]);
     const addProductSpecification = () => setProductSpecifications([...productSpecifications, { name: "", value: "" }]);
+
+    const applyPreset = (preset) => setProductData([...preset]);
+
+    const resetProductData = () => setProductData([{ name: '', method: '', results: '' }]);
+
+    const removeProductData = (index) => {
+        const updatedData = productData.filter((_, i) => i !== index);
+        setProductData(updatedData);
+    };
+
+    const removeProductSpecification = (index) => {
+        const updatedSpecifications = productSpecifications.filter((_, i) => i !== index);
+        setProductSpecifications(updatedSpecifications);
+    };
 
     const submitProduct = async (payload) => {
         setLoading(true);
@@ -169,9 +197,14 @@ const ProductForm = () => {
             </div>
 
             <h2>Product Data</h2>
+            <div className="d-flex m-b-20 justify-content-center ">
+                <button type="button" className="btn btn-danger" onClick={() => applyPreset(BikeOilPreset)}>Bike Oil Preset</button>
+                <button type="button" className="btn btn-danger m-l-20" onClick={() => applyPreset(EngineOilPreset)}>Car Oil Preset</button>
+                <button type="button" className="btn btn-danger m-l-20" onClick={resetProductData}>Reset</button>
+            </div>
             {productData.map((data, index) => (
                 <div key={index} className="mb-3">
-                    <p><strong>Product Specification { index+1}</strong></p>
+                    <p><strong>Product Specification { index+1}</strong> <button type="button" className="m-l-40 btn btn-danger" onClick={() => removeProductData(index)}>Remove</button></p>
                     <input type="text" name="name" placeholder="Data Name" className="form-control mb-2" value={data.name} onChange={(e) => handleProductDataChange(index, e)} />
                     <input type="text" name="method" placeholder="Method" className="form-control mb-2" value={data.method} onChange={(e) => handleProductDataChange(index, e)} />
                     <input type="text" name="results" placeholder="Results" className="form-control" value={data.results} onChange={(e) => handleProductDataChange(index, e)} />
