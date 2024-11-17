@@ -21,7 +21,7 @@ const AboutCompanyHome = () => {
                     </div>
                 </div>
                 <div className="c-overlay">
-                    <img src="/img/bg/bg-1.png" alt="bg"/>
+                    <img src="/img/bg/bg-1.png" alt="bg" loading="lazy"/>
                 </div>
             </section>
         </>

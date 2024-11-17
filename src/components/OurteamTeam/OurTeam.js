@@ -17,7 +17,7 @@ const OurTeam = () => {
                     <div className="row align-items-center p-b-65">
                         <div className="col-xl-5">
                             <div className="team-member-thumb">
-                                <img src="/img/thumb/thumb-30.png" alt="thumb"/>
+                                <img src="/img/thumb/thumb-30.webp" alt="thumb" loading="lazy"/>
                             </div>
                         </div>
                         <div className="col-xl-7">
@@ -50,7 +50,7 @@ const OurTeam = () => {
                         </div>
                         <div className="col-xl-5">
                             <div className="team-member-thumb">
-                                <img src="/img/thumb/thumb-45.png" alt="thumb"/>
+                                <img src="/img/thumb/thumb-45.webp" alt="thumb" loading="lazy"/>
                             </div>
                         </div>
 
@@ -58,7 +58,7 @@ const OurTeam = () => {
                     <div className="row align-items-center ">
                         <div className="col-xl-5">
                             <div className="team-member-thumb">
-                                <img src="/img/thumb/thumb-46.png" alt="thumb"/>
+                                <img src="/img/thumb/thumb-46.webp" alt="thumb" loading="lazy"/>
                             </div>
                         </div>
                         <div className="col-xl-7">

@@ -6,7 +6,7 @@ const HeroHome = () => {
                 <div className="container-fluid g-0">
                     <div className="row">
                         <div className="col-xl-12">
-                            <div id="carouselExampleCaptions" className="carousel slide hero-slider">
+                            <div id="carouselExampleCaptions" className="carousel slide hero-slider" data-bs-ride="carousel" data-bs-interval="3000">
                                 <div className="carousel-indicators">
                                     <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0"
                                             className="active" aria-current="true" aria-label="Slide 1"></button>
@@ -17,31 +17,32 @@ const HeroHome = () => {
                                 </div>
                                 <div className="carousel-inner ">
                                     <div className="carousel-item active">
-                                        <img src="/img/thumb/thumb-1.png" className="d-block w-100" alt="..."/>
+                                        <img src="/img/thumb/thumb-1.webp" className="d-block w-100" alt="..." loading="lazy"/>
                                         <div className="carousel-caption sld-1-caption">
                                             <h2 className="hero-title text-right m-b-0">Benz & Sinopec</h2>
                                             <p className="hero-body text-right m-b-50">Hand shaking of two Giants bring
                                                 incessant
                                                 innovation to <span> technology</span></p>
-                                            <a href="#" className="hero-btn"> Visit Store <img
+                                            <a href="/store" className="hero-btn"> Visit Store <img
                                                 src="/img/vector/vector-13.svg" alt="vector"/></a>
                                         </div>
                                     </div>
                                     <div className="carousel-item ">
-                                        <img src="/img/thumb/thumb-43.png" className="d-block w-100" alt="..."/>
+                                        <img src="/img/thumb/thumb-43.webp" className="d-block w-100" alt="..." loading="lazy"/>
                                         <div className="carousel-caption">
                                             <h2 className="hero-title text-right m-b-0">Best Solution For a<br /> Powerful Engine</h2>
                                             <p className="hero-body text-right m-b-50">Try our uniquely formulated Mercedes-Benz genuine engine oil.</p>
-                                            <a href="#" className="hero-btn"> Shop Now <img
+                                            
+                                            <a href="/store" className="hero-btn"> Shop Now <img
                                                 src="/img/vector/vector-13.svg" alt="vector"/></a>
                                         </div>
                                     </div>
                                     <div className="carousel-item ">
-                                        <img src="/img/thumb/thumb-44.png" className="d-block w-100" alt="..."/>
+                                        <img src="/img/thumb/thumb-44.webp" className="d-block w-100" alt="..." loading="lazy"/>
                                         <div className="carousel-caption">
                                             <h2 className="hero-title text-right m-b-0">Stronger Power &<br /> Smooth Feeling</h2>
                                             <p className="hero-body text-right m-b-50">Try our uniquely formulated 100% synthetic engine oil specially made for trucks and buses.</p>
-                                            <a href="#" className="hero-btn"> Shop Now <img
+                                            <a href="/store" className="hero-btn"> Shop Now <img
                                                 src="/img/vector/vector-13.svg" alt="vector"/></a>
                                         </div>
                                     </div>

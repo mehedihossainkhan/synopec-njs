@@ -44,7 +44,7 @@ const AboutProduct = () => {
                                 {product.code && <p className="product-code">{product.code}</p>}
                             </div>
                             <Link href="#" className="try-now-btn">
-                                Shop Now <img src="/img/vector/vector-11.svg" alt="vector" />
+                                Shop Now <img src="/img/vector/vector-11.svg" alt="vector" loading="lazy"/>
                             </Link>
                         </div>
                     ))}

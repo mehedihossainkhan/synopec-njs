@@ -11,7 +11,7 @@ const Header = ( { pathname }) => {
                     <div className="row align-items-center">
                         <div className="col-xl-3">
                             <Link href="/" className="header-logo">
-                                <img src="/img/logo/logo.svg" alt="logo" />
+                                <img src="/img/logo/logo.svg" alt="logo" loading="lazy" />
                             </Link>
                         </div>
                         <div className="col-xl-9 d-flex justify-content-end align-items-center">
@@ -42,7 +42,7 @@ const Header = ( { pathname }) => {
 
                             <div className="header-search p-r-50">
                                 <button>
-                                    <img src="/img/vector/vector-12.svg" alt="vector" />
+                                    <img src="/img/vector/vector-12.svg" alt="vector" loading="lazy" />
                                 </button>
                             </div>
                             <div className="header-btn">

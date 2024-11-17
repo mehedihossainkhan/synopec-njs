@@ -109,7 +109,7 @@ export default function AddNewAddress() {
                                 onChange={() => setLabel("Home")}
                             />
                             <label htmlFor="address-radio">
-                                <img src="/img/vector/vector-26.svg" alt="" />
+                                <img src="/img/vector/vector-26.svg" alt="" loading="lazy"/>
                                 Home
                             </label>
                         </div>
@@ -119,7 +119,7 @@ export default function AddNewAddress() {
                                 onChange={() => setLabel("Office")}
                             />
                             <label htmlFor="address-radio-2">
-                                <img src="/img/vector/vector-27.svg" alt="" />
+                                <img src="/img/vector/vector-27.svg" alt="" loading="lazy"/>
                                 Office
                             </label>
                         </div>

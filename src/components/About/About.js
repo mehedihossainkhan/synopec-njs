@@ -46,7 +46,7 @@ const About = () => {
                             </p>
                         </div>
                         <div className="col-xl-5">
-                            <img src="/img/thumb/thumb-31.png" alt="thumb"/>
+                            <img src="/img/thumb/thumb-31.webp" alt="thumb" loading="lazy"/>
                         </div>
                         <div className="col-xl-12">
                             <h4 className="about-title-2 m-b-35">
@@ -62,7 +62,7 @@ const About = () => {
                     </div>
                     <div className="row">
                         <div className="col-xl-5">
-                            <img src="/img/thumb/thumb-31.png" alt="thumb"/>
+                            <img src="/img/thumb/thumb-32.webp" alt="thumb" loading="lazy"/>
                         </div>
                         <div className="col-xl-7 text-right about-content">
                             <h2 className="common-title">

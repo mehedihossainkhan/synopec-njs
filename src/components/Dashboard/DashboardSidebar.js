@@ -26,7 +26,7 @@ const DashboardSidebar = () => {
                 <a className="user-profile-dashboard" href="/store/dashboard">
                     <div className="user-thumb">
                         <button >
-                            <img src="/img/thumb/thumb-47.png" alt=""/>
+                            <img src="/img/thumb/thumb-47.png" alt="" loading="lazy"/>
                         </button>
 
                     </div>
@@ -51,7 +51,7 @@ const DashboardSidebar = () => {
                         <div className="dashboard-head-btn">
                             <Link href="/store/dashboard/myorders">
                             <button>
-                                <img src="/img/vector/vector-21.svg" alt="vector"/>
+                                <img src="/img/vector/vector-21.svg" alt="vector" loading="lazy"/>
                                 My Orders
                             </button>
                             </Link>
@@ -67,7 +67,7 @@ const DashboardSidebar = () => {
                             <div className="dashboard-head-btn">
                                 <Link href="/store/dashboard/pendingorders">
                                 <button>
-                                    <img src="/img/vector/vector-21.svg" alt="vector"/>
+                                    <img src="/img/vector/vector-21.svg" alt="vector" loading="lazy"/>
                                     Order Management
                                 </button>
                                 </Link>
@@ -75,7 +75,7 @@ const DashboardSidebar = () => {
                             <div className="dashboard-head-btn">
                                 <Link href="/store/dashboard/productmanagement">
                                 <button>
-                                    <img src="/img/vector/vector-21.svg" alt="vector"/>
+                                    <img src="/img/vector/vector-21.svg" alt="vector" loading="lazy"/>
                                     Product Management
                                 </button>
                                 </Link>
@@ -83,7 +83,7 @@ const DashboardSidebar = () => {
                             <div className="dashboard-head-btn">
                                 <Link href="/store/dashboard/adminadd">
                                 <button>
-                                    <img src="/img/vector/vector-21.svg" alt="vector"/>
+                                    <img src="/img/vector/vector-21.svg" alt="vector" loading="lazy"/>
                                     Create Admin
                                 </button>
                                 </Link>
@@ -95,7 +95,7 @@ const DashboardSidebar = () => {
                     <Link href="/store/dashboard/editprofile">
                     <button>
 
-                            <img src="/img/vector/vector-22.svg" alt="vector"/>
+                            <img src="/img/vector/vector-22.svg" alt="vector" loading="lazy"/>
                             Edit Profile
                     </button>
                     </Link>
@@ -103,7 +103,7 @@ const DashboardSidebar = () => {
                 <div className="dashboard-head-btn">
                     <Link href="/store/dashboard/changepassword">
                     <button>
-                            <img src="/img/vector/vector-23.svg" alt="vector"/>
+                            <img src="/img/vector/vector-23.svg" alt="vector" loading="lazy"/>
                             Change Password
                     </button>
                 </Link>
@@ -114,7 +114,7 @@ const DashboardSidebar = () => {
                             <Link href="/store/dashboard/addresses">
                                 <button>
 
-                                    <img src="/img/vector/vector-24.svg" alt="vector"/>
+                                    <img src="/img/vector/vector-24.svg" alt="vector" loading="lazy"/>
                                     My Addresses
 
                                 </button>
@@ -127,7 +127,7 @@ const DashboardSidebar = () => {
                     <button
                         onClick={logout}
                     >
-                        <img src="/img/vector/vector-25.svg" alt="vector"/>
+                        <img src="/img/vector/vector-25.svg" alt="vector" loading="lazy"/>
                         Logout
                     </button>
                 </div>

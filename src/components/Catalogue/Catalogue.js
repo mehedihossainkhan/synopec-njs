@@ -24,7 +24,7 @@ const Catalogue = () => {
                                 {catalogues.map((catalogue) => (
                                     <div key={catalogue.id} className="col-xl-4">
                                         <div className="file-thumb m-b-30">
-                                            <img src={`/uploads/${catalogue.img}`} alt={catalogue.name} /> {/* Display the catalogue image */}
+                                            <img src={`/uploads/${catalogue.img}`} alt={catalogue.name} loading="lazy"/> {/* Display the catalogue image */}
                                         </div>
                                         <div className="catalogue-name m-b-30">
                                             <p>{catalogue.name}</p> {/* Display the catalogue name */}
@@ -36,11 +36,11 @@ const Catalogue = () => {
                                                 className="catalogue-btn-1"
                                                 download={catalogue.downloadFile} // This will trigger the file download
                                             >
-                                                <img src="/img/vector/vector-15.svg" alt="Download" />
+                                                <img src="/img/vector/vector-15.svg" alt="Download" loading="lazy"/>
                                             </a>
                                             {/* Contact Us button */}
                                             <Link href={`/uploads/${catalogue.downloadFile}`} className="catalogue-btn-2">
-                                                <img src="/img/vector/vector-14.svg" alt="Contact Us" /> Download
+                                                <img src="/img/vector/vector-14.svg" alt="Contact Us" loading="lazy" /> Download
                                             </Link>
                                         </div>
                                     </div>

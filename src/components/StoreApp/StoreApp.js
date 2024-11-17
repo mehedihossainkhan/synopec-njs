@@ -95,7 +95,7 @@ const StoreApp = () => {
                         <div className="row p-b-25 p-t-65">
                             <div className="col-xl-12">
                                 <div className="store-banner">
-                                    <img src="/img/thumb/thumb-40.png" alt="banner" />
+                                    <img src="/img/thumb/thumb-40.png" alt="banner" loading="lazy"/>
                                 </div>
                             </div>
                         </div>
@@ -103,7 +103,7 @@ const StoreApp = () => {
                             <div className="col-xl-3">
                                 <div className="store-app-side-bar">
                                     <div className="sidebar-thumb m-b-25">
-                                        <img src="/img/thumb/thumb-42.png" alt="thumb" />
+                                        <img src="/img/thumb/thumb-42.webp" alt="thumb" loading="lazy"/>
                                     </div>
                                     <div className="sidebar-product-filter-wrapper">
                                         <div className="sidebar-product-filter-wrap">
@@ -215,7 +215,7 @@ const StoreApp = () => {
                                         products.map((product, index) => (
                                             <div className="product-list-item" key={index} >
                                                 <div className="product-list-thumb">
-                                                    <img src={product.img_url} alt={product.name} />
+                                                    <img src={product.img_url} alt={product.name} loading="lazy"/>
                                                 </div>
                                                 <div className="product-list-content" onClick={() =>{
                                                     router.push(`store/product?id=${product.product_id}`);

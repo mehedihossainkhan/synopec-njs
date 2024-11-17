@@ -11,7 +11,7 @@ const AchievementHome = () => {
                             <div className="achievement-card">
                                 <div className="row align-items-center">
                                     <div className="col-xl-5">
-                                        <img src="/img/thumb/thumb-13.png" alt="thumb"
+                                        <img src="/img/thumb/thumb-13.png" alt="thumb" loading="lazy"
                                              className="achievement-card-img"/>
                                     </div>
                                     <div className="col-xl-7">
@@ -29,7 +29,7 @@ const AchievementHome = () => {
                                                 ILDs customers are experiencing a new and......
                                             </p>
                                             <a href="#" className="hero-btn">
-                                                Read More <img src="/img/vector/vector-13.svg" alt="vector"/>
+                                                Read More <img src="/img/vector/vector-13.svg" alt="vector" loading="lazy"/>
                                             </a>
                                         </div>
                                     </div>
@@ -40,7 +40,7 @@ const AchievementHome = () => {
                             <div className="achievement-card">
                                 <div className="row align-items-center">
                                     <div className="col-xl-5">
-                                        <img src="/img/thumb/thumb-14.png" alt="thumb"
+                                        <img src="/img/thumb/thumb-14.png" alt="thumb" loading="lazy"
                                              className="achievement-card-img"/>
                                     </div>
                                     <div className="col-xl-7">
@@ -57,7 +57,7 @@ const AchievementHome = () => {
                                                 plant in Singapore and designed to perform......
                                             </p>
                                             <a href="#" className="hero-btn">
-                                                Read More <img src="/img/vector/vector-13.svg" alt="vector"/>
+                                                Read More <img src="/img/vector/vector-13.svg" alt="vector" loading="lazy"/>
                                             </a>
                                         </div>
                                     </div>

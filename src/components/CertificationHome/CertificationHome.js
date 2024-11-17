@@ -12,7 +12,7 @@ const CertificationHome = () => {
                                 Certified
                             </h2>
                             <div className="certification-desc d-flex align-items-center justify-space-between">
-                                <img src="/img/thumb/thumb-16.png" alt="vector"/>
+                                <img src="/img/thumb/thumb-16.png" alt="vector" loading="lazy"/>
                                 <p className="certification-desc-text">
                                     in 2020 responsible companies are seeking more ways
                                     to support our environment. ILD is the only lubricant
@@ -24,7 +24,7 @@ const CertificationHome = () => {
                             <button className="certification-button m-t-30">Contact Us</button>
                         </div>
                         <div className="col-xl-6 certification-right-pane">
-                            <img src="/img/thumb/thumb-15.png" alt="thumb"/>
+                            <img src="/img/thumb/thumb-15.webp" alt="thumb" loading="lazy"/>
                         </div>
                     </div>
                 </div>

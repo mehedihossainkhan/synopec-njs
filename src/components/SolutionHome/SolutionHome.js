@@ -14,36 +14,36 @@ const SolutionHome = () => {
                      <div className="col-xl-12">
                          <div className="solution-wrapper">
                              <a href="#" className="solution-link">
-                                 <img src="/img/thumb/thumb-8.png" alt="solution"/>
+                                 <img src="/img/thumb/thumb-8.webp" alt="solution" loading="lazy"/>
                                  <p>
-                                     MINING & CONSTRUCTION <img src="/img/vector/vector-11.svg" alt="vector"/>
+                                     MINING & CONSTRUCTION <img src="/img/vector/vector-11.svg" alt="vector" loading="lazy"/>
                                  </p>
                              </a>
                              <a href="#" className="solution-link">
-                                 <img src="/img/thumb/thumb-9.png" alt="solution"/>
+                                 <img src="/img/thumb/thumb-9.webp" alt="solution" loading="lazy"/>
                                  <p>
-                                     AGRICULTURE <img src="/img/vector/vector-11.svg" alt="vector"/>
+                                     AGRICULTURE <img src="/img/vector/vector-11.svg" alt="vector" loading="lazy"/>
                                  </p>
                              </a>
                              <a href="#" className="solution-link">
-                                 <img src="/img/thumb/thumb-10.png" alt="solution"/>
+                                 <img src="/img/thumb/thumb-10.webp" alt="solution" loading="lazy"/>
                                  <p>
                                      TRUCKS AND
-                                     BUSES <img src="/img/vector/vector-11.svg" alt="vector"/>
+                                     BUSES <img src="/img/vector/vector-11.svg" alt="vector" loading="lazy"/>
                                  </p>
                              </a>
                              <a href="#" className="solution-link">
-                                 <img src="/img/thumb/thumb-11.png" alt="solution"/>
+                                 <img src="/img/thumb/thumb-11.webp" alt="solution" loading="lazy"/>
                                  <p>
                                      INDUSTRIAL
-                                     CONSTRUCTION <img src="/img/vector/vector-11.svg" alt="vector"/>
+                                     CONSTRUCTION <img src="/img/vector/vector-11.svg" alt="vector" loading="lazy"/>
                                  </p>
                              </a>
                              <a href="#" className="solution-link">
-                                 <img src="/img/thumb/thumb-12.png" alt="solution"/>
+                                 <img src="/img/thumb/thumb-12.webp" alt="solution" loading="lazy"/>
                                  <p>
                                      CARS AND
-                                     MOTORCYCLES <img src="/img/vector/vector-11.svg" alt="vector"/>
+                                     MOTORCYCLES <img src="/img/vector/vector-11.svg" alt="vector" loading="lazy"/>
                                  </p>
                              </a>
 

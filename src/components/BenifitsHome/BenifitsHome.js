@@ -18,7 +18,7 @@ const BenifitsHome = () => {
                             </p>
                         </div>
                         <div className="col-xl-12">
-                            <img src="/img/thumb/thumb-7.png" alt="benifits"/>
+                            <img src="/img/thumb/thumb-7.png" alt="benifits" loading="lazy"/>
                         </div>
                     </div>
                 </div>

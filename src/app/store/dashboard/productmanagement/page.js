@@ -84,7 +84,7 @@ const Product = ({ product }) => {
                             data-bs-target={`#collapse-${product.product_id}`} aria-expanded="false" aria-controls={`collapse-${product.product_id}`}>
                         <div className='row'>
                             <div className='col-xl-2'>
-                                <img src={product.img_url} alt={product.name} className='img-fluid'/>
+                                <img src={product.img_url} alt={product.name} className='img-fluid' loading="lazy"/>
                             </div>
                             <div className='col-xl-8'>
                                 <div className='product-category m-b-20'>{product.name}</div>

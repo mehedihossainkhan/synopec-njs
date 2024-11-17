@@ -64,13 +64,13 @@ const Footer = ({pathname}) => {
                                     </div>
                                     <div className="footer-logos">
                                         <a href="#">
-                                            <img src="/img/logo/logo-2.svg" alt="footer-logo"/>
+                                            <img src="/img/logo/logo-2.svg" alt="footer-logo" loading="lazy"/>
                                         </a>
                                         <a href="#">
-                                            <img src="/img/logo/logo-3.svg" alt="footer-logo"/>
+                                            <img src="/img/logo/logo-3.svg" alt="footer-logo" loading="lazy"/>
                                         </a>
                                         <a href="#">
-                                            <img src="/img/logo/logo-4.svg" alt="footer-logo"/>
+                                            <img src="/img/logo/logo-4.svg" alt="footer-logo" loading="lazy"/>
                                         </a>
                                     </div>
                                 </div>

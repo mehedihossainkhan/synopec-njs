@@ -54,14 +54,14 @@ function ProductPage() {
                             <div className="col-xl-5">
                                 <div className="product-single-thumb-wrap single-card-layout">
                                     <div className="product-single-main-thumb">
-                                        <img src={product.img_url} alt="thumb"/>
+                                        <img src={product.img_url} alt="thumb" loading="lazy"/>
                                     </div>
                                     <div className="product-single-sub-thumb">
                                         <div className="sub-thumb">
-                                            <img src={product.img_url} alt=""/>
+                                            <img src={product.img_url} alt="" loading="lazy"/>
                                         </div>
                                         <div className="sub-thumb">
-                                            <img src={product.img_url} alt=""/>
+                                            <img src={product.img_url} alt="" loading="lazy"/>
                                         </div>
                                     </div>
                                 </div>
@@ -157,7 +157,7 @@ function ProductPage() {
                                                     {
                                                         product.instock ? (
                                                             <>
-                                                                <img src="/img/vector/vector-20.svg" alt="thumb"/>
+                                                                <img src="/img/vector/vector-20.svg" alt="thumb" loading="lazy"/>
                                                                 Add to Cart
                                                             </>
                                                         ) : 'Out of Stock'

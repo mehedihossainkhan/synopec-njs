@@ -18,14 +18,14 @@ const StoreHeader = () => {
                     <div className="row align-items-center">
                         <div className="col-xl-3">
                             <a href="/" className="header-logo">
-                                <img src="/img/logo/logo.svg" alt="logo"/>
+                                <img src="/img/logo/logo.svg" alt="logo" loading="lazy"/>
                             </a>
                         </div>
                         <div className="col-xl-9 d-flex justify-content-end align-items-center">
                             <div className="store-header-search p-r-50">
                                 <input type="search" placeholder="search"/>
                                 <button className="search-btn" type="submit">
-                                    <img src="/img/vector/vector-12.svg" alt=""/>
+                                    <img src="/img/vector/vector-12.svg" alt="" loading="lazy"/>
                                 </button>
                             </div>
                             <div className="header-menu p-r-50">
@@ -46,7 +46,7 @@ const StoreHeader = () => {
                             <div className="header-cart p-r-50">
                                 <button className="cart-btn"  type="button" data-bs-toggle="modal"
                                         data-bs-target="#cartModal">
-                                    <img src="/img/vector/vector-18.svg" alt="Cart"/>
+                                    <img src="/img/vector/vector-18.svg" alt="Cart" loading="lazy"/>
                                     {cart.length > 0 && <span className="cart-count">{cart.length}</span>}
                                 </button>
                             </div>
@@ -56,13 +56,13 @@ const StoreHeader = () => {
                                     session ? (
                                         
                                         <Link href="/store/dashboard">
-                                            <img src="/img/vector/vector-19.svg" alt="vector"/>
+                                            <img src="/img/vector/vector-19.svg" alt="vector" loading="lazy"/>
                                         </Link>
 
                                         
                                     ) : (
                                         <Link href="/store/login">
-                                            <img src="/img/vector/vector-19.svg" alt="vector"/>
+                                            <img src="/img/vector/vector-19.svg" alt="vector" loading="lazy"/>
                                         </Link>
                                     )
                                 }
@@ -89,7 +89,7 @@ const StoreHeader = () => {
                                     cart.map((item) => (
                                         <div className="cart-item" key={item.id}>
                                             <div className="product-thumb">
-                                                <img src={item.img_url|| "/img/thumb/thumb-37.png"} alt={item.name} />
+                                                <img src={item.img_url|| "/img/thumb/thumb-37.png"} alt={item.name} loading="lazy" />
                                             </div>
                                             <div className="cart-product-content-wrap">
                                                 <div className="product-name">

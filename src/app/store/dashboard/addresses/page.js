@@ -41,7 +41,7 @@ export default function Addresses() {
                                                 name="address-radio"
                                             />
                                             <label htmlFor={`address-radio-${index}`}>
-                                                <img src="/img/vector/vector-26.svg" alt="" />
+                                                <img src="/img/vector/vector-26.svg" alt="" loading="lazy"/>
                                                 {address.label}
                                             </label>
                                         </div>
@@ -49,7 +49,7 @@ export default function Addresses() {
                                     <div className="edit-btn">
                                         <button
                                             onClick={() => router.push(`/store/dashboard/edit-address/${address.id}`)}>
-                                            <img src="/img/vector/vector-29.svg" alt="Edit" />
+                                            <img src="/img/vector/vector-29.svg" alt="Edit" loading="lazy" />
                                         </button>
                                     </div>
                                 </div>

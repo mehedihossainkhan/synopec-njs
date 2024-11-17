@@ -8,7 +8,7 @@ const CompanyFeatureHome = () => {
                     <div className="row ">
                         <div className="col-xl-3 text-center">
                             <div className="feature-logo m-b-15">
-                                <img src="/img/vector/vector-1.svg" alt="vector"/>
+                                <img src="/img/vector/vector-1.svg" alt="vector" loading="lazy"/>
                             </div>
                             <p className="feature-body">
                                 Serving the Bangladesh market since 2018
@@ -16,7 +16,7 @@ const CompanyFeatureHome = () => {
                         </div>
                         <div className="col-xl-3 text-center">
                             <div className="feature-logo m-b-15">
-                                <img src="/img/vector/vector-2.svg" alt="vector"/>
+                                <img src="/img/vector/vector-2.svg" alt="vector" loading="lazy"/>
                             </div>
                             <p className="feature-body">
                                 Served over 1M+ customers nationwide
@@ -24,7 +24,7 @@ const CompanyFeatureHome = () => {
                         </div>
                         <div className="col-xl-3 text-center">
                             <div className="feature-logo m-b-15">
-                                <img src="/img/vector/vector-3.svg" alt="vector"/>
+                                <img src="/img/vector/vector-3.svg" alt="vector" loading="lazy"/>
                             </div>
                             <p className="feature-body">
                                 Price & Quality competitive due to Sinopec’s global strength
@@ -32,7 +32,7 @@ const CompanyFeatureHome = () => {
                         </div>
                         <div className="col-xl-3 text-center">
                             <div className="feature-logo m-b-15">
-                                <img src="/img/vector/vector-4.svg" alt="vector"/>
+                                <img src="/img/vector/vector-4.svg" alt="vector" loading="lazy"/>
                             </div>
                             <p className="feature-body">
                                 Most value for money product in the market

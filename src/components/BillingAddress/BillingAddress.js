@@ -64,7 +64,7 @@ const BillingAddress = ({choosenAddress, setChoosenAddress}) => {
                                             name="address-radio"
                                         />
                                         <label htmlFor={`address-radio`}>
-                                            <img src="/img/vector/vector-26.svg" alt=""/>
+                                            <img src="/img/vector/vector-26.svg" alt="" loading="lazy"/>
                                             {choosenAddress.label}
                                         </label>
                                     </div>
@@ -97,7 +97,7 @@ const BillingAddress = ({choosenAddress, setChoosenAddress}) => {
                                                 name="address-radio"
                                             />
                                             <label htmlFor={`address-radio-${index}`}>
-                                                <img src="/img/vector/vector-26.svg" alt=""/>
+                                                <img src="/img/vector/vector-26.svg" alt="" loading="lazy"/>
                                                 {address.label}
                                             </label>
                                         </div>

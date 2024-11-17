@@ -110,7 +110,7 @@ export default function MyOrders() {
                                                     </>
                                                 ) : (
                                                     <>
-                                                    <img src="/img/vector/vector-28.svg" alt="vector"/>  Estimated delivery: <strong
+                                                    <img src="/img/vector/vector-28.svg" alt="vector" loading="lazy"/>  Estimated delivery: <strong
                                                         className="fw-semibold">{
 
                                                         new Date(order.delivered_date).toLocaleDateString('en-US', {
@@ -180,7 +180,7 @@ export default function MyOrders() {
                                                 <div className="order-product m-t-10" key={item.product_id}>
                                                     <div className="product-left">
                                                         <div className="product-thumb">
-                                                            <img src={item.product.img_url || "/img/thumb/thumb-37.png"} alt="thumb"/>
+                                                            <img src={item.product.img_url || "/img/thumb/thumb-37.png"} alt="thumb" loading="lazy"/>
                                                         </div>
                                                         <div className="product-meta-wrap">
                                                             <div className="product-title">

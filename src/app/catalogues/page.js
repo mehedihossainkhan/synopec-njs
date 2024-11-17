@@ -7,7 +7,7 @@ export default function CataloguesPage() {
 
     return (
         <>
-            <HeroBanner />
+            <HeroBanner img={'/img/thumb/thumb-28.webp'}/>
             <Catalogue/>
         </>
     );

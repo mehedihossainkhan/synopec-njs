@@ -4,7 +4,7 @@ function Slider({data, active}) {
         <div className={`swiper-slide ${active ? 'swiper-slide-active' : '' }`}>
             <div className="client-item">
                 <div className="client-image">
-                    <img src={data.image} alt="client"/>
+                    <img src={data.image} alt="client" loading="lazy"/>
                 </div>
                 <div className="client-content">
                     <h3>{data.name}</h3>
@@ -33,11 +33,11 @@ function TestimonialHome() {
                         <div className="testimonial-rating">
                             <div className="rating-item">
                                 <p>Excellent</p>
-                                <img src="./img/thumb/thumb-33.png" alt="5 star"/>
+                                <img src="./img/thumb/thumb-33.png" alt="5 star" loading="lazy"/>
                             </div>
                             <div className="rating-item">
                                 <p>230+ reviews on</p>
-                                <img src="./img/thumb/thumb-34.png" alt="trustpilot"/>
+                                <img src="./img/thumb/thumb-34.png" alt="trustpilot" loading="lazy"/>
                             </div>
                         </div>
                         <div className="testimonial-paragraph col-xl-11">
@@ -49,11 +49,11 @@ function TestimonialHome() {
                         <div className="testimonial-clients col-xl-11">
                             <div className="swiper">
                                 <div className="swiper-wrapper">
-                                    <Slider data={{image: "./img/thumb/thumb-22.png", name: "John Doe", position: "CEO, Company Name"}} active={false}/>
-                                    <Slider data={{image: "./img/thumb/thumb-23.png", name: "John Doe", position: "CEO, Company Name"}} active={false}/>
-                                    <Slider data={{image: "./img/thumb/thumb-24.png", name: "John Doe", position: "CEO, Company Name"}} active={true}/>
-                                    <Slider data={{image: "./img/thumb/thumb-25.png", name: "John Doe", position: "CEO, Company Name"}} active={false}/>
-                                    <Slider data={{image: "./img/thumb/thumb-26.png", name: "John Doe", position: "CEO, Company Name"}} active={false}/>
+                                    <Slider data={{image: "./img/thumb/thumb-22.webp", name: "John Doe", position: "CEO, Company Name"}} active={false}/>
+                                    <Slider data={{image: "./img/thumb/thumb-23.webp", name: "John Doe", position: "CEO, Company Name"}} active={false}/>
+                                    <Slider data={{image: "./img/thumb/thumb-24.webp", name: "John Doe", position: "CEO, Company Name"}} active={true}/>
+                                    <Slider data={{image: "./img/thumb/thumb-25.webp", name: "John Doe", position: "CEO, Company Name"}} active={false}/>
+                                    <Slider data={{image: "./img/thumb/thumb-26.webp", name: "John Doe", position: "CEO, Company Name"}} active={false}/>
                                 </div>
                             </div>
                         </div>

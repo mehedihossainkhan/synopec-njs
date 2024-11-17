@@ -12,7 +12,7 @@ export default function TeamPage(props) {
 
     return (
         <>
-            <HeroBanner heroImageUrl={bannerImage} />
+            <HeroBanner img={'/img/thumb/thumb-27.webp'}/>
             <OurTeam />
             <ShopLink/>
         </>

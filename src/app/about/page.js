@@ -6,7 +6,7 @@ export default function AboutPage() {
 
     return (
         <>
-            <HeroBanner/>
+            <HeroBanner img={'/img/thumb/thumb-29.webp'}/>
             <About/>
             <ShopLink/>
         </>
