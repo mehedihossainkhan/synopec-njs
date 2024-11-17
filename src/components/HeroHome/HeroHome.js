@@ -17,7 +17,7 @@ const HeroHome = () => {
                                 </div>
                                 <div className="carousel-inner ">
                                     <div className="carousel-item active">
-                                        <img src="/img/thumb/thumb-1.webp" className="d-block w-100" alt="..." loading="lazy"/>
+                                        <img src="/img/thumb/thumb-1.webp" className="d-block w-100" alt="..."/>
                                         <div className="carousel-caption sld-1-caption">
                                             <h2 className="hero-title text-right m-b-0">Benz & Sinopec</h2>
                                             <p className="hero-body text-right m-b-50">Hand shaking of two Giants bring
@@ -28,7 +28,7 @@ const HeroHome = () => {
                                         </div>
                                     </div>
                                     <div className="carousel-item ">
-                                        <img src="/img/thumb/thumb-43.webp" className="d-block w-100" alt="..." loading="lazy"/>
+                                        <img src="/img/thumb/thumb-43.webp" className="d-block w-100" alt="..."/>
                                         <div className="carousel-caption">
                                             <h2 className="hero-title text-right m-b-0">Best Solution For a<br /> Powerful Engine</h2>
                                             <p className="hero-body text-right m-b-50">Try our uniquely formulated Mercedes-Benz genuine engine oil.</p>
@@ -38,7 +38,7 @@ const HeroHome = () => {
                                         </div>
                                     </div>
                                     <div className="carousel-item ">
-                                        <img src="/img/thumb/thumb-44.webp" className="d-block w-100" alt="..." loading="lazy"/>
+                                        <img src="/img/thumb/thumb-44.webp" className="d-block w-100" alt="..."/>
                                         <div className="carousel-caption">
                                             <h2 className="hero-title text-right m-b-0">Stronger Power &<br /> Smooth Feeling</h2>
                                             <p className="hero-body text-right m-b-50">Try our uniquely formulated 100% synthetic engine oil specially made for trucks and buses.</p>
