@@ -24,7 +24,6 @@ export async function POST(req){
         }
         
     } catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Invalid token" }, { status: 403 });
     }
 
@@ -46,7 +45,6 @@ export async function POST(req){
 
         return NextResponse.json({ user: updatedUser });
     } catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Failed to update user" }, { status: 500 });
     }
 

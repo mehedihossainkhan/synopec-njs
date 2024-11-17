@@ -21,7 +21,6 @@ export async function GET(req) {
         if (!user) {
           return NextResponse.json({ message: "User not found" }, { status: 404 });
         }
-        console.log(user);
         const orders = await DB.order.findMany({
             where: {
                 user_id: user.user_id,
@@ -47,13 +46,11 @@ export async function GET(req) {
             }
         });
 
-        console.log(orders);
 
 
         return NextResponse.json(orders, { status: 200 });
     
     } catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Invalid token" }, { status: 403 });
     }
 

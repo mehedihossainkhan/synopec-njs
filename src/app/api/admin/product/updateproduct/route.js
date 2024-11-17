@@ -26,7 +26,6 @@ export async function POST(req){
             return NextResponse.json({ message: "Unauthorized" }, { status: 403 });
         }
     } catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Invalid token" }, { status: 403 });
     }
 
@@ -49,7 +48,6 @@ export async function POST(req){
 
         return NextResponse.json({ message: "Product updated" }, { status: 200 });
     } catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Failed to update product" }, { status: 500 });
     }
 

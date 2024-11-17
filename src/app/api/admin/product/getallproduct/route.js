@@ -25,7 +25,6 @@ export async function GET(req) {
         const user = await DB.user.findFirst({
           where: { email: decoded.email }, // Assuming decoded.id holds the user's ID
         });
-        console.log(user)
     
         if (!user) {
           return NextResponse.json({ message: "User not found" }, { status: 404 });
@@ -35,7 +34,6 @@ export async function GET(req) {
             return NextResponse.json({ message: "Unauthorized" }, { status: 403 });
         }
     } catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Invalid token" }, { status: 403 });
     }
 
@@ -84,7 +82,6 @@ export async function GET(req) {
         }, { status: 200 });
     
     } catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Failed to retrieve orders" }, { status: 500 });
     }
 }

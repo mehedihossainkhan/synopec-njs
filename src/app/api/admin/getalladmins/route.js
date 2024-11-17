@@ -74,7 +74,7 @@ export async function GET(req) {
 
         return NextResponse.json({ admins }, { status: 200 });
     } catch (err) {
-        console.error("Token verification error:", err.message);
+        
         return NextResponse.json({ message: "Invalid token" }, { status: 403 });
     }
 }

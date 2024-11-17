@@ -6,7 +6,6 @@ export async function POST(req) {
     const body = await req.json();
     const {firstName, lastName, email, phone, otp, password} = body;
 
-    console.log(body);
     try{
         const otpData = await DB.otp.findFirst({
             where: {email},

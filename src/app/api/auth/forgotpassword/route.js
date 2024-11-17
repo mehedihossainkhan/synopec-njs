@@ -58,7 +58,6 @@ export async function POST(req) {
         return NextResponse.json({ message: "Password reset successful" });
     }
     catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Failed to reset password" }, { status: 500 });
     }
 }

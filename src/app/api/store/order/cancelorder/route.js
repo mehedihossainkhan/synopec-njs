@@ -24,7 +24,6 @@ export async function POST(req){
         user_id = user.user_id
         
     } catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Invalid token" }, { status: 403 });
     }
 
@@ -70,7 +69,6 @@ export async function POST(req){
 
         return NextResponse.json({ order: updatedOrder });
     } catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Failed to cancel order" }, { status: 500 });
     }
 

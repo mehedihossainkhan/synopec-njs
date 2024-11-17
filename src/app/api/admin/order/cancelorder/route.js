@@ -29,7 +29,6 @@ export async function GET(req) {
             return NextResponse.json({ message: "Unauthorized" }, { status: 403 });
         }
     } catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Invalid token" }, { status: 403 });
     }
 
@@ -46,7 +45,6 @@ export async function GET(req) {
 
         return NextResponse.json({ order });
     } catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Failed to update order" }, { status: 500 });
     }
 

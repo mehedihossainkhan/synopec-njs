@@ -31,7 +31,6 @@ export async function POST(req) {
             return NextResponse.json({ message: "Unauthorized" }, { status: 403 });
         }
     } catch (err) {
-        console.error("Token verification error:", err.message);
         return NextResponse.json({ message: "Invalid token" }, { status: 403 });
     }
 
@@ -67,7 +66,6 @@ export async function POST(req) {
         return NextResponse.json({ message: "Account Created Successfully" }, { status: 200 });
     } catch (error) {
 
-        console.error("Database error:", error.message);
         return NextResponse.json({ message: "Internal server error" }, { status: 500 });
     }
 }

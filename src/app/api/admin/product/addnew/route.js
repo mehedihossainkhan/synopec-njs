@@ -17,7 +17,6 @@ export async function POST(req) {
     const user = await DB.user.findFirst({
       where: { email: decoded.email }, // Assuming decoded.id holds the user's ID
     });
-    console.log(user)
 
     if (!user) {
       return NextResponse.json({ message: "User not found" }, { status: 404 });
@@ -27,7 +26,6 @@ export async function POST(req) {
         return NextResponse.json({ message: "Unauthorized" }, { status: 403 });
     }
   } catch (err) {
-      console.error(err);
       return NextResponse.json({ message: "Invalid token" }, { status: 403 });
   }
 
@@ -95,7 +93,6 @@ export async function POST(req) {
   
       return NextResponse.json({ message: "Product created" }, { status: 200 });
     } catch (error) {
-      console.error("Error creating product:", error);
       return NextResponse.json({ message: "Failed to create product" }, { status: 500 });
     }
   }

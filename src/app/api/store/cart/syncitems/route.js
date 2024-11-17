@@ -54,7 +54,6 @@ export async function POST(req) {
       return NextResponse.json({ message: "Cart updated" }, { status: 200 });
     }
   } catch (err) {
-    console.error("Error updating cart:", err);
     return NextResponse.json({ message: "Failed to update cart" }, { status: 500 });
   }
 }

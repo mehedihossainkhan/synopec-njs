@@ -19,11 +19,9 @@ export async function POST(req) {
         const otp = Math.floor(100000 + Math.random() * 900000);
 
         const otpString = otp.toString();
-        console.log(otp);
         const otpData = await DB.otp.findFirst({
             where: {email},
         });
-        console.log(otpData);
         if (otpData) {
             await DB.otp.delete({
                 where: {

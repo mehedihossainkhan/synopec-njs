@@ -26,12 +26,10 @@ export async function POST(req){
             return NextResponse.json({ message: "Unauthorized" }, { status: 403 });
         }
     } catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Invalid token" }, { status: 403 });
     }
 
     try {
-        console.log(id, status);
         const order = await DB.order.update({
             where: { 
                 order_id: id    
@@ -41,7 +39,6 @@ export async function POST(req){
 
         return NextResponse.json({ order });
     } catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Failed to update order" }, { status: 500 });
     }
 }

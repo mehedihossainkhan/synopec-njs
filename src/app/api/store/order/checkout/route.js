@@ -76,7 +76,6 @@ export async function POST (req) {
 
         return NextResponse.json("Order Placed", { status: 200 });
     } catch (err) {
-        console.error(err);
         return NextResponse.json({ message: "Invalid token" }, { status: 403 });
     }
 }
