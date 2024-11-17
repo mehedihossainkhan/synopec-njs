@@ -7,23 +7,19 @@ export async function middleware (req){
     const token = req.cookies.get('token');
     const url = req.nextUrl;
     
-
-    if (!token && (
-        url.pathname.startsWith('/store/dashboard')
-
-    )) {
-        return NextResponse.redirect(new URL('/store/login', req.url))
+    if (!token && req.nextUrl.pathname.startsWith('/store/dashboard')) {
+        return NextResponse.redirect(new URL('/store/login', req.url));
     }
+
+    if (token && req.nextUrl.pathname.startsWith('/store/login')) {
+        return NextResponse.redirect(new URL('/store/dashboard', req.url));
+    }
+
+    
     if (!token && (
         url.pathname.startsWith('/store/checkout')
     )) {
         return NextResponse.redirect(new URL('/store/login', req.url))
-    }
-
-    if (token && (
-        url.pathname.startsWith('/store/login')
-    )) {
-        return NextResponse.redirect(new URL('/store/dashboard', req.url))
     }
 
     if (token && (

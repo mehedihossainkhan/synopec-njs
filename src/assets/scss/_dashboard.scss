@@ -93,6 +93,7 @@
     line-height:200%;
     color: #2C2C2C;
     @include transition(0.3s);
+    
     img{
       @include transition(0.3s);
     }

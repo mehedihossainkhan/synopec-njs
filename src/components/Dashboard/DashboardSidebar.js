@@ -2,8 +2,8 @@
 import React from 'react';
 import Link from "next/link";
 import { useStore } from '@/context/StoreContext';
-import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { fill } from 'lodash';
 
 const DashboardSidebar = () => {
     const {session, setSession} = useStore();
@@ -16,7 +16,8 @@ const DashboardSidebar = () => {
 
         if (res.ok) {
             setSession(null);
-            router.push("/store");
+            window.location.reload()
+
         }
     }
 
@@ -81,10 +82,10 @@ const DashboardSidebar = () => {
                                 </Link>
                             </div>
                             <div className="dashboard-head-btn">
-                                <Link href="/store/dashboard/adminadd">
+                                <Link href="/store/dashboard/alladmin">
                                 <button>
-                                    <img src="/img/vector/vector-21.svg" alt="vector" loading="lazy"/>
-                                    Create Admin
+                                    <img src="/img/vector/vector-30.svg" className='admin-create-svg' alt="vector" loading="lazy"/>
+                                    Admins
                                 </button>
                                 </Link>
                             </div>

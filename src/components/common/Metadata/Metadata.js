@@ -1,5 +1,5 @@
 export const Metadata = {
-    title: "Synopec",
+    title: "Sinopec",
     description: "Premium Lubricants",
     icons: {
         icon: ["/favicon.svg"],

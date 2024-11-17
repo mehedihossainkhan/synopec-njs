@@ -8,17 +8,17 @@ export const StoreProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
   const [session, setSession] = useState(null);
 
-
+  
+  const fetchSession = async () => {
+    const res = await fetch("/api/auth/session");
+    const data = await res.json();
+    if (res.ok) {
+      setSession(data);
+    } else {
+      setSession(null);
+    }
+  };
   useEffect(() => {
-    const fetchSession = async () => {
-      const res = await fetch("/api/auth/session");
-      const data = await res.json();
-      if (res.ok) {
-        setSession(data);
-      } else {
-        setSession(null);
-      }
-    };
 
     fetchSession();
   }, []);
@@ -107,6 +107,7 @@ export const StoreProvider = ({ children }) => {
         removeItemFromCart,
         updateItemQuantity,
         fetchCart,
+        fetchSession
       }}>
       {children}
     </StoreContext.Provider>

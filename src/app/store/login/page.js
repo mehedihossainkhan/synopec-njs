@@ -1,14 +1,15 @@
 "use client";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from "next/link";
+import { useStore } from "@/context/StoreContext";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const router = useRouter();
-
+  const {fetchSession} = useStore()
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -30,7 +31,8 @@ export default function Login() {
 
       if (res.ok) {
         // Redirect to dashboard or another protected page upon successful login
-        router.push("/store");
+        router.replace("/store");
+        window.location.reload();
       } else {
         setError(data.message || "An error occurred. Please try again.");
       }
