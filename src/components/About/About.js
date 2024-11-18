@@ -13,14 +13,14 @@ const About = () => {
                                 Sinopec : Industry Leaders in Premium Lubricants
                             </p>
                             <p className="about-desc">
-                                The Sinopec Group is the world’s second-largest oil refiner and fourth largest
+                                The Sinopec Group is the world&#39;s second-largest oil refiner and fourth largest
                                 lubricants company. Its quality products have been keeping industries turning for years.
                                 From fully synthetic engine oils to steam turbine lubricants. There is no doubting
-                                Sinopec’s technical expertise and performance credentials. They have proven themselves
+                                Sinopec&#39;s technical expertise and performance credentials. They have proven themselves
                                 time and time again with quality. Producing over seven hundred variants of oils and
-                                greases for every application imaginable. Sinopec’s premium lubricants have caught the
+                                greases for every application imaginable. Sinopec&#39;s premium lubricants have caught the
                                 attention of businesses. The type of business who seek products that provide outstanding
-                                performance every time. With Sinopec, you’re in safe hands
+                                performance every time. With Sinopec, you&#39;re in safe hands
                             </p>
                         </div>
                     </div>
@@ -39,8 +39,8 @@ const About = () => {
                             </p>
                             <p className="about-sub m-b-35">
                                 Sinopec has made extensive investments to develop a complete product range. A range that
-                                tailors to Australia’s toughest applications and conditions. Built on ensuring a
-                                delivery above and beyond on expected results. They are one of the world’s largest
+                                tailors to Australia&#39;s toughest applications and conditions. Built on ensuring a
+                                delivery above and beyond on expected results. They are one of the world&#39;s largest
                                 research and development teams in the world. Spread across 13 international research
                                 centers.
                             </p>
@@ -78,8 +78,8 @@ const About = () => {
                             </p>
                             <p className="about-sub m-b-35">
                                 Sinopec has made extensive investments to develop a complete product range. A range that
-                                tailors to Australia’s toughest applications and conditions. Built on ensuring a
-                                delivery above and beyond on expected results. They are one of the world’s largest
+                                tailors to Australia&#39;s toughest applications and conditions. Built on ensuring a
+                                delivery above and beyond on expected results. They are one of the world&#39;s largest
                                 research and development teams in the world. Spread across 13 international research
                                 centers.
                             </p>

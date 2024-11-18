@@ -1,13 +1,13 @@
 {
   "compilerOptions": {
     "paths": {
-      "@/*": ["src/*"],
-      "@/components/*": ["src/components/*"],
-      "@/assets/*": ["src/assets/*"],
-      "@/public/*": ["public/*"],
-      "@/db/*": ["src/db/*"],
-      "@/mail/*": ["src/mail/*"],
-      "@/context/*": ["src/context/*"],
+      "@/*": ["./src/*"],
+      "@/components/*": ["./src/components/*"],
+      "@/assets/*": ["./src/assets/*"],
+      "@/public/*": ["./public/*"],
+      "@/db/*": ["./src/db/*"],
+      "@/mail/*": ["./src/mail/*"],
+      "@/context/*": ["./src/context/*"],
     }
   }
 }

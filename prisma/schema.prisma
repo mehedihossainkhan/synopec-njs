@@ -26,6 +26,8 @@ model User {
   addresses  Address[]
   carts      Cart[]
   orders     Order[]
+
+  @@map("user")  // Explicitly set the table name as "user"
 }
 
 model Address {
@@ -37,7 +39,7 @@ model Address {
   address    String
   zip_code   String
   note       String?
-  label      String   // Replace with `Enum` type if you want a strict enum type 
+  label      String
   user_id    Int
   createdat  DateTime
   updatedat  DateTime
@@ -45,6 +47,7 @@ model Address {
   user       User     @relation(fields: [user_id], references: [user_id])
   order      Order[]
 
+  @@map("address")  // Explicitly set the table name as "address"
 }
 
 model Product {
@@ -66,6 +69,8 @@ model Product {
   cart         Cart[]
   product_specification Product_specification[]
   order_item   Order_item[]
+
+  @@map("product")  // Explicitly set the table name as "product"
 }
 
 model Product_data {
@@ -76,6 +81,8 @@ model Product_data {
   results         String
 
   product         Product  @relation(fields: [product_id], references: [product_id])
+
+  @@map("product_data")  // Explicitly set the table name as "product_data"
 }
 
 model Product_specification {
@@ -85,15 +92,20 @@ model Product_specification {
   product_id Int
 
   product    Product  @relation(fields: [product_id], references: [product_id])
+
+  @@map("product_specification")  // Explicitly set the table name as "product_specification"
 }
-model Otp{
+
+model Otp {
   otp_id    Int      @id @default(autoincrement())
   email     String
   code      String
   expireat  DateTime
+
+  @@map("otp")  // Explicitly set the table name as "otp"
 }
 
-model Cart{
+model Cart {
   cart_item_id  Int      @id @default(autoincrement())
   user_id       Int
   product_id    Int
@@ -101,9 +113,11 @@ model Cart{
 
   user          User     @relation(fields: [user_id], references: [user_id])
   product       Product  @relation(fields: [product_id], references: [product_id])
+
+  @@map("cart")  // Explicitly set the table name as "cart"
 }
 
-model Order{
+model Order {
   order_id              Int      @id @default(autoincrement())
   user_id               Int
   address_id            Int
@@ -121,9 +135,11 @@ model Order{
   user          User     @relation(fields: [user_id], references: [user_id])
   address       Address  @relation(fields: [address_id], references: [address_id])
   order_item    Order_item[]
+
+  @@map("order")  // Explicitly set the table name as "order"
 }
 
-model Order_item{
+model Order_item {
   order_item_id  Int      @id @default(autoincrement())
   order_id       Int
   product_id     Int
@@ -132,4 +148,6 @@ model Order_item{
 
   order          Order    @relation(fields: [order_id], references: [order_id])
   product        Product  @relation(fields: [product_id], references: [product_id])
+
+  @@map("order_item")  // Explicitly set the table name as "order_item"
 }

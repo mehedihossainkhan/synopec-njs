@@ -94,11 +94,11 @@ export default function Register() {
     if (step === 1) {
         return (
             <>
-                <div class="login-page-wrap p-t-65">
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-xl-7">
-                                <div class="common-user-form-wrap">
+                <div className="login-page-wrap p-t-65">
+                    <div className="container">
+                        <div className="row justify-content-center">
+                            <div className="col-xl-7">
+                                <div className="common-user-form-wrap">
                                     <h1>Register Account</h1>
                                     {error && <p style={{ color: "red" }}>{error}</p>}
                                     <form id="user-signin" onSubmit={handleotp}>
@@ -163,11 +163,11 @@ export default function Register() {
     } else if (step === 2) {
         return (
             <>
-                <div class="login-page-wrap p-t-65">
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-xl-7">
-                                <div class="common-user-form-wrap">
+                <div className="login-page-wrap p-t-65">
+                    <div className="container">
+                        <div className="row justify-content-center">
+                            <div className="col-xl-7">
+                                <div className="common-user-form-wrap">
                                     <h1>Register Account</h1>
                                     <p>We&apos;ve send a verification code to your Email - {email}</p>
                                     {error && <p style={{ color: "red" }}>{error}</p>}

@@ -1,13 +1,9 @@
-"use client";
 import Link from "next/link";
-import {useState} from "react";
 import { useRouter} from "next/navigation";
 import { useStore } from "@/context/StoreContext";
 
 const StoreHeader = () => {
-    const { session, setSession } = useStore();
-    const {cart,  updateItemQuantity} = useStore();
-    const [amount, setAmount] = useState(0);
+    const {cart,updateItemQuantity, session} = useStore();
     const router = useRouter();
 
 
@@ -89,22 +85,22 @@ const StoreHeader = () => {
                                     cart.map((item) => (
                                         <div className="cart-item" key={item.id}>
                                             <div className="product-thumb">
-                                                <img src={item.img_url|| "/img/thumb/thumb-37.png"} alt={item.name} loading="lazy" />
+                                                <img src={item.img_url} alt={item.name} loading="lazy" />
                                             </div>
                                             <div className="cart-product-content-wrap">
                                                 <div className="product-name">
                                                     <p>{item.name}</p>
                                                 </div>
                                                 <div className="product-price">
-                                                    <span>৳{
+                                                    <span>{
                                                             item.discount ? (item.price - item.discount) : item.price
                                                         }</span>
                                                 </div>
                                                 <div className="product-amount">
-                                                    <button className="minus-btn" onClick={() => updateItemQuantity(item.product_id, item.quantity - 1)}><i class="fa-solid fa-minus"></i></button>
+                                                    <button className="minus-btn" onClick={() => updateItemQuantity(item.product_id, item.quantity - 1)}><i className="fa-solid fa-minus" /></button>
                                                     <span>{item.quantity}</span>
                                                     <button onClick={() => updateItemQuantity(item.product_id, item.quantity + 1)}>
-                                                        <i class="fa-solid fa-plus"></i>
+                                                        <i className="fa-solid fa-plus" />
                                                     </button>
                                                 </div>
                                             </div>
@@ -115,7 +111,7 @@ const StoreHeader = () => {
                                 
                             </div>
                             <div className="cart-subtotal-wrap">
-                                <span>Subtotal</span> <p>৳{
+                                <span>Subtotal</span> <p>{
                                     (cart.reduce((acc, item) => {
                                         const priceAfterDiscount = item.discount ? item.price - item.discount : item.price;
                                         return acc + priceAfterDiscount * item.quantity;

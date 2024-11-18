@@ -40,14 +40,14 @@ export default function ForgotPassword() {
 
   return (
     <>
-      <div class="login-page-wrap p-t-65">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-xl-7">
+      <div className="login-page-wrap p-t-65">
+        <div className="container">
+          <div className="row justify-content-center">
+            <div className="col-xl-7">
                 {
                     success ? (
                         <>
-                            <div class="alert alert-success" role="alert">
+                            <div className="alert alert-success" role="alert">
                                 {success}
                             </div>
                             <button className="login-button" for="user-signin" type="submit" onClick={
@@ -57,7 +57,7 @@ export default function ForgotPassword() {
                         </>
                     ) : (
                         <>
-                            <div class="common-user-form-wrap">
+                            <div className="common-user-form-wrap">
                             <h1>Forgot Your Password?</h1>
                             {error && <p style={{color: "red"}}>{error}</p>}
                             <form id="user-signin" onSubmit={handleForgotPassword}>

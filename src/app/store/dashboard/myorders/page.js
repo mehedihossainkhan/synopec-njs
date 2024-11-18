@@ -90,7 +90,7 @@ export default function MyOrders() {
                             <h2 className="accordion-header">
                                 <button className="accordion-button" type="button" data-bs-toggle="collapse"
                                         data-bs-target={`#collapse-${order.order_id}`} aria-expanded="false" aria-controls={`collapse-${order.order_id}`}>
-                                    <div class=" order-border d-flex flex-column">
+                                    <div className=" order-border d-flex flex-column">
                                         <h2>Order ID: {order.order_id}</h2>
                                         <span className="order-meta-wrap">
                                         <span className="order-meta">
@@ -128,7 +128,7 @@ export default function MyOrders() {
                                     </div>
                                 </button>
                             </h2>
-                            <div id={`collapse-${order.order_id}`} class="accordion-collapse collapse " data-bs-parent="#accordionExample">
+                            <div id={`collapse-${order.order_id}`} className="accordion-collapse collapse " data-bs-parent="#accordionExample">
                                 <div className="order-accord-body">
                                     {
                                         order.status === 'cancelled' && (

@@ -1,32 +1,30 @@
-
 import Link from "next/link";
 
-const products = [
-    {
-        id: 1,
-        name: "ENGINE OIL",
-        details: "The only place you can buy premium products for your car",
-        tag: "Click to try our oil selector",
-        imgSrc: "/img/thumb/thumb-2.png",
-    },
-    {
-        id: 2,
-        name: "SALES",
-        details: "Buy 2 Tulux T500 18L Diesel Engine Oil",
-        tag: "and get 4L free",
-        imgSrc: "/img/thumb/thumb-3.png",
-    },
-    {
-        id: 3,
-        name: "ENGINE OIL",
-        details: "The only place you can buy premium products for your car",
-        tag: "Delivered straight to you",
-        code: "CODE: TLX2FOR4L",
-        imgSrc: "/img/thumb/thumb-4.png",
-    },
-];
-
 const AboutProduct = () => {
+    const products = [
+        {
+            id: 1,
+            name: "ENGINE OIL",
+            details: "The only place you can buy premium products for your car",
+            tag: "Click to try our oil selector",
+            imgSrc: "/img/thumb/thumb-2.png",
+        },
+        {
+            id: 2,
+            name: "SALES",
+            details: "Buy 2 Tulux T500 18L Diesel Engine Oil",
+            tag: "and get 4L free",
+            imgSrc: "/img/thumb/thumb-3.png",
+        },
+        {
+            id: 3,
+            name: "ENGINE OIL",
+            details: "The only place you can buy premium products for your car",
+            tag: "Delivered straight to you",
+            code: "CODE: TLX2FOR4L",
+            imgSrc: "/img/thumb/thumb-4.png",
+        },
+    ];
     return (
         <section className="product-detail-section-1">
             <div className="container-fluid g-0">

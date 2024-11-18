@@ -1,7 +1,7 @@
 'use client'
 
 import {useEffect, useState} from "react";
-import BillingDetailsForm from '../BillingDetailsForm/BillingDetailsForm';
+import BillingDetailsForm from '@/components/BillingDetailsForm/BillingDetailsForm';
 
 const BillingAddress = ({choosenAddress, setChoosenAddress}) => {
     const [address, setAddress] = useState([]);
@@ -15,6 +15,7 @@ const BillingAddress = ({choosenAddress, setChoosenAddress}) => {
 
         if (response.ok) {
             const data = await response.json();
+            
             setAddress(data.addresses); // Access the addresses array from the response
         } else {
             // Handle errors appropriately (e.g., show a message)

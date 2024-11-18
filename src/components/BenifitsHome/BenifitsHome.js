@@ -14,7 +14,7 @@ const BenifitsHome = () => {
                             <p className="common-sub">
                                 SINOPEC 4T/ SL MA2 20W-50 is formulated with premium base oils and a multifunctional
                                 additive system. It meets the requirements of the Japanese Automobile Standards
-                                Organization (JASO)
+                                Organization &#40;JASO&#41;
                             </p>
                         </div>
                         <div className="col-xl-12">

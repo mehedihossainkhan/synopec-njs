@@ -1,4 +1,4 @@
-import Link from "next/link";
+
 const HeroHome = () => {
     return (
         <>
@@ -41,7 +41,7 @@ const HeroHome = () => {
                                         <img src="/img/thumb/thumb-44.webp" className="d-block w-100" alt="..."/>
                                         <div className="carousel-caption">
                                             <h2 className="hero-title text-right m-b-0">Stronger Power &<br /> Smooth Feeling</h2>
-                                            <p className="hero-body text-right m-b-50">Try our uniquely formulated 100% synthetic engine oil specially made for trucks and buses.</p>
+                                            <p className="hero-body text-right m-b-50">Try our uniquely formulated 100&#37; synthetic engine oil specially made for trucks and buses.</p>
                                             <a href="/store" className="hero-btn"> Shop Now <img
                                                 src="/img/vector/vector-13.svg" alt="vector"/></a>
                                         </div>

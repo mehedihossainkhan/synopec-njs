@@ -8,7 +8,7 @@ const SolutionHome = () => {
                  <div className="row">
                      <div className="col-xl-12 p-b-65 text-center">
                          <h2 className="common-title ">
-                             We’ve got <span> </span>  for every <span>Industry</span>
+                             We&#39;ve got <span> </span>  for every <span>Industry</span>
                          </h2>
                      </div>
                      <div className="col-xl-12">

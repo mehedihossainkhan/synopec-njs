@@ -1,4 +1,3 @@
-import Link from "next/link";
 
 const CompanyFeatureHome = () => {
     return (
@@ -27,7 +26,7 @@ const CompanyFeatureHome = () => {
                                 <img src="/img/vector/vector-3.svg" alt="vector" loading="lazy"/>
                             </div>
                             <p className="feature-body">
-                                Price & Quality competitive due to Sinopec’s global strength
+                                Price & Quality competitive due to Sinopec&#39;s global strength
                             </p>
                         </div>
                         <div className="col-xl-3 text-center">

@@ -43,11 +43,11 @@ export default function Login() {
 
   return (
     <>
-      <div class="login-page-wrap p-t-65">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-xl-7">
-              <div class="common-user-form-wrap">
+      <div className="login-page-wrap p-t-65">
+        <div className="container">
+          <div className="row justify-content-center">
+            <div className="col-xl-7">
+              <div className="common-user-form-wrap">
                 <h1>Account Login</h1>
                 {error && <p style={{color: "red"}}>{error}</p>}
                 <form id="user-signin" onSubmit={handleLogin}>
@@ -59,7 +59,7 @@ export default function Login() {
                       placeholder="Email"
                       required
                   />
-                  <div class="label-wrap">
+                  <div className="label-wrap">
                     <label>Password*</label>
                     <Link href="/store/forgotpassword"><p> Forgot Password?</p></Link>
                   </div>

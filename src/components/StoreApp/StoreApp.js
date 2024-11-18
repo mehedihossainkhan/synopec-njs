@@ -253,13 +253,13 @@ const StoreApp = () => {
                                                                     updateItemQuantity(cartItem.product_id, cartItem.quantity - 1);
                                                                 }}
                                                             >
-                                                                <i class="fa-solid fa-minus"></i>
+                                                                <i className="fa-solid fa-minus"></i>
                                                             </button>
                                                             <span>{cartItem.quantity}</span>
                                                             <button className='plus-btn'
                                                                 onClick={() => updateItemQuantity(cartItem.product_id, cartItem.quantity + 1)}
                                                             >
-                                                                <i class="fa-solid fa-plus"></i>
+                                                                <i className="fa-solid fa-plus"></i>
                                                             </button>
                                                         </div>
                                                     

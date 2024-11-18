@@ -1,6 +1,4 @@
-import Link from "next/link";
 
-import React from 'react';
 
 const OurTeam = () => {
     return (
@@ -43,7 +41,7 @@ const OurTeam = () => {
                                 Chairman
                             </p>
                             <p className="team-member-desc">
-                                With a doctorate in Business and Master from University College London (UCL), Ms.
+                                With a doctorate in Business and Master from University College London &#40;UCL&#41;, Ms.
                                 Mahfuza brings with her years of experience and relationships in Bangladesh which adds
                                 unparalleled value to the company.
                             </p>
@@ -71,11 +69,11 @@ const OurTeam = () => {
                             <p className="team-member-desc">
                                 Tahsin Rahman has been an influential leader at General Engineers Ltd. since 2018,
                                 holding the position of Director. He dynamic approach and strategic vision have played a
-                                pivotal role in driving the company’s lubricant sales to new heights. As the head of the
+                                pivotal role in driving the company&#44;s lubricant sales to new heights. As the head of the
                                 sales team, Tahsin has meticulously structured operations, fostering a results-driven
                                 culture that emphasizes collaboration and innovation. Her leadership is marked by a
                                 hands-on approach to developing and nurturing key client relationships, securing new
-                                partnerships and expanding the company’s market reach.
+                                partnerships and expanding the company&#44;s market reach.
                             </p>
                         </div>
                     </div>

@@ -1,10 +1,6 @@
 import Link from 'next/link';
-import Image from 'next/image';
 
-const Footer = ({pathname}) => {
-
-
-    const headerRoutes = ["/", "/about", "/catalogues", "/team"];
+const Footer = () => {
     return (
         <>
             <section className="footer-section m-t-195 p-b-40" style={{backgroundImage: "url('/img/bg/bg-2.png')"}}>
@@ -47,7 +43,7 @@ const Footer = ({pathname}) => {
                                             Shanta Wester Tower, Level-10,
                                             Office Suite-1004,
                                             186 Bir Uttam Mir Shawkat Sarak
-                                            (Gulshan-Tejgaon Link Road)
+                                            &#40;Gulshan-Tejgaon Link Road&#41;
                                             Tejgaon, Dhaka-1208,
                                             Bangladesh
                                         </p>
