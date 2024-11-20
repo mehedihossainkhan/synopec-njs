@@ -32,7 +32,7 @@ export async function POST(req){
     const { product_id, price, discount, instock } = await req.json();
 
     console.log(product_id, price, discount, instock);
-    if (!product_id || !price || !discount) {
+    if (!product_id || !price) {
         return NextResponse.json({ message: "Missing required fields" }, { status: 400 });
     }
 

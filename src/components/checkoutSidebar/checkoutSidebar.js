@@ -84,7 +84,7 @@ const CheckoutSidebar = ({choosenAddress}) => {
                                     </h3>
                                     <div className="order-summery-item">
                                         <div className="subtotal">
-                                            <p>Subtotal <span> ({
+                                            <p>Subtotal {"\u09F3"} <span> ({
                                                 cart.reduce((acc, item) => acc + item.quantity, 0)
                                                 })</span></p><span>{
                                                     (cart.reduce((acc, item) => {
